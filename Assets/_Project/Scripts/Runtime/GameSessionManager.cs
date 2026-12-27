@@ -1,0 +1,133 @@
+using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using SevenEmbers.Core;
+
+namespace SevenEmbers.Unity
+{
+    /// <summary>
+    /// Persistent DontDestroyOnLoad session manager coordinating Hub_Sanctuary, Map_Expedition,
+    /// and Arena_Combat for Chapter 1: Wrath (and future Sin chapters).
+    /// </summary>
+    public class GameSessionManager : MonoBehaviour
+    {
+        public static GameSessionManager Instance { get; private set; }
+
+        [Header("Bölüm Verisi (Faz 1: Öfke)")]
+        public SinChapterData wrathChapterData;
+        public string hubSceneName = "Hub_Sanctuary";
+        public string mapSceneName = "Map_Expedition";
+        public string combatSceneName = "Arena_Combat";
+
+        public PersistentSaveData SaveData { get; private set; }
+        public RunState CurrentRun { get; private set; }
+        public ExpeditionMap CurrentMap { get; private set; }
+        public StageNode ActiveStageNode { get; private set; }
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+
+            Application.targetFrameRate = 60;
+            Screen.orientation = ScreenOrientation.AutoRotation;
+            Screen.autorotateToPortrait = false;
+            Screen.autorotateToPortraitUpsideDown = false;
+            Screen.autorotateToLandscapeLeft = true;
+            Screen.autorotateToLandscapeRight = true;
+
+            SaveData = UnitySaveManager.Load();
+            if (GetComponent<HitstopController>() == null) gameObject.AddComponent<HitstopController>();
+            if (GetComponent<ProceduralSfxGenerator>() == null) gameObject.AddComponent<ProceduralSfxGenerator>();
+        }
+
+        private void Start()
+        {
+            if (SceneManager.GetActiveScene().name == "Bootstrap")
+            {
+                GoToSanctuary();
+            }
+        }
+
+        public void GoToSanctuary()
+        {
+            SceneManager.LoadScene(hubSceneName);
+        }
+
+        public void StartWrathExpedition(int? seed = null)
+        {
+            int chosenSeed = seed ?? UnityEngine.Random.Range(1, 999999);
+            CurrentRun = new RunState(SinId.Wrath, 100f);
+            CurrentMap = ExpeditionMapGenerator.GenerateWrathChapterMap(chosenSeed);
+            ActiveStageNode = null;
+            SceneManager.LoadScene(mapSceneName);
+        }
+
+        public void EnterStageNode(StageNode node)
+        {
+            if (node == null) return;
+            ActiveStageNode = node;
+            if (node.NodeType == StageNodeType.RestSanctuary)
+            {
+                // Handled directly inside MapUI rest modal; advances stage upon choice
+                return;
+            }
+            SceneManager.LoadScene(combatSceneName);
+        }
+
+        public void CompleteRestChoice(bool upgradeRelic)
+        {
+            if (CurrentRun == null) return;
+            var mods = CurrentRun.BuildModifierPipeline(SaveData);
+            CurrentRun.RestAtSanctuary(upgradeRelic, mods);
+            CurrentRun.AdvanceStage();
+        }
+
+        public void OnCombatStageCleared(float remainingPlayerHp, RelicSpec pickedRelic)
+        {
+            if (CurrentRun == null) return;
+            CurrentRun.SetPlayerHp(remainingPlayerHp);
+            if (pickedRelic != null) CurrentRun.AddOrUpgradeRelic(pickedRelic);
+
+            if (ActiveStageNode != null && ActiveStageNode.NodeType == StageNodeType.MiniBoss)
+            {
+                CurrentRun.OnMiniBossDefeated(CurrentRun.BuildModifierPipeline(SaveData));
+            }
+
+            if (ActiveStageNode != null && ActiveStageNode.NodeType == StageNodeType.MainBoss)
+            {
+                // Permanently unlock Wrath Sin Power (Passive + Dual-Hold Active Sin Art)
+                SaveData.UnlockSinVictory(CurrentRun.ActiveSin);
+                UnitySaveManager.Save(SaveData);
+                GoToSanctuary();
+                return;
+            }
+
+            CurrentRun.AdvanceStage();
+            SceneManager.LoadScene(mapSceneName);
+        }
+
+        public void OnPlayerDefeatedInRun()
+        {
+            // Chapter death resets active chapter to Stage 1 & clears temporary Relics,
+            // while NEVER modifying permanent Sin powers in SaveData.
+            CurrentRun?.OnPlayerDeath();
+            UnitySaveManager.Save(SaveData);
+            GoToSanctuary();
+        }
+
+        public SinPowerData GetEquippedSinPowerData()
+        {
+            if (SaveData == null || !SaveData.HasAnySinArt || wrathChapterData == null) return null;
+            SinId? eq = SaveData.GetEquippedSinArt();
+            if (eq.HasValue && eq.Value == wrathChapterData.sinId)
+                return wrathChapterData.rewardSinPower;
+            return null;
+        }
+    }
+}

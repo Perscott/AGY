@@ -1,0 +1,19 @@
+{
+  "name": "SevenEmbers.Editor",
+  "rootNamespace": "SevenEmbers.Editor",
+  "references": [
+    "SevenEmbers.Core",
+    "SevenEmbers.Unity"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

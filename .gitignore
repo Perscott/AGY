@@ -1,0 +1,30 @@
+# Unity generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Keep our offline C# test & compile-check projects tracked
+!Tests/SevenEmbers.Core.Tests/SevenEmbers.Core.Tests.csproj
+!Tests/SevenEmbers.UnityCompileCheck/SevenEmbers.UnityCompileCheck.csproj
+
+# .NET test build artifacts
+Tests/**/bin/
+Tests/**/obj/
