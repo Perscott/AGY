@@ -1,5 +1,6 @@
 using System.IO;
 using UnityEditor;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,7 +10,7 @@ using SevenEmbers.Unity;
 namespace SevenEmbers.Editor
 {
     /// <summary>
-    /// One-click Unity Editor builder for Seven Embers Chapter 1 (Wrath):
+    /// One-click Unity Editor & GameCI batchmode builder for Seven Embers Chapter 1 (Wrath):
     /// Generates all ScriptableObjects, stylized 3D character prefabs, all 4 scenes,
     /// Landscape Android 60 FPS settings, and Android APK build command.
     /// </summary>
@@ -61,8 +62,31 @@ namespace SevenEmbers.Editor
         [MenuItem("Seven Embers/3. Build Android APK")]
         public static void BuildAndroidApk()
         {
-            ConfigureAndroidLandscapeSettings();
-            Directory.CreateDirectory("Builds/Android");
+            BuildAndroidApkInternal("Builds/Android/SevenEmbers_Wrath.apk", exitOnFailure: false);
+        }
+
+        /// <summary>
+        /// Entry point called by GameCI (game-ci/unity-builder@v4) in GitHub Actions.
+        /// Generates all Wrath scenes/prefabs/assets on the fly, switches target to Android,
+        /// and writes the APK into build/Android/SevenEmbers_Wrath.apk.
+        /// </summary>
+        public static void BuildAndroidApkForCI()
+        {
+            BuildAndroidApkInternal("build/Android/SevenEmbers_Wrath.apk", exitOnFailure: true);
+        }
+
+        private static void BuildAndroidApkInternal(string outputApkPath, bool exitOnFailure)
+        {
+            // Ensure Android build target is active in headless Linux CI containers
+            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+            EditorUserBuildSettings.buildAppBundle = false;
+
+            // Always build fresh Wrath assets, 3D character prefabs, and all 4 scenes before packaging
+            BuildWrathVerticalSlice();
+
+            string dir = Path.GetDirectoryName(outputApkPath);
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+
             string[] scenes =
             {
                 $"{SceneDir}/Bootstrap.unity",
@@ -73,11 +97,18 @@ namespace SevenEmbers.Editor
             var opts = new BuildPlayerOptions
             {
                 scenes = scenes,
-                locationPathName = "Builds/Android/SevenEmbers_Wrath.apk",
+                locationPathName = outputApkPath,
                 target = BuildTarget.Android,
                 options = BuildOptions.None
             };
-            BuildPipeline.BuildPlayer(opts);
+            BuildReport report = BuildPipeline.BuildPlayer(opts);
+            if (report == null || report.summary.result != BuildResult.Succeeded)
+            {
+                Debug.LogError("[Seven Embers] Android APK build failed!");
+                if (exitOnFailure) EditorApplication.Exit(1);
+                return;
+            }
+            Debug.Log("[Seven Embers] Android APK built successfully at: " + outputApkPath);
         }
 
         private static string BuildBootstrapScene(SinChapterData wrathChapter)

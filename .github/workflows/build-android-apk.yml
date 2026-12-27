@@ -1,17 +1,41 @@
-name: Build Seven Embers Android APK
+name: Build Seven Embers Android APK (GameCI)
 
 on:
   workflow_dispatch:
 
 jobs:
-  build-android:
-    name: Build Android APK (Unity)
+  core-tests:
+    name: Run Core Combat & Map Tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build Unity Android APK via GameCI
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run SevenEmbers.Core tests
+        run: dotnet run --project Tests/SevenEmbers.Core.Tests
+
+  build-android:
+    name: Build Android APK (Unity + GameCI)
+    needs: core-tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+
+      - name: Build Seven Embers Wrath APK via GameCI
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -20,11 +44,13 @@ jobs:
         with:
           targetPlatform: Android
           unityVersion: 6000.0.32f1
-          buildMethod: SevenEmbers.Editor.SevenEmbersProjectBuilder.BuildAndroidApk
-          buildsPath: Builds
+          androidExportType: androidPackage
+          buildMethod: SevenEmbers.Editor.SevenEmbersProjectBuilder.BuildAndroidApkForCI
+          buildsPath: build
 
-      - name: Upload APK Artifact
+      - name: Upload Playable APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SevenEmbers-Wrath-APK
-          path: Builds/Android/*.apk
+          name: SevenEmbers-Wrath-Android-APK
+          path: build/Android/*.apk
+          if-no-files-found: error

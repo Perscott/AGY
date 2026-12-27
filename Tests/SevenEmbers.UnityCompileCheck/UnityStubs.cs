@@ -333,7 +333,26 @@ namespace UnityEditor
         public BuildTarget target;
         public BuildOptions options;
     }
-    public static class BuildPipeline { public static void BuildPlayer(BuildPlayerOptions opts) { } }
+    public static class EditorApplication
+    {
+        public static void Exit(int returnValue) { }
+    }
+    public static class EditorUserBuildSettings
+    {
+        public static bool buildAppBundle;
+        public static bool SwitchActiveBuildTarget(BuildTargetGroup group, BuildTarget target) => true;
+    }
+    public static class BuildPipeline
+    {
+        public static Build.Reporting.BuildReport BuildPlayer(BuildPlayerOptions opts) => new Build.Reporting.BuildReport();
+    }
+
+    namespace Build.Reporting
+    {
+        public enum BuildResult { Unknown, Succeeded, Failed, Cancelled }
+        public struct BuildSummary { public BuildResult result; }
+        public class BuildReport { public BuildSummary summary = new BuildSummary { result = BuildResult.Succeeded }; }
+    }
 
     namespace SceneManagement
     {

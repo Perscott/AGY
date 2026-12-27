@@ -2,9 +2,7 @@
   "name": "SevenEmbers.Unity",
   "rootNamespace": "SevenEmbers.Unity",
   "references": [
-    "SevenEmbers.Core",
-    "Unity.InputSystem",
-    "Unity.TextMeshPro"
+    "SevenEmbers.Core"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
