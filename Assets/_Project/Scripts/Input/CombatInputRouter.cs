@@ -6,7 +6,7 @@ namespace SevenEmbers.Unity
 {
     /// <summary>
     /// Bridges Landscape multi-touch (Left half = 0ms Deflect/Block, Right half = Attack/Deathblow,
-    /// anywhere 4-Way Swipe = Directional Dodge, Dual-Hold = Sin Art, Safe Zone = Flask)
+    /// anywhere 4-Way Swipe = Directional Dodge, Dual-Hold = Sin Art, Safe Zones = Flask / Menu)
     /// and PC Keyboard/Mouse controls into FighterController.
     /// </summary>
     public class CombatInputRouter : MonoBehaviour
@@ -17,8 +17,11 @@ namespace SevenEmbers.Unity
         [Range(0.08f, 0.25f)] public float dualHoldWindowSec = 0.12f;
         [Range(0.15f, 0.45f)] public float dualHoldDurationSec = 0.25f;
 
-        [Header("Ocak Matarası Güvenli Bölge (Normalize Ekran 0..1)")]
-        public Rect flaskSafeRect = new Rect(0.43f, 0.03f, 0.14f, 0.14f);
+        [Header("Güvenli UI Bölgeleri (Normalize Ekran 0..1)")]
+        public Rect flaskSafeRect = new Rect(0.42f, 0.02f, 0.16f, 0.16f);
+        public Rect menuSafeRect = new Rect(0.0f, 0.84f, 0.16f, 0.16f);
+
+        public bool IsInputBlocked { get; set; }
 
         public event Action<InputCommand> OnCommandIssued;
 
@@ -49,6 +52,8 @@ namespace SevenEmbers.Unity
 
         private void Update()
         {
+            if (IsInputBlocked) return;
+
             bool sinArtReady = _isSinArtReadyProvider != null && _isSinArtReadyProvider();
             float now = Time.time;
 
@@ -62,6 +67,7 @@ namespace SevenEmbers.Unity
 
         public void TriggerFlaskFromUiButton()
         {
+            if (IsInputBlocked) return;
             OnCommandIssued?.Invoke(new InputCommand(InputCommandKind.FlaskUse));
         }
 
@@ -76,7 +82,9 @@ namespace SevenEmbers.Unity
                 Touch t = Input.GetTouch(i);
                 float nx = t.position.x / w;
                 float ny = t.position.y / h;
-                bool inFlask = flaskSafeRect.Contains(new Vector2(nx, ny));
+                Vector2 np = new Vector2(nx, ny);
+                if (menuSafeRect.Contains(np)) continue;
+                bool inFlask = flaskSafeRect.Contains(np);
 
                 InputCommand cmd = InputCommand.None;
                 if (t.phase == TouchPhase.Began)
@@ -99,7 +107,7 @@ namespace SevenEmbers.Unity
             if (Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.J) || Input.GetMouseButtonUp(1))
                 OnCommandIssued?.Invoke(new InputCommand(InputCommandKind.BlockRelease));
 
-            // Attack / Deathblow: K, F, or Left Mouse Button (when not clicking UI)
+            // Attack / Deathblow: K or F
             if (Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.F))
                 OnCommandIssued?.Invoke(new InputCommand(InputCommandKind.AttackTap));
 

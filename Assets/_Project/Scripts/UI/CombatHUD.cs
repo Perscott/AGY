@@ -6,8 +6,8 @@ namespace SevenEmbers.Unity
 {
     /// <summary>
     /// Minimalist Landscape Combat HUD: Boss HP + Posture + Sekiro Phase Orbs,
-    /// Player HP + Posture, Safe-Corner Flask button, Sin Art gauge (hidden until unlocked),
-    /// and subtle translucent Left/Right corner hints (no obstructing buttons, no normal deflect ring).
+    /// Player HP + Posture, Safe-Zone Flask & Menu buttons, Sin Art gauge (hidden until unlocked),
+    /// and crisp directional Perilous / Deflect callouts (never a normal deflect timing ring).
     /// </summary>
     public class CombatHUD : MonoBehaviour
     {
@@ -16,6 +16,10 @@ namespace SevenEmbers.Unity
         public Slider bossHpSlider;
         public Slider bossPostureSlider;
         public Image[] phaseOrbImages;
+
+        [Header("Üst Bilgi ve Menü")]
+        public Text stageInfoText;
+        public Button menuButton;
 
         [Header("Oyuncu Arayüzü")]
         public Slider playerHpSlider;
@@ -50,6 +54,21 @@ namespace SevenEmbers.Unity
                 flaskButton.onClick.AddListener(() => _router?.TriggerFlaskFromUiButton());
             }
 
+            if (menuButton != null)
+            {
+                menuButton.onClick.RemoveAllListeners();
+                menuButton.onClick.AddListener(() => GameSessionManager.Instance?.GoToSanctuary());
+            }
+
+            if (stageInfoText != null)
+            {
+                var session = GameSessionManager.Instance;
+                if (session != null && session.IsQuickDuelMode)
+                    stageInfoText.text = "HIZLI DÜELLO";
+                else if (run != null)
+                    stageInfoText.text = $"BÖLÜM I: ÖFKE — AŞAMA {run.CurrentStageNumber}/20";
+            }
+
             bool unlocked = save != null && save.HasAnySinArt;
             if (sinArtPanel != null) sinArtPanel.SetActive(unlocked);
 
@@ -61,16 +80,16 @@ namespace SevenEmbers.Unity
             if (_player != null)
             {
                 if (playerHpSlider != null) playerHpSlider.value = _player.MaxHp > 0f ? _player.CurrentHp / _player.MaxHp : 0f;
-                if (playerHpText != null) playerHpText.text = $"{Mathf.CeilToInt(_player.CurrentHp)} / {Mathf.CeilToInt(_player.MaxHp)}";
+                if (playerHpText != null) playerHpText.text = $"CAN: {Mathf.CeilToInt(_player.CurrentHp)} / {Mathf.CeilToInt(_player.MaxHp)}";
                 if (playerPostureSlider != null && _player.Posture != null) playerPostureSlider.value = _player.Posture.Ratio;
-                if (flaskCountText != null && _player.Flask != null) flaskCountText.text = $"Matara ({_player.Flask.CurrentCharges})";
+                if (flaskCountText != null && _player.Flask != null) flaskCountText.text = $"🔥 Matara ({_player.Flask.CurrentCharges})";
 
                 if (sinArtPanel != null && _player.SinArtGauge != null)
                 {
                     sinArtPanel.SetActive(_player.SinArtGauge.IsUnlocked);
                     if (sinArtSlider != null) sinArtSlider.value = _player.SinArtGauge.CurrentValue;
                     if (sinArtLabel != null)
-                        sinArtLabel.text = _player.SinArtGauge.IsReady ? "SOL+SAĞ BASILI TUT!" : $"Günah Yeteneği %{Mathf.FloorToInt(_player.SinArtGauge.CurrentValue * 100f)}";
+                        sinArtLabel.text = _player.SinArtGauge.IsReady ? "⚡ SOL+SAĞ BASILI TUT!" : $"Günah Yeteneği %{Mathf.FloorToInt(_player.SinArtGauge.CurrentValue * 100f)}";
                 }
             }
 
@@ -78,7 +97,18 @@ namespace SevenEmbers.Unity
             {
                 var ps = target.PhaseController.PhaseState;
                 if (bossNameText != null && target.Profile != null)
-                    bossNameText.text = ps.IsStaggered ? $"{target.Profile.displayName} — İNFAZ AÇIK!" : target.Profile.displayName;
+                {
+                    if (ps.IsStaggered)
+                    {
+                        bossNameText.text = $"⚡ {target.Profile.displayName} — İNFAZ AÇIK (SAĞA DOKUN!) ⚡";
+                        bossNameText.color = new Color(1f, 0.88f, 0.25f);
+                    }
+                    else
+                    {
+                        bossNameText.text = target.Profile.displayName;
+                        bossNameText.color = new Color(1f, 0.90f, 0.72f);
+                    }
+                }
                 if (bossHpSlider != null) bossHpSlider.value = ps.HpRatio;
                 if (bossPostureSlider != null && ps.Posture != null) bossPostureSlider.value = ps.Posture.Ratio;
 

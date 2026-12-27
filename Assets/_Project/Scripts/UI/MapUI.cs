@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 using SevenEmbers.Core;
@@ -6,12 +6,13 @@ using SevenEmbers.Core;
 namespace SevenEmbers.Unity
 {
     /// <summary>
-    /// Renders the 20-stage branching Wrath expedition map, current player status,
-    /// and Rest Sanctuary (Heal vs. Upgrade Relic) choice panel.
+    /// Renders the 20-stage branching Wrath expedition map with a visual 1..20 progress strip,
+    /// clean Turkish node cards, current player status, and Rest Sanctuary modal.
     /// </summary>
     public class MapUI : MonoBehaviour
     {
         public Text headerText;
+        public Text stageStripText;
         public Text statusText;
         public Transform choicesContainer;
         public GameObject restModal;
@@ -62,8 +63,12 @@ namespace SevenEmbers.Unity
 
             if (headerText != null)
                 headerText.text = $"{map.ChapterTitle}  —  Aşama {run.CurrentStageNumber} / 20";
+
+            if (stageStripText != null)
+                stageStripText.text = BuildProgressStrip(run.CurrentStageNumber);
+
             if (statusText != null)
-                statusText.text = $"Can: {Mathf.CeilToInt(run.PlayerHp)}/{Mathf.CeilToInt(run.PlayerMaxHp)}  |  Matara: {run.Flask.CurrentCharges}/{run.Flask.MaxCharges}  |  Yadigâr: {run.RunRelics.Count}";
+                statusText.text = $"❤ Can: {Mathf.CeilToInt(run.PlayerHp)}/{Mathf.CeilToInt(run.PlayerMaxHp)}   |   🔥 Matara: {run.Flask.CurrentCharges}/{run.Flask.MaxCharges}   |   ✦ Yadigâr: {run.RunRelics.Count}";
 
             if (choicesContainer == null) return;
             for (int i = choicesContainer.childCount - 1; i >= 0; i--)
@@ -76,6 +81,21 @@ namespace SevenEmbers.Unity
             }
         }
 
+        private static string BuildProgressStrip(int currentStage)
+        {
+            var sb = new StringBuilder();
+            for (int s = 1; s <= 20; s++)
+            {
+                if (s > 1) sb.Append(" - ");
+                if (s < currentStage) sb.Append("✓");
+                else if (s == currentStage) sb.Append($"[●{s}]");
+                else if (s == 10) sb.Append("⚔10");
+                else if (s == 20) sb.Append("☠20");
+                else sb.Append(s.ToString());
+            }
+            return sb.ToString();
+        }
+
         private void CreateNodeButton(StageNode node)
         {
             var go = new GameObject("NodeBtn_" + node.LaneIndex);
@@ -84,7 +104,7 @@ namespace SevenEmbers.Unity
             var img = go.AddComponent<Image>();
             img.color = GetNodeColor(node.NodeType);
             var rt = go.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(360f, 110f);
+            rt.sizeDelta = new Vector2(360f, 132f);
 
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
@@ -95,14 +115,14 @@ namespace SevenEmbers.Unity
             var txt = txtGo.AddComponent<Text>();
             txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             txt.alignment = TextAnchor.MiddleCenter;
-            txt.fontSize = 22;
+            txt.fontSize = 20;
             txt.color = Color.white;
-            txt.text = $"{node.Title}\n[{node.NodeType}]";
+            txt.text = $"{node.Title}\n\n{GetTurkishTypeLabel(node.NodeType)}";
             var trt = txtGo.GetComponent<RectTransform>();
             trt.anchorMin = Vector2.zero;
             trt.anchorMax = Vector2.one;
-            trt.offsetMin = Vector2.zero;
-            trt.offsetMax = Vector2.zero;
+            trt.offsetMin = new Vector2(12f, 8f);
+            trt.offsetMax = new Vector2(-12f, -8f);
         }
 
         private void OnNodeClicked(StageNode node)
@@ -115,15 +135,27 @@ namespace SevenEmbers.Unity
             GameSessionManager.Instance?.EnterStageNode(node);
         }
 
+        private static string GetTurkishTypeLabel(StageNodeType type)
+        {
+            switch (type)
+            {
+                case StageNodeType.RestSanctuary: return "🔥 Sönük Ocak — Dinlen veya Yadigâr Yükselt";
+                case StageNodeType.EliteTrial: return "⚡ Elit Sınav — Yüksek Ödül";
+                case StageNodeType.MiniBoss: return "⚔ 10. AŞAMA MİNİ-BOSS — Demir Gardiyan";
+                case StageNodeType.MainBoss: return "☠ 20. AŞAMA GÜNAH BOSS — Öfke (2 Faz)";
+                default: return "⚔ Çatışma — Öfke Muhafızları";
+            }
+        }
+
         private static Color GetNodeColor(StageNodeType type)
         {
             switch (type)
             {
-                case StageNodeType.RestSanctuary: return new Color(0.16f, 0.36f, 0.28f, 0.95f);
-                case StageNodeType.EliteTrial: return new Color(0.45f, 0.24f, 0.12f, 0.95f);
-                case StageNodeType.MiniBoss: return new Color(0.58f, 0.16f, 0.22f, 0.98f);
-                case StageNodeType.MainBoss: return new Color(0.75f, 0.10f, 0.14f, 1.0f);
-                default: return new Color(0.18f, 0.16f, 0.24f, 0.95f);
+                case StageNodeType.RestSanctuary: return new Color(0.14f, 0.36f, 0.26f, 0.96f);
+                case StageNodeType.EliteTrial: return new Color(0.48f, 0.24f, 0.12f, 0.96f);
+                case StageNodeType.MiniBoss: return new Color(0.60f, 0.15f, 0.22f, 0.98f);
+                case StageNodeType.MainBoss: return new Color(0.76f, 0.10f, 0.14f, 1.0f);
+                default: return new Color(0.18f, 0.16f, 0.25f, 0.96f);
             }
         }
     }

@@ -8,6 +8,7 @@ namespace UnityEngine
         public string name;
         public static T Instantiate<T>(T original, Vector3 pos, Quaternion rot) where T : Object => original;
         public static void Destroy(Object obj) { }
+        public static void Destroy(Object obj, float t) { }
         public static void DestroyImmediate(Object obj) { }
         public static void DontDestroyOnLoad(Object target) { }
     }
@@ -43,6 +44,9 @@ namespace UnityEngine
     public enum TouchPhase { Began, Moved, Stationary, Ended, Canceled }
     public enum ScreenOrientation { AutoRotation, LandscapeLeft, LandscapeRight }
     public enum KeyCode { Space, J, K, F, W, A, S, D, E, R, Q, UpArrow, DownArrow, LeftArrow, RightArrow }
+    public enum LightType { Spot, Directional, Point }
+    public enum FogMode { Linear, Exponential, ExponentialSquared }
+    public enum ParticleSystemShapeType { Sphere, Circle }
 
     public class GameObject : Object
     {
@@ -97,6 +101,8 @@ namespace UnityEngine
     {
         public static Quaternion identity => default;
         public static Quaternion Euler(float x, float y, float z) => default;
+        public static Quaternion Euler(Vector3 euler) => default;
+        public static Quaternion Slerp(Quaternion a, Quaternion b, float t) => a;
     }
 
     public struct Color
@@ -104,7 +110,9 @@ namespace UnityEngine
         public float r, g, b, a;
         public Color(float r, float g, float b, float a = 1f) { this.r = r; this.g = g; this.b = b; this.a = a; }
         public static Color white => new Color(1, 1, 1, 1);
+        public static Color black => new Color(0, 0, 0, 1);
         public static Color operator *(Color c, float s) => new Color(c.r * s, c.g * s, c.b * s, c.a);
+        public static Color Lerp(Color a, Color b, float t) => a;
     }
 
     public struct Rect
@@ -154,6 +162,15 @@ namespace UnityEngine
         public static float timeScale = 1f;
     }
 
+    public static class RenderSettings
+    {
+        public static Color ambientLight;
+        public static bool fog;
+        public static FogMode fogMode;
+        public static Color fogColor;
+        public static float fogDensity;
+    }
+
     public static class Mathf
     {
         public const float PI = 3.14159265f;
@@ -194,17 +211,79 @@ namespace UnityEngine
         public Color backgroundColor;
     }
 
+    public class Light : Behaviour
+    {
+        public LightType type;
+        public Color color;
+        public float intensity;
+        public float range;
+    }
+
     public class Animator : Behaviour { public void SetTrigger(string n) { } }
     public class Collider : Component { }
     public class Shader : Object { public static Shader Find(string n) => new Shader(); }
     public class Material : Object
     {
+        public Shader shader;
         public Color color;
-        public Material(Shader s) { }
+        public Material(Shader s) { shader = s; }
         public void EnableKeyword(string k) { }
         public void SetColor(string n, Color c) { }
+        public void SetFloat(string n, float v) { }
     }
-    public class MeshRenderer : Component { public Material sharedMaterial; }
+    public class Renderer : Component
+    {
+        public Material sharedMaterial;
+        public Material material;
+    }
+    public class MeshRenderer : Renderer { }
+    public class TrailRenderer : Renderer
+    {
+        public float time;
+        public float startWidth;
+        public float endWidth;
+        public bool emitting;
+        public Color startColor;
+        public Color endColor;
+    }
+    public class ParticleSystemRenderer : Renderer { }
+    public class ParticleSystem : Component
+    {
+        public struct MinMaxCurve
+        {
+            public static implicit operator MinMaxCurve(float v) => default;
+        }
+        public struct MinMaxGradient
+        {
+            public static implicit operator MinMaxGradient(Color c) => default;
+        }
+        public struct MainModule
+        {
+            public float duration;
+            public bool loop;
+            public MinMaxCurve startLifetime;
+            public MinMaxCurve startSpeed;
+            public MinMaxCurve startSize;
+            public MinMaxGradient startColor;
+            public MinMaxCurve gravityModifier;
+            public int maxParticles;
+        }
+        public struct EmissionModule
+        {
+            public bool enabled;
+            public MinMaxCurve rateOverTime;
+        }
+        public struct ShapeModule
+        {
+            public ParticleSystemShapeType shapeType;
+            public float radius;
+        }
+        public MainModule main => default;
+        public EmissionModule emission => default;
+        public ShapeModule shape => default;
+        public void Emit(int count) { }
+    }
+
     public class AudioClip : Object
     {
         public static AudioClip Create(string n, int len, int ch, int freq, bool stream) => new AudioClip();

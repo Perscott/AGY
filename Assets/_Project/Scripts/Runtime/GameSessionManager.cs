@@ -7,7 +7,7 @@ namespace SevenEmbers.Unity
 {
     /// <summary>
     /// Persistent DontDestroyOnLoad session manager coordinating Hub_Sanctuary, Map_Expedition,
-    /// and Arena_Combat for Chapter 1: Wrath (and future Sin chapters).
+    /// and Arena_Combat for Chapter 1: Wrath (and future Sin chapters), plus Quick Duel practice mode.
     /// </summary>
     public class GameSessionManager : MonoBehaviour
     {
@@ -23,6 +23,7 @@ namespace SevenEmbers.Unity
         public RunState CurrentRun { get; private set; }
         public ExpeditionMap CurrentMap { get; private set; }
         public StageNode ActiveStageNode { get; private set; }
+        public bool IsQuickDuelMode { get; private set; }
 
         private void Awake()
         {
@@ -56,16 +57,33 @@ namespace SevenEmbers.Unity
 
         public void GoToSanctuary()
         {
+            IsQuickDuelMode = false;
             SceneManager.LoadScene(hubSceneName);
         }
 
         public void StartWrathExpedition(int? seed = null)
         {
+            IsQuickDuelMode = false;
             int chosenSeed = seed ?? UnityEngine.Random.Range(1, 999999);
             CurrentRun = new RunState(SinId.Wrath, 100f);
             CurrentMap = ExpeditionMapGenerator.GenerateWrathChapterMap(chosenSeed);
             ActiveStageNode = null;
             SceneManager.LoadScene(mapSceneName);
+        }
+
+        /// <summary>
+        /// Launches a direct practice duel against Stage 1 (Kızıl Kılıççı), Stage 10 (Demir Gardiyan Mini-Boss),
+        /// or Stage 20 (Öfke: Zincir Kıran Kızıl Oni Boss) straight from the Main Menu.
+        /// </summary>
+        public void StartQuickDuel(int stageNumber)
+        {
+            IsQuickDuelMode = true;
+            int clamped = Mathf.Clamp(stageNumber, 1, 20);
+            CurrentRun = new RunState(SinId.Wrath, 100f);
+            CurrentMap = ExpeditionMapGenerator.GenerateWrathChapterMap(42);
+            var row = CurrentMap.GetStage(clamped);
+            ActiveStageNode = row.Choices[0];
+            SceneManager.LoadScene(combatSceneName);
         }
 
         public void EnterStageNode(StageNode node)
@@ -74,7 +92,6 @@ namespace SevenEmbers.Unity
             ActiveStageNode = node;
             if (node.NodeType == StageNodeType.RestSanctuary)
             {
-                // Handled directly inside MapUI rest modal; advances stage upon choice
                 return;
             }
             SceneManager.LoadScene(combatSceneName);
@@ -90,6 +107,11 @@ namespace SevenEmbers.Unity
 
         public void OnCombatStageCleared(float remainingPlayerHp, RelicSpec pickedRelic)
         {
+            if (IsQuickDuelMode)
+            {
+                GoToSanctuary();
+                return;
+            }
             if (CurrentRun == null) return;
             CurrentRun.SetPlayerHp(remainingPlayerHp);
             if (pickedRelic != null) CurrentRun.AddOrUpgradeRelic(pickedRelic);
@@ -114,6 +136,11 @@ namespace SevenEmbers.Unity
 
         public void OnPlayerDefeatedInRun()
         {
+            if (IsQuickDuelMode)
+            {
+                GoToSanctuary();
+                return;
+            }
             // Chapter death resets active chapter to Stage 1 & clears temporary Relics,
             // while NEVER modifying permanent Sin powers in SaveData.
             CurrentRun?.OnPlayerDeath();
