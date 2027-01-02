@@ -10,8 +10,8 @@ android {
         applicationId 'com.perscott.sevenembers25d'
         minSdk 24
         targetSdk 34
-        versionCode 3
-        versionName '2.5D-1.0'
+        versionCode 4
+        versionName '2.5D-2.0'
     }
 
     buildTypes {

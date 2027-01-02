@@ -21,236 +21,137 @@
   }
   .screen.active { display: flex; }
 
-  /* ---------- SHARED BUTTONS & PANELS ---------- */
   .btn {
-    border: 1px solid rgba(255, 195, 120, 0.32);
+    border: 1px solid rgba(255, 195, 120, 0.34);
     background: linear-gradient(180deg, rgba(36, 26, 40, 0.92), rgba(18, 13, 24, 0.96));
     color: #f6efe4; font-weight: 700; letter-spacing: 0.4px;
-    border-radius: 10px; cursor: pointer; transition: transform 0.08s ease, filter 0.12s ease, border-color 0.15s ease;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,220,170,0.12);
+    border-radius: 10px; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,220,170,0.14);
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform 0.08s ease, filter 0.12s ease;
   }
-  .btn:active { transform: scale(0.97); filter: brightness(1.15); }
+  .btn:active { transform: scale(0.96); filter: brightness(1.18); }
   .btn-primary {
-    background: linear-gradient(180deg, #b8251e, #6d1012);
-    border-color: rgba(255, 150, 95, 0.72);
-    box-shadow: 0 8px 24px rgba(185, 32, 24, 0.45), inset 0 1px 0 rgba(255,220,170,0.28);
+    background: linear-gradient(180deg, #bf271f, #6e1012);
+    border-color: rgba(255, 155, 98, 0.78);
+    box-shadow: 0 8px 24px rgba(190, 34, 24, 0.48), inset 0 1px 0 rgba(255,220,170,0.28);
   }
   .btn-boss {
-    background: linear-gradient(180deg, #7c1824, #3d0a12);
-    border-color: rgba(255, 95, 85, 0.62);
+    background: linear-gradient(180deg, #831724, #3d0911);
+    border-color: rgba(255, 98, 88, 0.68);
   }
   .btn-mini {
-    background: linear-gradient(180deg, #592222, #2b1014);
-    border-color: rgba(255, 145, 90, 0.5);
+    background: linear-gradient(180deg, #5e2322, #2b1014);
+    border-color: rgba(255, 148, 92, 0.54);
   }
   .btn-ghost {
-    background: rgba(12, 11, 18, 0.78);
-    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(12, 11, 18, 0.80);
+    border-color: rgba(255, 255, 255, 0.2);
   }
 
-  /* ---------- HUB: İLK OCAK MAIN MENU ---------- */
+  /* ---------- HUB: İLK OCAK ---------- */
   #hub-screen {
     flex-direction: column; justify-content: space-between;
-    background-size: cover; background-position: center;
-    padding: 12px 16px 14px;
+    padding: 10px 14px 12px;
   }
-  .hub-vignette {
-    position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(circle at 31% 66%, rgba(255, 125, 42, 0.24), transparent 34%),
-      linear-gradient(90deg, rgba(7,6,11,0.12) 0%, rgba(7,6,11,0.38) 46%, rgba(7,6,11,0.88) 76%, rgba(7,6,11,0.95) 100%),
-      linear-gradient(180deg, rgba(7,6,11,0.72) 0%, transparent 24%, transparent 74%, rgba(7,6,11,0.88) 100%);
+  #hub-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    pointer-events: none; z-index: 0;
   }
-  #hub-hero-sprite {
-    position: absolute; left: 4%; bottom: 8%; height: 64%; max-height: 410px;
-    pointer-events: none; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.85)) drop-shadow(10px 0 22px rgba(255,110,35,0.28));
-    animation: heroBreathe 3.2s ease-in-out infinite;
-    transform-origin: bottom center;
-  }
-  @keyframes heroBreathe {
-    0%, 100% { transform: translateY(0px) scaleY(1); }
-    50% { transform: translateY(-4px) scaleY(1.015); }
-  }
-  #hub-embers { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .hub-top {
     position: relative; z-index: 2; text-align: center;
-    background: rgba(9, 8, 15, 0.68); border: 1px solid rgba(255, 180, 105, 0.22);
-    border-radius: 12px; padding: 8px 14px; backdrop-filter: blur(4px);
+    background: rgba(9, 8, 15, 0.68); border: 1px solid rgba(255, 180, 105, 0.24);
+    border-radius: 12px; padding: 7px 14px;
   }
   .hub-title {
-    font-size: clamp(19px, 3.2vw, 30px); font-weight: 900; letter-spacing: 3px;
-    color: #ffd996; text-shadow: 0 2px 14px rgba(255, 105, 35, 0.55);
+    font-size: clamp(18px, 3vw, 28px); font-weight: 900; letter-spacing: 3px;
+    color: #ffd996; text-shadow: 0 2px 14px rgba(255, 105, 35, 0.6);
   }
-  .hub-sub { font-size: clamp(11px, 1.5vw, 13px); color: #cfc3b4; margin-top: 2px; }
+  .hub-sub { font-size: clamp(11px, 1.4vw, 13px); color: #d5c7b8; margin-top: 2px; }
   .sin-gates {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px;
-    font-size: 11px; font-weight: 700;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 5px;
+    font-size: 10.5px; font-weight: 700;
   }
   .sin-pill {
     padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,0.06);
-    color: #8f8798; border: 1px solid rgba(255,255,255,0.08);
+    color: #938a9c; border: 1px solid rgba(255,255,255,0.08);
   }
-  .sin-pill.unlocked {
-    background: rgba(196, 38, 28, 0.32); color: #ffcf96; border-color: rgba(255, 128, 66, 0.65);
-  }
-  .sin-pill.slain {
-    background: rgba(215, 152, 32, 0.28); color: #ffe79a; border-color: rgba(255, 210, 95, 0.78);
-  }
+  .sin-pill.unlocked { background: rgba(196, 38, 28, 0.34); color: #ffcf96; border-color: rgba(255, 128, 66, 0.7); }
+  .sin-pill.slain { background: rgba(215, 152, 32, 0.32); color: #ffe79a; border-color: rgba(255, 210, 95, 0.8); }
 
   .hub-body {
     position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: flex-end;
-    padding: 8px 4px;
+    padding: 6px 4px;
   }
   .hub-panel {
-    width: min(460px, 60vw); max-width: 100%;
-    background: rgba(11, 9, 18, 0.84); border: 1px solid rgba(255, 175, 100, 0.28);
-    border-radius: 14px; padding: 12px 14px; backdrop-filter: blur(6px);
-    display: flex; flex-direction: column; gap: 8px;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.75);
+    width: min(440px, 56vw); max-width: 100%;
+    background: rgba(10, 8, 16, 0.84); border: 1px solid rgba(255, 175, 100, 0.3);
+    border-radius: 14px; padding: 11px 13px;
+    display: flex; flex-direction: column; gap: 7px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.78);
   }
   .hub-section-label {
-    font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.5px;
     color: #f3b878; text-align: center; margin-top: 2px; font-weight: 800;
   }
-  .duel-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-  }
-  .duel-grid .btn { padding: 8px 8px; font-size: 12px; line-height: 1.2; text-align: center; }
+  .duel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .duel-grid .btn { padding: 7px 6px; font-size: 11.5px; line-height: 1.2; text-align: center; }
   .duel-grid .span-2 { grid-column: span 2; }
   .hub-bottom {
     position: relative; z-index: 2;
-    background: rgba(9, 8, 15, 0.78); border: 1px solid rgba(255, 180, 105, 0.2);
-    border-radius: 10px; padding: 7px 12px; font-size: 12px; color: #e2d6c5;
+    background: rgba(9, 8, 15, 0.8); border: 1px solid rgba(255, 180, 105, 0.22);
+    border-radius: 10px; padding: 6px 12px; font-size: 11.5px; color: #e2d6c5;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
   }
 
   /* ---------- MAP SCREEN ---------- */
   #map-screen {
     flex-direction: column; justify-content: space-between; align-items: center;
-    background: radial-gradient(circle at 50% 25%, #23111c 0%, #0b0912 68%, #060509 100%);
-    padding: 16px;
+    background: radial-gradient(circle at 50% 25%, #24111c 0%, #0b0912 68%, #060509 100%);
+    padding: 14px;
   }
   .map-header { text-align: center; width: 100%; max-width: 980px; }
-  .map-header h2 { font-size: clamp(18px, 3vw, 26px); color: #ffd996; letter-spacing: 1.5px; }
-  .map-status { margin-top: 6px; font-size: 13px; color: #d6d0dc; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-  .stage-track {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
-    margin-top: 10px; max-width: 960px;
-  }
+  .map-header h2 { font-size: clamp(17px, 2.8vw, 25px); color: #ffd996; letter-spacing: 1.5px; }
+  .map-status { margin-top: 5px; font-size: 13px; color: #d6d0dc; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .stage-track { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 8px; max-width: 960px; }
   .stage-dot {
-    width: 30px; height: 26px; border-radius: 6px; font-size: 11px; font-weight: 800;
+    width: 28px; height: 24px; border-radius: 6px; font-size: 10.5px; font-weight: 800;
     display: flex; align-items: center; justify-content: center;
     background: rgba(255,255,255,0.06); color: #8c8497; border: 1px solid rgba(255,255,255,0.1);
   }
   .stage-dot.done { background: rgba(45, 130, 86, 0.35); color: #8ef0bc; border-color: rgba(88, 212, 145, 0.5); }
-  .stage-dot.cur { background: rgba(215, 58, 36, 0.85); color: #fff; border-color: #ffd085; transform: scale(1.12); box-shadow: 0 0 12px rgba(255, 105, 48, 0.7); }
+  .stage-dot.cur { background: rgba(215, 58, 36, 0.9); color: #fff; border-color: #ffd085; transform: scale(1.12); box-shadow: 0 0 12px rgba(255, 105, 48, 0.75); }
   .stage-dot.boss { border-color: rgba(255, 85, 70, 0.65); color: #ff9c90; }
-  .map-choices {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; width: 100%; max-width: 920px;
-  }
+  .map-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: 100%; max-width: 920px; }
   .node-card {
-    flex: 1 1 250px; max-width: 340px; min-height: 135px; padding: 16px;
+    flex: 1 1 240px; max-width: 340px; min-height: 122px; padding: 14px;
     border-radius: 14px; cursor: pointer; text-align: center;
-    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
     border: 1px solid rgba(255, 185, 115, 0.35);
     background: linear-gradient(180deg, rgba(35, 22, 34, 0.94), rgba(16, 11, 20, 0.98));
-    box-shadow: 0 12px 28px rgba(0,0,0,0.6); transition: transform 0.1s ease, border-color 0.15s ease;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.6);
   }
   .node-card:active { transform: scale(0.97); }
   .node-card.rest { background: linear-gradient(180deg, rgba(22, 58, 44, 0.94), rgba(11, 28, 22, 0.98)); border-color: rgba(95, 220, 155, 0.55); }
   .node-card.elite { background: linear-gradient(180deg, rgba(78, 34, 18, 0.94), rgba(34, 14, 10, 0.98)); border-color: rgba(255, 155, 65, 0.65); }
   .node-card.boss { background: linear-gradient(180deg, rgba(115, 18, 24, 0.96), rgba(45, 7, 12, 0.98)); border-color: rgba(255, 92, 78, 0.85); }
-  .node-card h3 { font-size: 17px; color: #ffe2ad; }
-  .node-card p { font-size: 12px; color: #d5c7ba; line-height: 1.35; }
+  .node-card h3 { font-size: 16px; color: #ffe2ad; }
+  .node-card p { font-size: 12px; color: #d5c7ba; line-height: 1.3; }
 
-  /* ---------- ARENA COMBAT SCREEN ---------- */
-  #arena-screen {
-    position: absolute; inset: 0; overflow: hidden; background: #07060b;
-  }
-  #camera-shake-wrap {
-    position: absolute; inset: -16px;
-    transition: transform 0.04s linear;
-    will-change: transform;
-  }
-  #arena-bg {
-    position: absolute; inset: 0; background-size: cover; background-position: center bottom;
-    filter: brightness(0.92) contrast(1.06);
-  }
-  #arena-atmosphere {
-    position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(circle at 50% 62%, rgba(255, 118, 42, 0.14), transparent 44%),
-      linear-gradient(180deg, rgba(5,4,10,0.62) 0%, transparent 25%, transparent 78%, rgba(5,4,10,0.72) 100%);
-  }
-  #stage-layer {
-    position: absolute; inset: 16px; pointer-events: none;
-  }
-  .fighter-wrap {
-    position: absolute; bottom: 13%;
-    transform-origin: bottom center;
-    will-change: transform, filter;
-  }
-  .fighter-shadow {
-    position: absolute; left: 50%; bottom: 4%;
-    width: 68%; height: 22px; transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.35) 55%, transparent 75%);
-    border-radius: 50%; pointer-events: none;
-  }
-  .fighter-ring {
-    position: absolute; left: 50%; bottom: 2.5%;
-    width: 78%; height: 26px; transform: translateX(-50%);
-    border-radius: 50%; pointer-events: none; opacity: 0.65;
-  }
-  .player-ring { border: 2px solid rgba(90, 215, 255, 0.72); box-shadow: 0 0 14px rgba(80, 200, 255, 0.45); }
-  .enemy-ring { border: 2px solid rgba(255, 72, 48, 0.75); box-shadow: 0 0 16px rgba(255, 65, 40, 0.5); }
-  .enemy-ring.staggered { border: 3px solid #ffd84a; box-shadow: 0 0 26px rgba(255, 216, 74, 0.95); animation: pulseGold 0.45s ease-in-out infinite alternate; }
-  @keyframes pulseGold { from { transform: translateX(-50%) scale(0.95); } to { transform: translateX(-50%) scale(1.12); } }
+  /* ---------- ARENA COMBAT (60 FPS GPU CANVAS) ---------- */
+  #arena-screen { position: absolute; inset: 0; overflow: hidden; background: #07060b; }
+  #game-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+  #touch-surface { position: absolute; inset: 0; z-index: 15; }
 
-  .fighter-img {
-    display: block; height: 100%; width: auto; object-fit: contain;
-    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.72));
-    pointer-events: none;
-  }
-  #player-wrap { left: 17%; height: clamp(195px, 50vh, 360px); z-index: 6; }
-  #enemy-wrap-0 { right: 16%; height: clamp(210px, 54vh, 385px); z-index: 5; }
-  #enemy-wrap-1 { right: 4%; bottom: 18%; height: clamp(175px, 44vh, 315px); z-index: 4; opacity: 0.92; }
-
-  /* Glint star on enemy blade right before normal swing (pure Sekiro blade flash — NO timing circle!) */
-  .blade-glint {
-    position: absolute; width: 46px; height: 46px; pointer-events: none; opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-    transition: opacity 0.06s linear;
-  }
-
-  /* Full-screen SVG VFX layer (Slash Crescent Arcs, Spark Shards, Shockwave Rings, Perilous Cues) */
-  #vfx-svg {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 12; overflow: visible;
-  }
-  #screen-flash {
-    position: absolute; inset: 0; pointer-events: none; z-index: 15; opacity: 0;
-    transition: opacity 0.14s ease-out;
-  }
-
-  /* ---------- COMBAT HUD ---------- */
   #hud {
     position: absolute; inset: 0; pointer-events: none; z-index: 20;
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: 10px 14px 10px;
+    padding: 8px 14px 10px;
   }
-  .hud-top {
-    display: grid; grid-template-columns: 110px 1fr 140px; align-items: start; gap: 8px;
-  }
-  .hud-menu-btn {
-    pointer-events: auto; padding: 6px 10px; font-size: 12px; border-radius: 8px;
-  }
-  .boss-box {
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-  }
-  .boss-name-row {
-    display: flex; align-items: center; gap: 10px;
-  }
+  .hud-top { display: grid; grid-template-columns: 104px 1fr 140px; align-items: start; gap: 8px; }
+  .hud-menu-btn { pointer-events: auto; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .boss-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .boss-name-row { display: flex; align-items: center; gap: 10px; }
   .phase-orbs { display: flex; gap: 6px; }
   .orb {
     width: 15px; height: 15px; border-radius: 50%;
@@ -259,56 +160,49 @@
   }
   .orb.spent { background: #26232d; border-color: #554f62; box-shadow: none; }
   #boss-name {
-    font-size: clamp(13px, 2.2vw, 18px); font-weight: 900; letter-spacing: 1px;
+    font-size: clamp(13px, 2.1vw, 18px); font-weight: 900; letter-spacing: 1px;
     color: #ffe7bd; text-shadow: 0 2px 10px rgba(0,0,0,0.95);
   }
   #boss-name.stagger { color: #ffe052; text-shadow: 0 0 16px rgba(255, 200, 35, 0.95); }
   .bar-shell {
-    width: min(460px, 56vw); height: 13px; border-radius: 99px;
-    background: rgba(10, 8, 16, 0.86); border: 1px solid rgba(255, 205, 145, 0.3);
-    overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.7);
+    width: min(460px, 56vw); height: 12px; border-radius: 99px;
+    background: rgba(10, 8, 16, 0.86); border: 1px solid rgba(255, 205, 145, 0.34);
+    overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.75);
   }
   .bar-shell.thin { width: min(380px, 46vw); height: 8px; }
-  .bar-fill { height: 100%; width: 100%; transition: width 0.08s linear; }
-  .fill-boss-hp { background: linear-gradient(90deg, #a61418, #e83226); }
+  .bar-fill { height: 100%; width: 100%; transition: width 0.06s linear; }
+  .fill-boss-hp { background: linear-gradient(90deg, #a61418, #ee3528); }
   .fill-boss-posture { background: linear-gradient(90deg, #d89515, #ffe252); }
   .fill-player-hp { background: linear-gradient(90deg, #17824b, #34d17a); }
   .fill-player-posture { background: linear-gradient(90deg, #1d7db8, #63d8ff); }
   .fill-sin { background: linear-gradient(90deg, #c93212, #ff9d2e); }
-  .stage-badge {
-    text-align: right; font-size: 11px; font-weight: 800; color: #f7c782;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.9);
-  }
+  .stage-badge { text-align: right; font-size: 11px; font-weight: 800; color: #f7c782; text-shadow: 0 2px 6px #000; }
 
-  /* Center Callouts + Perilous Alert */
   #callout-wrap {
-    position: absolute; top: 21%; left: 50%; transform: translateX(-50%);
+    position: absolute; top: 19%; left: 50%; transform: translateX(-50%);
     text-align: center; pointer-events: none; width: min(92vw, 680px);
   }
   #callout-title {
-    font-size: clamp(19px, 3.6vw, 30px); font-weight: 900; letter-spacing: 1.5px;
-    text-shadow: 0 3px 14px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.8);
+    font-size: clamp(18px, 3.4vw, 28px); font-weight: 900; letter-spacing: 1.5px;
+    text-shadow: 0 3px 14px rgba(0,0,0,0.98), 0 0 20px rgba(0,0,0,0.85);
   }
   #callout-sub {
-    font-size: clamp(12px, 1.9vw, 15px); font-weight: 700; color: #ffebc7; margin-top: 2px;
+    font-size: clamp(11.5px, 1.8vw, 14.5px); font-weight: 700; color: #ffebc7; margin-top: 2px;
     text-shadow: 0 2px 10px rgba(0,0,0,0.95);
   }
   #perilous-banner {
-    display: none; margin: 4px auto 0; padding: 6px 18px; border-radius: 99px;
-    background: rgba(165, 16, 18, 0.90); border: 2px solid #ff9482;
-    color: #fff; font-size: clamp(14px, 2.5vw, 20px); font-weight: 900; letter-spacing: 1px;
-    box-shadow: 0 0 28px rgba(255, 38, 28, 0.85); width: fit-content;
-    animation: perilPulse 0.22s ease-in-out infinite alternate;
+    display: none; margin: 5px auto 0; padding: 5px 18px; border-radius: 99px;
+    background: rgba(175, 16, 18, 0.92); border: 2px solid #ff9482;
+    color: #fff; font-size: clamp(13px, 2.3vw, 19px); font-weight: 900; letter-spacing: 1px;
+    box-shadow: 0 0 28px rgba(255, 38, 28, 0.9); width: fit-content;
+    animation: perilPulse 0.2s ease-in-out infinite alternate;
   }
   @keyframes perilPulse { from { transform: scale(0.97); } to { transform: scale(1.06); } }
 
-  /* Bottom HUD */
-  .hud-bottom {
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px;
-  }
+  .hud-bottom { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px; }
   .player-bars { display: flex; flex-direction: column; gap: 4px; max-width: 240px; }
-  .player-bars .bar-shell { width: 100%; height: 12px; }
-  .player-bars .bar-shell.thin { width: 100%; height: 8px; }
+  .player-bars .bar-shell { width: 100%; height: 11px; }
+  .player-bars .bar-shell.thin { width: 100%; height: 7px; }
   .mini-label { font-size: 11px; font-weight: 800; color: #e8e0d5; text-shadow: 0 1px 6px #000; }
 
   #flask-btn {
@@ -318,9 +212,7 @@
   }
   #flask-btn:disabled { opacity: 0.45; filter: grayscale(0.7); }
 
-  .sin-art-box {
-    display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
-  }
+  .sin-art-box { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
   .sin-art-box .bar-shell { width: min(210px, 28vw); height: 11px; }
   .touch-hints {
     position: absolute; bottom: 2px; left: 0; right: 0;
@@ -328,15 +220,9 @@
     font-size: 10px; color: rgba(255, 240, 220, 0.48); pointer-events: none;
   }
 
-  /* Touch capture overlay sits BELOW clickable HUD buttons */
-  #touch-surface {
-    position: absolute; inset: 0; z-index: 18;
-  }
-
-  /* Modals */
   .modal-backdrop {
     position: absolute; inset: 0; z-index: 40;
-    background: rgba(6, 5, 11, 0.92); backdrop-filter: blur(6px);
+    background: rgba(6, 5, 11, 0.92);
     display: none; flex-direction: column; align-items: center; justify-content: center;
     padding: 16px; text-align: center;
   }
@@ -344,49 +230,27 @@
   .modal-card {
     width: min(760px, 95vw); max-height: 90vh; overflow-y: auto;
     background: rgba(16, 13, 24, 0.98); border: 1px solid rgba(255, 182, 105, 0.35);
-    border-radius: 16px; padding: 18px 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.85);
+    border-radius: 16px; padding: 16px 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.85);
   }
-  .modal-card h2 { color: #ffd996; font-size: clamp(17px, 2.8vw, 24px); margin-bottom: 10px; }
-  .guide-list { text-align: left; font-size: 13px; line-height: 1.55; color: #e2d9ce; display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .modal-card h2 { color: #ffd996; font-size: clamp(16px, 2.6vw, 23px); margin-bottom: 10px; }
+  .guide-list { text-align: left; font-size: 12.5px; line-height: 1.5; color: #e2d9ce; display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
   .guide-list b { color: #ffcf82; }
-  .relic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+  .relic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin-top: 12px; }
   .relic-card {
     padding: 12px; border-radius: 12px; cursor: pointer; text-align: left;
     background: linear-gradient(180deg, rgba(44, 24, 28, 0.95), rgba(20, 12, 18, 0.98));
-    border: 1px solid rgba(255, 175, 95, 0.48); transition: transform 0.1s ease;
+    border: 1px solid rgba(255, 175, 95, 0.48);
   }
   .relic-card:active { transform: scale(0.97); }
   .relic-card h4 { color: #ffd98d; font-size: 14px; margin-bottom: 4px; }
   .relic-card p { color: #d5c8bc; font-size: 12px; line-height: 1.35; }
-
-  /* Floating ambient ember particles */
-  .ember-dot {
-    position: absolute; border-radius: 50%;
-    background: radial-gradient(circle, #ffe49e 0%, #ff6c1e 65%, transparent 100%);
-    pointer-events: none; animation: emberRise linear infinite;
-  }
-  @keyframes emberRise {
-    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
-    15% { opacity: 0.9; }
-    85% { opacity: 0.7; }
-    100% { transform: translateY(-78vh) translateX(35px) scale(0.2); opacity: 0; }
-  }
-
-  @media (max-width: 680px) {
-    #hub-hero-sprite { left: -2%; height: 48%; bottom: 11%; opacity: 0.92; }
-    .hub-panel { width: min(370px, 70vw); padding: 10px; }
-    #player-wrap { left: 8%; height: clamp(165px, 46vh, 270px); }
-    #enemy-wrap-0 { right: 8%; height: clamp(180px, 50vh, 295px); }
-  }
 </style>
 </head>
 <body>
 <div id="app">
   <!-- ================= HUB: İLK OCAK ================= -->
   <section id="hub-screen" class="screen active">
-    <div class="hub-vignette"></div>
-    <div id="hub-embers"></div>
-    <img id="hub-hero-sprite" alt="Kül Ronin" />
+    <canvas id="hub-canvas"></canvas>
 
     <div class="hub-top">
       <div class="hub-title">SEVEN EMBERS — YEDİ OCAK</div>
@@ -396,7 +260,7 @@
 
     <div class="hub-body">
       <div class="hub-panel">
-        <button class="btn btn-primary" style="padding:12px 14px; font-size:14px;" onclick="startExpedition()">
+        <button class="btn btn-primary" style="padding:11px 14px; font-size:13.5px;" onclick="startExpedition()">
           ⚔ BÖLÜM I: ÖFKE — 20 AŞAMALI SEFER
         </button>
 
@@ -410,7 +274,7 @@
           <button class="btn btn-boss span-2" onclick="startQuickDuel('boss_wrath')">☠ 20. AŞAMA BOSS: ÖFKE — KIZIL ONİ (2 FAZ)</button>
         </div>
 
-        <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="toggleGuide(true)">
+        <button class="btn btn-ghost" style="padding:7px 12px; font-size:11.5px;" onclick="toggleGuide(true)">
           📖 KONTROL &amp; SAVAŞ DİSİPLİNİ REHBERİ
         </button>
       </div>
@@ -418,7 +282,7 @@
 
     <div class="hub-bottom">
       <div id="hub-seals-text">Kalıcı Günah Mühürleri yükleniyor...</div>
-      <div style="font-size:11px; color:#b6a99d;">PC: Space/J Deflect · K/F Saldır · WASD Kaçın · R Matara</div>
+      <div style="font-size:10.5px; color:#b6a99d;">Sol: Deflect/Blok · Sağ: Saldır/İnfaz · 4 Yön Kaydır: Kaçın</div>
     </div>
   </section>
 
@@ -430,46 +294,14 @@
       <div id="stage-track" class="stage-track"></div>
     </div>
     <div id="map-choices" class="map-choices"></div>
-    <button class="btn btn-ghost" style="padding:10px 20px; font-size:13px;" onclick="goToHub()">◀ İlk Ocak'a Dön</button>
+    <button class="btn btn-ghost" style="padding:9px 20px; font-size:13px;" onclick="goToHub()">◀ İlk Ocak'a Dön</button>
   </section>
 
   <!-- ================= ARENA COMBAT ================= -->
   <section id="arena-screen" class="screen">
-    <div id="camera-shake-wrap">
-      <div id="arena-bg"></div>
-      <div id="arena-atmosphere"></div>
-
-      <div id="stage-layer">
-        <!-- Player Fighter -->
-        <div id="player-wrap" class="fighter-wrap">
-          <div class="fighter-shadow"></div>
-          <div class="fighter-ring player-ring"></div>
-          <img id="player-img" class="fighter-img" alt="Kül Ronin" />
-        </div>
-
-        <!-- Primary Enemy -->
-        <div id="enemy-wrap-0" class="fighter-wrap">
-          <div class="fighter-shadow"></div>
-          <div id="enemy-ring-0" class="fighter-ring enemy-ring"></div>
-          <img id="enemy-img-0" class="fighter-img" alt="Düşman" />
-        </div>
-
-        <!-- Secondary Enemy (for multi-enemy stages) -->
-        <div id="enemy-wrap-1" class="fighter-wrap" style="display:none;">
-          <div class="fighter-shadow"></div>
-          <div id="enemy-ring-1" class="fighter-ring enemy-ring"></div>
-          <img id="enemy-img-1" class="fighter-img" alt="Yan Düşman" />
-        </div>
-      </div>
-
-      <!-- Crisp Vector VFX Overlay (Slash Arcs, Sparks, Shockwave Rings, Perilous Beams, Glint) -->
-      <svg id="vfx-svg" viewBox="0 0 1280 720" preserveAspectRatio="none"></svg>
-    </div>
-
-    <div id="screen-flash"></div>
+    <canvas id="game-canvas"></canvas>
     <div id="touch-surface"></div>
 
-    <!-- Minimalist Landscape HUD -->
     <div id="hud">
       <div class="hud-top">
         <button class="btn btn-ghost hud-menu-btn" onclick="goToHub()">◀ MENÜ</button>
@@ -506,7 +338,7 @@
       </div>
 
       <div class="touch-hints">
-        <span>SOL EKRAN: 0ms DEFLECT / BASILI TUT: BLOK · 4 YÖN KAYDIR: KAÇIN</span>
+        <span>SOL EKRAN: 0ms DEFLECT / BLOK · 4 YÖN KAYDIR: KAÇIN</span>
         <span>SAĞ EKRAN: SALDIR / İNFAZ</span>
       </div>
     </div>
@@ -517,14 +349,14 @@
     <div class="modal-card">
       <h2>SEVEN EMBERS — SAVAŞ DİSİPLİNİ &amp; KONTROLLER</h2>
       <div class="guide-list">
-        <div>• <b>SOL EKRAN (PC: Space / J):</b> Düşmanın kılıcı parlayıp sana <b>tam inerken</b> bas → <b>KUSURSUZ DEFLECT!</b> Hasar almazsın, düşmanın sarı duruşu ağır kırılır ve <b>Karşı Vuruş Açığı</b> kazanırsın. Basılı tutmak normal blok yapar.</div>
-        <div>• <b>SAĞ EKRAN (PC: K / F):</b> Saldırı ve <b>İnfaz</b>. <b>DİKKAT:</b> Düşman savunmadayken rastgele spam yaparsan saldırını <b>bloklar</b> ve 2. blokta <b>anında karşı saldırıya geçer!</b> Önce Deflect veya Kaçınma ile açık yakala.</div>
+        <div>• <b>SOL EKRAN (PC: Space / J):</b> Düşmanın kılıcı parlayıp sana <b>tam inerken</b> bas → <b>KUSURSUZ DEFLECT!</b> Hasar almazsın, düşmanın sarı duruşu ağır kırılır ve <b>Karşı Vuruş Açığı</b> açılır. Basılı tutmak normal blok yapar.</div>
+        <div>• <b>SAĞ EKRAN (PC: K / F):</b> Saldırı ve <b>İnfaz</b>. <b>DİKKAT:</b> Düşman savunmadayken rastgele spam yaparsan saldırını <b>bloklar</b> ve 2. blokta <b>anında karşı saldırıya geçer!</b></div>
         <div>• <b>4 YÖNLÜ SWIPE (Ekranın her yerinden kaydır · PC: WASD / Oklar):</b> Kırmızı tehlikeli saldırılar bloklanamaz!
           <br/>&nbsp;&nbsp;↑ <b>Yukarı Kaydır:</b> Yerden Süpürme saldırısının üstünden <b>ZIPLA</b>
           <br/>&nbsp;&nbsp;← / → <b>Yana Kaydır:</b> İleri Saplama mızrağından <b>YANA KAÇ</b>
           <br/>&nbsp;&nbsp;↓ <b>Aşağı Kaydır:</b> Ağır Ezici darbeden <b>GERİ KAÇ</b>
         </div>
-        <div>• <b>İNFAZ (MÜHÜR KIRMA):</b> Düşmanın sarı duruş barı %100 olunca diz çöker → <b>SAĞ EKRANA DOKUN</b>, mevcut fazı canı ne olursa olsun anında bitir!</div>
+        <div>• <b>İNFAZ (MÜHÜR KIRMA):</b> Düşmanın sarı duruş barı %100 olunca diz çöker → <b>SAĞ EKRANA DOKUN</b>, mevcut fazı anında bitir!</div>
         <div>• <b>GÜNAH YETENEĞİ (Sol+Sağ Basılı Tut · PC: E):</b> 20. Aşamada <b>Öfke: Kızıl Oni</b>'yi yendiğinde kalıcı olarak açılır ve ölümde asla sıfırlanmaz.</div>
       </div>
       <button class="btn btn-primary" style="padding:10px 26px; font-size:14px;" onclick="toggleGuide(false)">ANLADIM — KAPAT</button>
@@ -552,24 +384,14 @@
 </div>
 
 <script>
-const ASSETS = {
-  "ronin_idle": "assets/ronin_idle.webp",
-  "ronin_deflect": "assets/ronin_deflect.webp",
-  "ronin_slash": "assets/ronin_slash.webp",
-  "swordsman": "assets/swordsman.webp",
-  "spearman": "assets/spearman.webp",
-  "reaper": "assets/reaper.webp",
-  "axeman": "assets/axeman.webp",
-  "iron_jailer": "assets/iron_jailer.webp",
-  "boss_idle": "assets/boss_idle.webp",
-  "boss_windup": "assets/boss_windup.webp",
-  "boss_strike": "assets/boss_strike.webp",
-  "bg_sanctuary": "assets/bg_sanctuary.webp",
-  "bg_arena": "assets/bg_arena.webp"
-};
+// ============================================================
+// 1. PAINTED BACKGROUNDS LOADER (Safe fallback if loading)
+// ============================================================
+const bgSanctuary = new Image(); bgSanctuary.src = 'assets/bg_sanctuary.webp';
+const bgArena = new Image(); bgArena.src = 'assets/bg_arena.webp';
 
 // ============================================================
-// 1. WEB AUDIO DARK-FANTASY SFX ENGINE (Zero external audio files)
+// 2. WEB AUDIO DARK-FANTASY SFX ENGINE
 // ============================================================
 let audioCtx = null;
 function ensureAudio() {
@@ -579,14 +401,11 @@ function ensureAudio() {
   }
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 }
-
 function playTone(freq, freqEnd, dur, type = 'triangle', gainVal = 0.22, delay = 0) {
   try {
-    ensureAudio();
-    if (!audioCtx) return;
+    ensureAudio(); if (!audioCtx) return;
     const t = audioCtx.currentTime + delay;
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, t);
     osc.frequency.exponentialRampToValueAtTime(Math.max(25, freqEnd), t + dur);
@@ -596,85 +415,52 @@ function playTone(freq, freqEnd, dur, type = 'triangle', gainVal = 0.22, delay =
     osc.start(t); osc.stop(t + dur + 0.02);
   } catch (e) {}
 }
-
 function playNoise(dur, filterFreq, gainVal = 0.22, delay = 0) {
   try {
-    ensureAudio();
-    if (!audioCtx) return;
+    ensureAudio(); if (!audioCtx) return;
     const t = audioCtx.currentTime + delay;
     const len = Math.floor(audioCtx.sampleRate * dur);
     const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
     const data = buf.getChannelData(0);
     for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    const flt = audioCtx.createBiquadFilter();
-    flt.type = 'bandpass'; flt.frequency.value = filterFreq; flt.Q.value = 1.4;
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const flt = audioCtx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = filterFreq; flt.Q.value = 1.4;
     const g = audioCtx.createGain();
-    g.gain.setValueAtTime(gainVal, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    g.gain.setValueAtTime(gainVal, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
     src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
     src.start(t);
   } catch (e) {}
 }
-
 const SFX = {
-  glint() { playTone(1850, 2750, 0.09, 'sine', 0.14); },
+  glint() { playTone(1950, 2900, 0.09, 'sine', 0.16); },
   deflect() {
-    playTone(1480, 920, 0.26, 'triangle', 0.28);
-    playTone(2320, 1780, 0.22, 'sine', 0.22);
-    playTone(3450, 2600, 0.16, 'sine', 0.14);
-    playNoise(0.11, 4200, 0.28);
+    playTone(1520, 940, 0.28, 'triangle', 0.30);
+    playTone(2420, 1840, 0.24, 'sine', 0.24);
+    playTone(3600, 2750, 0.18, 'sine', 0.16);
+    playNoise(0.12, 4400, 0.30);
   },
-  block() {
-    playTone(420, 180, 0.14, 'sawtooth', 0.22);
-    playNoise(0.09, 1400, 0.24);
-  },
+  block() { playTone(430, 175, 0.15, 'sawtooth', 0.24); playNoise(0.09, 1400, 0.24); },
   slash(heavy = false) {
-    playNoise(heavy ? 0.20 : 0.12, heavy ? 1200 : 2400, heavy ? 0.30 : 0.20);
-    playTone(heavy ? 320 : 620, heavy ? 90 : 180, heavy ? 0.18 : 0.10, 'sawtooth', 0.14);
+    playNoise(heavy ? 0.20 : 0.12, heavy ? 1150 : 2500, heavy ? 0.32 : 0.22);
+    playTone(heavy ? 310 : 640, heavy ? 85 : 190, heavy ? 0.18 : 0.10, 'sawtooth', 0.15);
   },
-  hit() {
-    playTone(150, 48, 0.22, 'sawtooth', 0.32);
-    playNoise(0.16, 850, 0.34);
-  },
-  perilous() {
-    playTone(540, 220, 0.32, 'sawtooth', 0.22);
-    playTone(810, 330, 0.28, 'triangle', 0.16, 0.04);
-  },
-  dodge() {
-    playNoise(0.13, 3000, 0.16);
-    playTone(520, 880, 0.11, 'sine', 0.12);
-  },
-  stagger() {
-    playTone(380, 760, 0.35, 'triangle', 0.26);
-    playTone(760, 1140, 0.42, 'sine', 0.20, 0.06);
-  },
-  deathblow() {
-    playTone(120, 36, 0.48, 'sawtooth', 0.38);
-    playTone(880, 220, 0.36, 'triangle', 0.24);
-    playNoise(0.32, 1600, 0.36);
-  },
-  flask() {
-    playTone(440, 880, 0.28, 'sine', 0.18);
-    playTone(660, 1100, 0.25, 'triangle', 0.14, 0.10);
-  }
+  hit() { playTone(155, 45, 0.24, 'sawtooth', 0.34); playNoise(0.17, 820, 0.36); },
+  perilous() { playTone(560, 210, 0.34, 'sawtooth', 0.24); playTone(840, 320, 0.30, 'triangle', 0.18, 0.04); },
+  dodge() { playNoise(0.13, 3100, 0.18); playTone(540, 920, 0.11, 'sine', 0.13); },
+  stagger() { playTone(380, 760, 0.35, 'triangle', 0.28); playTone(760, 1140, 0.42, 'sine', 0.22, 0.06); },
+  deathblow() { playTone(115, 34, 0.50, 'sawtooth', 0.40); playTone(880, 210, 0.38, 'triangle', 0.26); playNoise(0.32, 1650, 0.38); },
+  flask() { playTone(440, 880, 0.28, 'sine', 0.20); playTone(660, 1120, 0.26, 'triangle', 0.15, 0.10); }
 };
 
 // ============================================================
-// 2. DATA: CHAPTER 1 (ÖFKE / WRATH) ENEMIES, RELICS & PERSISTENCE
+// 3. PERSISTENCE, RELICS & CHAPTER 1 (WRATH) DATA
 // ============================================================
 const SAVE_KEY = 'seven_embers_25d_save_v1';
 function loadSave() {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (e) {}
+  try { const r = localStorage.getItem(SAVE_KEY); if (r) return JSON.parse(r); } catch (e) {}
   return { unlockedSins: [], equippedSinArt: null };
 }
-function persistSave(s) {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch (e) {}
-}
+function persistSave(s) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch (e) {} }
 let saveData = loadSave();
 
 const RELICS = [
@@ -688,124 +474,119 @@ const RELICS = [
   { id: 'r_echo', name: 'Öfke Yankısı', desc: 'Deflect sonrası karşı vuruş +%25 güçlenir.', stat: 'deflectCounter', val: 0.25 }
 ];
 
-// Moves use strict 4-phase timing: windup -> lungeSwing (blade physically hits at contact) -> recovery
 const ENEMY_DB = {
   swordsman: {
     id: 'swordsman', name: 'Kızıl Kılıççı', quote: 'Çeliğin ısınmadan düşersen, küle dönersin.',
-    spriteIdle: 'swordsman', spriteWindup: 'swordsman', spriteStrike: 'swordsman',
-    scale: 1.0, phases: [
-      {
-        hp: 110, posture: 70, decay: 4.5,
-        chains: [
-          [
-            { name: 'Kızıl Kesik', cat: 'Normal', dmg: 14, pDmg: 20, windup: 0.66, lunge: 0.14, rec: 0.34 },
-            { name: 'Çapraz Kesik', cat: 'Normal', dmg: 16, pDmg: 22, windup: 0.54, lunge: 0.14, rec: 0.44 }
-          ],
-          [
-            { name: 'Hızlı İniş', cat: 'Normal', dmg: 14, pDmg: 18, windup: 0.62, lunge: 0.14, rec: 0.30 },
-            { name: 'Ters Kesik', cat: 'Normal', dmg: 15, pDmg: 20, windup: 0.50, lunge: 0.14, rec: 0.30 },
-            { name: 'Öfke Kırıcı', cat: 'Normal', dmg: 20, pDmg: 26, windup: 0.72, lunge: 0.15, rec: 0.58 }
-          ]
+    style: 'swordsman', scale: 1.0,
+    armor: '#251a22', trim: '#9c2824', accent: '#ff7033', eye: '#ff9638', weapon: 'katana',
+    phases: [{
+      hp: 110, posture: 70, decay: 4.5,
+      chains: [
+        [
+          { name: 'Kızıl Kesik', cat: 'Normal', dmg: 14, pDmg: 20, windup: 0.66, lunge: 0.16, rec: 0.36 },
+          { name: 'Çapraz Kesik', cat: 'Normal', dmg: 16, pDmg: 22, windup: 0.54, lunge: 0.15, rec: 0.46 }
+        ],
+        [
+          { name: 'Hızlı İniş', cat: 'Normal', dmg: 14, pDmg: 18, windup: 0.62, lunge: 0.15, rec: 0.30 },
+          { name: 'Ters Kesik', cat: 'Normal', dmg: 15, pDmg: 20, windup: 0.50, lunge: 0.15, rec: 0.32 },
+          { name: 'Öfke Kırıcı', cat: 'Normal', dmg: 20, pDmg: 26, windup: 0.72, lunge: 0.16, rec: 0.58 }
         ]
-      }
-    ]
+      ]
+    }]
   },
   spearman: {
     id: 'spearman', name: 'Kor Mızrakçı', quote: 'Mesafeyi koruyan kazanır — mızrağımdan yana kaç!',
-    spriteIdle: 'spearman', spriteWindup: 'spearman', spriteStrike: 'spearman',
-    scale: 1.02, phases: [
-      {
-        hp: 105, posture: 70, decay: 4.5,
-        chains: [
-          [
-            { name: 'Mızrak Dürtüsü', cat: 'Normal', dmg: 13, pDmg: 18, windup: 0.60, lunge: 0.13, rec: 0.34 },
-            { name: 'Kor Saplaması', cat: 'Thrust_Sidestep', dmg: 24, pDmg: 28, windup: 0.84, lunge: 0.15, rec: 0.62 }
-          ],
-          [
-            { name: 'Çift Dürtü I', cat: 'Normal', dmg: 13, pDmg: 17, windup: 0.58, lunge: 0.13, rec: 0.28 },
-            { name: 'Çift Dürtü II', cat: 'Normal', dmg: 15, pDmg: 19, windup: 0.48, lunge: 0.13, rec: 0.34 },
-            { name: 'Alevli Saplama', cat: 'Thrust_Sidestep', dmg: 25, pDmg: 28, windup: 0.82, lunge: 0.15, rec: 0.62 }
-          ]
+    style: 'spearman', scale: 1.02,
+    armor: '#2d201c', trim: '#8a3420', accent: '#ff8a2e', eye: '#ffaa44', weapon: 'spear',
+    phases: [{
+      hp: 105, posture: 70, decay: 4.5,
+      chains: [
+        [
+          { name: 'Mızrak Dürtüsü', cat: 'Normal', dmg: 13, pDmg: 18, windup: 0.60, lunge: 0.15, rec: 0.34 },
+          { name: 'Kor Saplaması', cat: 'Thrust_Sidestep', dmg: 24, pDmg: 28, windup: 0.84, lunge: 0.16, rec: 0.62 }
+        ],
+        [
+          { name: 'Çift Dürtü I', cat: 'Normal', dmg: 13, pDmg: 17, windup: 0.58, lunge: 0.14, rec: 0.28 },
+          { name: 'Çift Dürtü II', cat: 'Normal', dmg: 15, pDmg: 19, windup: 0.48, lunge: 0.14, rec: 0.34 },
+          { name: 'Alevli Saplama', cat: 'Thrust_Sidestep', dmg: 25, pDmg: 28, windup: 0.82, lunge: 0.16, rec: 0.62 }
         ]
-      }
-    ]
+      ]
+    }]
   },
   reaper: {
     id: 'reaper', name: 'Kül Orakçısı', quote: 'Ayakların yerden kesilmezse orağım seni biçer!',
-    spriteIdle: 'reaper', spriteWindup: 'reaper', spriteStrike: 'reaper',
-    scale: 1.04, phases: [
-      {
-        hp: 115, posture: 75, decay: 4.5,
-        chains: [
-          [
-            { name: 'Kül Biçişi', cat: 'Normal', dmg: 15, pDmg: 20, windup: 0.64, lunge: 0.14, rec: 0.36 },
-            { name: 'Yerden Orak Süpürmesi', cat: 'Sweep_Jump', dmg: 24, pDmg: 26, windup: 0.84, lunge: 0.15, rec: 0.60 }
-          ],
-          [
-            { name: 'Gölge Kesik', cat: 'Normal', dmg: 16, pDmg: 22, windup: 0.60, lunge: 0.14, rec: 0.30 },
-            { name: 'Dönen Biçiş', cat: 'Normal', dmg: 18, pDmg: 24, windup: 0.52, lunge: 0.14, rec: 0.48 }
-          ]
+    style: 'reaper', scale: 1.04,
+    armor: '#19171e', trim: '#4b3b42', accent: '#ff3438', eye: '#ff2f36', weapon: 'scythe',
+    phases: [{
+      hp: 115, posture: 75, decay: 4.5,
+      chains: [
+        [
+          { name: 'Kül Biçişi', cat: 'Normal', dmg: 15, pDmg: 20, windup: 0.64, lunge: 0.16, rec: 0.36 },
+          { name: 'Yerden Orak Süpürmesi', cat: 'Sweep_Jump', dmg: 24, pDmg: 26, windup: 0.84, lunge: 0.17, rec: 0.60 }
+        ],
+        [
+          { name: 'Gölge Kesik', cat: 'Normal', dmg: 16, pDmg: 22, windup: 0.60, lunge: 0.16, rec: 0.30 },
+          { name: 'Dönen Biçiş', cat: 'Normal', dmg: 18, pDmg: 24, windup: 0.52, lunge: 0.16, rec: 0.48 }
         ]
-      }
-    ]
+      ]
+    }]
   },
   axeman: {
     id: 'axeman', name: 'Kül Baltacı', quote: 'Ağır balta indiği yeri yarar — geri kaç!',
-    spriteIdle: 'axeman', spriteWindup: 'axeman', spriteStrike: 'axeman',
-    scale: 1.12, phases: [
-      {
-        hp: 145, posture: 85, decay: 4.0,
-        chains: [
-          [
-            { name: 'Ağır Balta İnişi', cat: 'Normal', dmg: 21, pDmg: 28, windup: 0.84, lunge: 0.16, rec: 0.48 },
-            { name: 'Zemin Yaran Darbe', cat: 'Heavy_Backstep', dmg: 30, pDmg: 34, windup: 0.98, lunge: 0.16, rec: 0.72 }
-          ],
-          [
-            { name: 'Çift Balta I', cat: 'Normal', dmg: 20, pDmg: 26, windup: 0.82, lunge: 0.16, rec: 0.44 },
-            { name: 'Çift Balta II', cat: 'Normal', dmg: 22, pDmg: 28, windup: 0.72, lunge: 0.16, rec: 0.58 }
-          ]
+    style: 'axeman', scale: 1.15,
+    armor: '#28252b', trim: '#604538', accent: '#ff8a24', eye: '#ff8628', weapon: 'axe',
+    phases: [{
+      hp: 145, posture: 85, decay: 4.0,
+      chains: [
+        [
+          { name: 'Ağır Balta İnişi', cat: 'Normal', dmg: 21, pDmg: 28, windup: 0.84, lunge: 0.18, rec: 0.48 },
+          { name: 'Zemin Yaran Darbe', cat: 'Heavy_Backstep', dmg: 30, pDmg: 34, windup: 0.98, lunge: 0.18, rec: 0.72 }
+        ],
+        [
+          { name: 'Çift Balta I', cat: 'Normal', dmg: 20, pDmg: 26, windup: 0.82, lunge: 0.17, rec: 0.44 },
+          { name: 'Çift Balta II', cat: 'Normal', dmg: 22, pDmg: 28, windup: 0.72, lunge: 0.17, rec: 0.58 }
         ]
-      }
-    ]
+      ]
+    }]
   },
   iron_jailer: {
     id: 'iron_jailer', name: 'Demir Gardiyan', quote: 'Zincirleri geçemeyen, Öfke\'nin karşısına çıkamaz!',
-    spriteIdle: 'iron_jailer', spriteWindup: 'iron_jailer', spriteStrike: 'iron_jailer',
-    scale: 1.18, isMiniBoss: true, phases: [
-      {
-        hp: 260, posture: 115, decay: 5.5,
-        chains: [
-          [
-            { name: 'Zincir Savurması I', cat: 'Normal', dmg: 19, pDmg: 24, windup: 0.68, lunge: 0.15, rec: 0.34 },
-            { name: 'Zincir Savurması II', cat: 'Normal', dmg: 20, pDmg: 25, windup: 0.54, lunge: 0.15, rec: 0.36 },
-            { name: 'Zincir Süpürmesi', cat: 'Sweep_Jump', dmg: 26, pDmg: 28, windup: 0.86, lunge: 0.16, rec: 0.62 }
-          ],
-          [
-            { name: 'Satır Kesimi', cat: 'Normal', dmg: 20, pDmg: 26, windup: 0.66, lunge: 0.15, rec: 0.34 },
-            { name: 'Kilit Saplaması', cat: 'Thrust_Sidestep', dmg: 26, pDmg: 28, windup: 0.82, lunge: 0.15, rec: 0.60 }
-          ],
-          [
-            { name: 'Demir Ezici', cat: 'Heavy_Backstep', dmg: 32, pDmg: 34, windup: 0.96, lunge: 0.17, rec: 0.72 }
-          ]
+    style: 'iron_jailer', scale: 1.24, isMiniBoss: true,
+    armor: '#242129', trim: '#7a331d', accent: '#ff6620', eye: '#ff9022', weapon: 'cleaver',
+    phases: [{
+      hp: 260, posture: 115, decay: 5.5,
+      chains: [
+        [
+          { name: 'Zincir Savurması I', cat: 'Normal', dmg: 19, pDmg: 24, windup: 0.68, lunge: 0.17, rec: 0.34 },
+          { name: 'Zincir Savurması II', cat: 'Normal', dmg: 20, pDmg: 25, windup: 0.54, lunge: 0.16, rec: 0.36 },
+          { name: 'Zincir Süpürmesi', cat: 'Sweep_Jump', dmg: 26, pDmg: 28, windup: 0.86, lunge: 0.17, rec: 0.62 }
+        ],
+        [
+          { name: 'Satır Kesimi', cat: 'Normal', dmg: 20, pDmg: 26, windup: 0.66, lunge: 0.16, rec: 0.34 },
+          { name: 'Kilit Saplaması', cat: 'Thrust_Sidestep', dmg: 26, pDmg: 28, windup: 0.82, lunge: 0.16, rec: 0.60 }
+        ],
+        [
+          { name: 'Demir Ezici', cat: 'Heavy_Backstep', dmg: 32, pDmg: 34, windup: 0.96, lunge: 0.18, rec: 0.72 }
         ]
-      }
-    ]
+      ]
+    }]
   },
   boss_wrath: {
     id: 'boss_wrath', name: 'ÖFKE — Zincir Kıran Kızıl Oni', quote: 'Yedi Ocak\'ın ilk mührü kanla kırılır!',
-    spriteIdle: 'boss_idle', spriteWindup: 'boss_windup', spriteStrike: 'boss_strike',
-    scale: 1.24, isMainBoss: true, phases: [
+    style: 'boss_wrath', scale: 1.34, isMainBoss: true,
+    armor: '#361318', trim: '#b8251e', accent: '#ff521c', eye: '#ffbc38', weapon: 'odachi',
+    phases: [
       {
         hp: 300, posture: 125, decay: 5.5,
         chains: [
           [
-            { name: 'Kızıl Odachi I', cat: 'Normal', dmg: 19, pDmg: 24, windup: 0.66, lunge: 0.15, rec: 0.32 },
-            { name: 'Kızıl Odachi II', cat: 'Normal', dmg: 20, pDmg: 25, windup: 0.50, lunge: 0.15, rec: 0.34 },
-            { name: 'Öfke Kırıcısı', cat: 'Normal', dmg: 24, pDmg: 30, windup: 0.72, lunge: 0.16, rec: 0.56 }
+            { name: 'Kızıl Odachi I', cat: 'Normal', dmg: 19, pDmg: 24, windup: 0.66, lunge: 0.17, rec: 0.32 },
+            { name: 'Kızıl Odachi II', cat: 'Normal', dmg: 20, pDmg: 25, windup: 0.50, lunge: 0.16, rec: 0.34 },
+            { name: 'Öfke Kırıcısı', cat: 'Normal', dmg: 24, pDmg: 30, windup: 0.72, lunge: 0.17, rec: 0.56 }
           ],
           [
-            { name: 'Kızıl Kesik', cat: 'Normal', dmg: 20, pDmg: 24, windup: 0.64, lunge: 0.15, rec: 0.34 },
-            { name: 'Yerden Alev Süpürmesi', cat: 'Sweep_Jump', dmg: 28, pDmg: 30, windup: 0.86, lunge: 0.16, rec: 0.62 }
+            { name: 'Kızıl Kesik', cat: 'Normal', dmg: 20, pDmg: 24, windup: 0.64, lunge: 0.16, rec: 0.34 },
+            { name: 'Yerden Alev Süpürmesi', cat: 'Sweep_Jump', dmg: 28, pDmg: 30, windup: 0.86, lunge: 0.17, rec: 0.62 }
           ]
         ]
       },
@@ -813,13 +594,13 @@ const ENEMY_DB = {
         hp: 340, posture: 145, decay: 6.5, phaseQuote: 'ZİNCİRLERİM KOPTU! ÖFKEM SENİ YAKACAK!',
         chains: [
           [
-            { name: 'Alevli Öfke I', cat: 'Normal', dmg: 21, pDmg: 26, windup: 0.56, lunge: 0.14, rec: 0.26 },
-            { name: 'Alevli Öfke II', cat: 'Normal', dmg: 21, pDmg: 26, windup: 0.44, lunge: 0.14, rec: 0.30 },
-            { name: 'Zincir Kıran Saplama', cat: 'Thrust_Sidestep', dmg: 30, pDmg: 32, windup: 0.80, lunge: 0.15, rec: 0.60 }
+            { name: 'Alevli Öfke I', cat: 'Normal', dmg: 21, pDmg: 26, windup: 0.56, lunge: 0.16, rec: 0.26 },
+            { name: 'Alevli Öfke II', cat: 'Normal', dmg: 21, pDmg: 26, windup: 0.44, lunge: 0.15, rec: 0.30 },
+            { name: 'Zincir Kıran Saplama', cat: 'Thrust_Sidestep', dmg: 30, pDmg: 32, windup: 0.80, lunge: 0.16, rec: 0.60 }
           ],
           [
-            { name: 'Alevli Kesik', cat: 'Normal', dmg: 22, pDmg: 26, windup: 0.58, lunge: 0.14, rec: 0.30 },
-            { name: 'Kor Yaran Kıyamet', cat: 'Heavy_Backstep', dmg: 36, pDmg: 38, windup: 0.94, lunge: 0.17, rec: 0.74 }
+            { name: 'Alevli Kesik', cat: 'Normal', dmg: 22, pDmg: 26, windup: 0.58, lunge: 0.16, rec: 0.30 },
+            { name: 'Kor Yaran Kıyamet', cat: 'Heavy_Backstep', dmg: 36, pDmg: 38, windup: 0.94, lunge: 0.18, rec: 0.74 }
           ]
         ]
       }
@@ -828,26 +609,894 @@ const ENEMY_DB = {
 };
 
 // ============================================================
-// 3. RUN & MAP STATE
+// 4. 14-BONE ARTICULATED SKELETAL FIGHTER & WEAPON TRAIL ENGINE
 // ============================================================
-let run = null; // { stage: 1..20, hp, maxHp, flasks, maxFlasks, relics: {id: tier}, quickDuel: bool, activeNode }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+function easeOutCubic(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
+
+function createRigState() {
+  return {
+    hipY: 0, torsoLean: 0.08, headTilt: 0,
+    lThigh: -0.35, lKnee: 0.48, rThigh: 0.38, rKnee: 0.25,
+    lUpper: 0.45, lFore: -0.75,
+    rUpper: -0.35, rFore: -0.85, weaponAng: -0.55,
+    trail: [], // [{bx, by, tx, ty, age, color, glow}]
+    scarf: Array.from({ length: 6 }, () => ({ x: 0, y: 0, init: false })),
+    weaponTip: { x: 0, y: 0 }, weaponBase: { x: 0, y: 0 }
+  };
+}
+
+function getTargetPose(kind, sub, p, swingSide) {
+  // All angles are in local space facing RIGHT (+X); flipped by ctx.scale(-1, 1) for enemies!
+  // 0 rad = straight down (+Y), negative = forward/up (+X,-Y), positive = back (-X,+Y)
+  switch (kind) {
+    case 'idle': {
+      const b = Math.sin(p * 3.4);
+      return {
+        hipY: b * 2.5, torsoLean: 0.10 + b * 0.03, headTilt: -0.05,
+        lThigh: -0.36, lKnee: 0.48, rThigh: 0.38, rKnee: 0.26,
+        lUpper: 0.42 + b * 0.04, lFore: -0.88,
+        rUpper: -0.25 + b * 0.05, rFore: -0.95, weaponAng: -1.15 + b * 0.05
+      };
+    }
+    case 'deflect':
+      return {
+        hipY: 8, torsoLean: 0.16, headTilt: -0.08,
+        lThigh: -0.48, lKnee: 0.65, rThigh: 0.46, rKnee: 0.32,
+        lUpper: -0.68, lFore: -1.15,
+        rUpper: -0.95, rFore: -0.72, weaponAng: -1.48 // Crisp vertical-diagonal steel wall across chest!
+      };
+    case 'block':
+      return {
+        hipY: 11, torsoLean: 0.08, headTilt: -0.04,
+        lThigh: -0.45, lKnee: 0.62, rThigh: 0.42, rKnee: 0.35,
+        lUpper: -0.58, lFore: -1.05,
+        rUpper: -0.82, rFore: -0.78, weaponAng: -1.35
+      };
+    case 'player_slash': {
+      const s = easeOutCubic(p);
+      if (swingSide > 0) {
+        return {
+          hipY: 10, torsoLean: 0.38 * s, headTilt: -0.15,
+          lThigh: -0.62, lKnee: 0.72, rThigh: 0.56, rKnee: 0.24,
+          lUpper: 0.55, lFore: -0.40,
+          rUpper: lerp(-2.35, -0.35, s), rFore: lerp(-0.55, -0.18, s), weaponAng: lerp(-1.35, 0.45, s)
+        };
+      }
+      return {
+        hipY: 12, torsoLean: 0.32 * s, headTilt: -0.12,
+        lThigh: -0.56, lKnee: 0.66, rThigh: 0.52, rKnee: 0.28,
+        lUpper: 0.45, lFore: -0.50,
+        rUpper: lerp(0.55, -1.75, s), rFore: lerp(-0.30, -0.45, s), weaponAng: lerp(0.65, -1.15, s)
+      };
+    }
+    case 'windup': {
+      const w = easeOutCubic(p);
+      if (sub === 'Sweep_Jump') {
+        // Deep low crouch, weapon pulled way back at ankle height!
+        return {
+          hipY: 28 * w, torsoLean: 0.42 * w, headTilt: -0.25 * w,
+          lThigh: -0.78 * w, lKnee: 1.05 * w, rThigh: 0.72 * w, rKnee: 0.55 * w,
+          lUpper: -0.45 * w, lFore: -0.55 * w,
+          rUpper: 1.05 * w, rFore: 0.25 * w, weaponAng: 0.85 * w
+        };
+      }
+      if (sub === 'Thrust_Sidestep') {
+        // Coiled horizontal spear/blade aimed straight at chest!
+        return {
+          hipY: 14 * w, torsoLean: 0.22 * w, headTilt: -0.10 * w,
+          lThigh: -0.58 * w, lKnee: 0.75 * w, rThigh: 0.62 * w, rKnee: 0.35 * w,
+          lUpper: -0.85 * w, lFore: -0.45 * w,
+          rUpper: 0.78 * w, rFore: -1.45 * w, weaponAng: -0.92 * w
+        };
+      }
+      if (sub === 'Heavy_Backstep') {
+        // Towering two-handed overhead lift!
+        return {
+          hipY: -8 * w, torsoLean: -0.24 * w, headTilt: 0.14 * w,
+          lThigh: -0.32, lKnee: 0.42, rThigh: 0.48, rKnee: 0.25,
+          lUpper: -2.45 * w, lFore: -0.42 * w,
+          rUpper: -2.65 * w, rFore: -0.45 * w, weaponAng: -0.85 * w
+        };
+      }
+      // Normal deflectable high katana coil behind shoulder!
+      return {
+        hipY: 6 * w, torsoLean: -0.14 * w, headTilt: 0.08 * w,
+        lThigh: -0.44, lKnee: 0.56, rThigh: 0.46, rKnee: 0.30,
+        lUpper: -1.65 * w, lFore: -0.85 * w,
+        rUpper: -2.35 * w, rFore: -0.75 * w, weaponAng: -0.95 * w
+      };
+    }
+    case 'strike': {
+      const s = easeOutCubic(p);
+      if (sub === 'Sweep_Jump') {
+        return {
+          hipY: 24, torsoLean: 0.48, headTilt: -0.22,
+          lThigh: -0.72, lKnee: 0.90, rThigh: 0.68, rKnee: 0.40,
+          lUpper: 0.65, lFore: -0.40,
+          rUpper: lerp(0.95, -0.85, s), rFore: lerp(0.20, -0.12, s), weaponAng: lerp(0.75, 0.35, s)
+        };
+      }
+      if (sub === 'Thrust_Sidestep') {
+        return {
+          hipY: 16, torsoLean: 0.44, headTilt: -0.18,
+          lThigh: -0.76, lKnee: 0.85, rThigh: 0.78, rKnee: 0.22,
+          lUpper: 0.52, lFore: -0.45,
+          rUpper: lerp(0.55, -1.42, s), rFore: lerp(-1.2, -0.08, s), weaponAng: -0.08
+        };
+      }
+      if (sub === 'Heavy_Backstep') {
+        return {
+          hipY: 22 * s, torsoLean: 0.52 * s, headTilt: -0.20,
+          lThigh: -0.68, lKnee: 0.85, rThigh: 0.65, rKnee: 0.35,
+          lUpper: lerp(-2.3, -0.45, s), lFore: lerp(-0.4, -0.15, s),
+          rUpper: lerp(-2.5, -0.35, s), rFore: lerp(-0.45, -0.10, s), weaponAng: lerp(-0.85, 0.52, s)
+        };
+      }
+      // Crisp 175° overhead-to-low katana cleave!
+      return {
+        hipY: 14, torsoLean: 0.40 * s, headTilt: -0.16,
+        lThigh: -0.64, lKnee: 0.76, rThigh: 0.62, rKnee: 0.25,
+        lUpper: 0.45, lFore: -0.65,
+        rUpper: lerp(-2.35, -0.25, s), rFore: lerp(-0.75, -0.12, s), weaponAng: lerp(-0.95, 0.55, s)
+      };
+    }
+    case 'dodge_Up':
+      return {
+        hipY: -10, torsoLean: 0.35, headTilt: -0.15,
+        lThigh: -1.15, lKnee: 1.55, rThigh: -0.55, rKnee: 1.35,
+        lUpper: -1.25, lFore: -0.65, rUpper: 0.65, rFore: -0.45, weaponAng: 0.35
+      };
+    case 'dodge_Down':
+      return {
+        hipY: 18, torsoLean: -0.28, headTilt: 0.16,
+        lThigh: -0.75, lKnee: 0.92, rThigh: 0.58, rKnee: 0.42,
+        lUpper: -0.65, lFore: -0.85, rUpper: 0.55, rFore: -0.65, weaponAng: -0.45
+      };
+    case 'dodge_Side':
+      return {
+        hipY: 16, torsoLean: 0.38, headTilt: -0.20,
+        lThigh: -0.65, lKnee: 0.85, rThigh: 0.68, rKnee: 0.40,
+        lUpper: 0.72, lFore: -0.55, rUpper: -0.55, rFore: -0.95, weaponAng: -0.85
+      };
+    case 'staggered':
+      return {
+        hipY: 42, torsoLean: 0.58, headTilt: 0.42,
+        lThigh: -1.05, lKnee: 1.65, rThigh: 0.85, rKnee: 1.25,
+        lUpper: 0.35, lFore: -0.35, rUpper: 0.55, rFore: -0.25, weaponAng: 0.75
+      };
+    case 'hurt':
+      return {
+        hipY: 6, torsoLean: -0.34, headTilt: -0.28,
+        lThigh: -0.32, lKnee: 0.45, rThigh: 0.42, rKnee: 0.32,
+        lUpper: 0.75, lFore: -0.55, rUpper: -1.05, rFore: -0.45, weaponAng: -0.95
+      };
+    case 'flask':
+      return {
+        hipY: 6, torsoLean: -0.10, headTilt: -0.22,
+        lThigh: -0.34, lKnee: 0.46, rThigh: 0.36, rKnee: 0.28,
+        lUpper: -1.55, lFore: -1.35, rUpper: 0.28, rFore: -0.55, weaponAng: 0.35
+      };
+    case 'dead':
+      return {
+        hipY: 74, torsoLean: -1.35, headTilt: -0.35,
+        lThigh: -0.25, lKnee: 0.35, rThigh: 0.22, rKnee: 0.25,
+        lUpper: -1.2, lFore: -0.4, rUpper: -0.8, rFore: -0.3, weaponAng: 0.4
+      };
+    default:
+      return getTargetPose('idle', '', p, 1);
+  }
+}
+
+function blendRig(rig, target, rate) {
+  const k = clamp(rate, 0, 1);
+  for (const key of ['hipY','torsoLean','headTilt','lThigh','lKnee','rThigh','rKnee','lUpper','lFore','rUpper','rFore','weaponAng']) {
+    rig[key] = lerp(rig[key], target[key], k);
+  }
+}
+
+function drawLimb(ctx, x1, y1, x2, y2, w1, w2, fill, stroke, rim = null) {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const perp = ang + Math.PI * 0.5;
+  ctx.beginPath();
+  ctx.moveTo(x1 + Math.cos(perp) * w1, y1 + Math.sin(perp) * w1);
+  ctx.lineTo(x2 + Math.cos(perp) * w2, y2 + Math.sin(perp) * w2);
+  ctx.lineTo(x2 - Math.cos(perp) * w2, y2 - Math.sin(perp) * w2);
+  ctx.lineTo(x1 - Math.cos(perp) * w1, y1 - Math.sin(perp) * w1);
+  ctx.closePath();
+  ctx.fillStyle = fill; ctx.fill();
+  ctx.strokeStyle = stroke; ctx.lineWidth = 2.2; ctx.stroke();
+  if (rim) {
+    ctx.beginPath();
+    ctx.moveTo(x1 + Math.cos(perp) * (w1 * 0.72), y1 + Math.sin(perp) * (w1 * 0.72));
+    ctx.lineTo(x2 + Math.cos(perp) * (w2 * 0.72), y2 + Math.sin(perp) * (w2 * 0.72));
+    ctx.strokeStyle = rim; ctx.lineWidth = 1.6; ctx.stroke();
+  }
+}
+
+function drawWeapon(ctx, type, bx, by, ang, scale, accent, isGlowing, glowColor) {
+  const cos = Math.cos(ang), sin = Math.sin(ang);
+  let length = 115 * scale;
+  ctx.save();
+  ctx.translate(bx, by);
+  ctx.rotate(ang);
+
+  if (isGlowing) {
+    ctx.shadowColor = glowColor;
+    ctx.shadowBlur = 18;
+  }
+
+  if (type === 'katana') {
+    // Hilt
+    ctx.fillStyle = '#3a1418'; ctx.fillRect(-24 * scale, -3.5 * scale, 24 * scale, 7 * scale);
+    // Tsuba guard
+    ctx.fillStyle = '#d4a34a'; ctx.fillRect(-2 * scale, -11 * scale, 5 * scale, 22 * scale);
+    // Curved steel blade
+    ctx.beginPath();
+    ctx.moveTo(3 * scale, -4 * scale);
+    ctx.quadraticCurveTo(64 * scale, -9 * scale, 118 * scale, -3 * scale);
+    ctx.lineTo(108 * scale, 4 * scale);
+    ctx.quadraticCurveTo(60 * scale, 0, 3 * scale, 3.5 * scale);
+    ctx.closePath();
+    const grad = ctx.createLinearGradient(0, 0, 118 * scale, 0);
+    grad.addColorStop(0, '#c6d4e4'); grad.addColorStop(0.65, '#f4f8ff'); grad.addColorStop(1, isGlowing ? glowColor : '#ffffff');
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.strokeStyle = '#12131a'; ctx.lineWidth = 1.8; ctx.stroke();
+    // Bright edge highlight
+    ctx.beginPath();
+    ctx.moveTo(6 * scale, -3.2 * scale);
+    ctx.quadraticCurveTo(64 * scale, -8.2 * scale, 116 * scale, -2.5 * scale);
+    ctx.strokeStyle = isGlowing ? glowColor : '#ffffff'; ctx.lineWidth = 2.2; ctx.stroke();
+    length = 118 * scale;
+  } else if (type === 'spear') {
+    // Long yari shaft
+    ctx.fillStyle = '#3d281f'; ctx.fillRect(-52 * scale, -3.5 * scale, 152 * scale, 7 * scale);
+    ctx.strokeStyle = '#0e0b10'; ctx.lineWidth = 1.8; ctx.strokeRect(-52 * scale, -3.5 * scale, 152 * scale, 7 * scale);
+    // Crimson tassel
+    ctx.fillStyle = '#c8241e'; ctx.fillRect(88 * scale, -9 * scale, 12 * scale, 18 * scale);
+    // Blazing ember spearhead
+    ctx.beginPath();
+    ctx.moveTo(98 * scale, -10 * scale);
+    ctx.lineTo(154 * scale, 0);
+    ctx.lineTo(98 * scale, 10 * scale);
+    ctx.lineTo(108 * scale, 0);
+    ctx.closePath();
+    ctx.fillStyle = isGlowing ? glowColor : '#ff8c38'; ctx.fill();
+    ctx.strokeStyle = '#fff0c8'; ctx.lineWidth = 2; ctx.stroke();
+    length = 154 * scale;
+  } else if (type === 'scythe') {
+    ctx.fillStyle = '#2d2326'; ctx.fillRect(-42 * scale, -4 * scale, 154 * scale, 8 * scale);
+    // Huge curved crescent blade
+    ctx.beginPath();
+    ctx.moveTo(104 * scale, -4 * scale);
+    ctx.quadraticCurveTo(132 * scale, 34 * scale, 92 * scale, 82 * scale);
+    ctx.quadraticCurveTo(108 * scale, 34 * scale, 84 * scale, 6 * scale);
+    ctx.closePath();
+    ctx.fillStyle = isGlowing ? glowColor : '#d93232'; ctx.fill();
+    ctx.strokeStyle = '#ffd2b8'; ctx.lineWidth = 2.2; ctx.stroke();
+    length = 128 * scale;
+  } else if (type === 'axe') {
+    ctx.fillStyle = '#332520'; ctx.fillRect(-35 * scale, -5 * scale, 145 * scale, 10 * scale);
+    // Double molten greataxe head
+    ctx.beginPath();
+    ctx.moveTo(74 * scale, -14 * scale);
+    ctx.quadraticCurveTo(114 * scale, -48 * scale, 128 * scale, -22 * scale);
+    ctx.quadraticCurveTo(136 * scale, 0, 128 * scale, 22 * scale);
+    ctx.quadraticCurveTo(114 * scale, 48 * scale, 74 * scale, 14 * scale);
+    ctx.closePath();
+    ctx.fillStyle = '#3c3238'; ctx.fill();
+    ctx.strokeStyle = isGlowing ? glowColor : '#ff7b24'; ctx.lineWidth = 3.5; ctx.stroke();
+    length = 132 * scale;
+  } else if (type === 'cleaver') {
+    ctx.fillStyle = '#2c2224'; ctx.fillRect(-30 * scale, -5 * scale, 45 * scale, 10 * scale);
+    ctx.beginPath();
+    ctx.moveTo(12 * scale, -14 * scale);
+    ctx.lineTo(132 * scale, -24 * scale);
+    ctx.lineTo(142 * scale, 14 * scale);
+    ctx.lineTo(12 * scale, 12 * scale);
+    ctx.closePath();
+    ctx.fillStyle = '#3a343b'; ctx.fill();
+    ctx.strokeStyle = isGlowing ? glowColor : '#ff6822'; ctx.lineWidth = 3.2; ctx.stroke();
+    length = 140 * scale;
+  } else if (type === 'odachi') {
+    // Colossal Boss Flaming Cracked Odachi!
+    ctx.fillStyle = '#381518'; ctx.fillRect(-34 * scale, -5 * scale, 34 * scale, 10 * scale);
+    ctx.fillStyle = '#e2a83c'; ctx.fillRect(-2 * scale, -16 * scale, 7 * scale, 32 * scale);
+    ctx.beginPath();
+    ctx.moveTo(5 * scale, -8 * scale);
+    ctx.quadraticCurveTo(88 * scale, -18 * scale, 166 * scale, -4 * scale);
+    ctx.lineTo(148 * scale, 11 * scale);
+    ctx.quadraticCurveTo(82 * scale, 4 * scale, 5 * scale, 7 * scale);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, 0, 166 * scale, 0);
+    g.addColorStop(0, '#3a1a1d'); g.addColorStop(0.55, '#c92e1b'); g.addColorStop(1, '#ffcf48');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = '#ffae38'; ctx.lineWidth = 2.8; ctx.stroke();
+    length = 166 * scale;
+  }
+
+  ctx.restore();
+  return {
+    tipX: bx + cos * length,
+    tipY: by + sin * length,
+    baseX: bx + cos * (length * 0.22),
+    baseY: by + sin * (length * 0.22)
+  };
+}
+
+function drawFighterSkeleton(ctx, cfg) {
+  const { x, y, facing, scale, rig, style, armor, trim, accent, eye, weapon, hitFlash, isPhase2, isPerilousWindup, isDeflecting, isStaggered, time, recordTrail, trailColor, trailGlow } = cfg;
+
+  const s = scale;
+  const hipX = 0;
+  const hipY = -88 * s + rig.hipY * s;
+
+  // Spine & shoulders
+  const torsoLen = 62 * s;
+  const shX = hipX + Math.sin(rig.torsoLean) * torsoLen;
+  const shY = hipY - Math.cos(rig.torsoLean) * torsoLen;
+
+  // Head
+  const headX = shX + Math.sin(rig.torsoLean + rig.headTilt) * (20 * s);
+  const headY = shY - Math.cos(rig.torsoLean + rig.headTilt) * (20 * s);
+
+  // Legs (back leg = R, front leg = L)
+  const thighLen = 46 * s, shinLen = 46 * s;
+  const lKneeX = hipX - Math.sin(rig.lThigh) * thighLen;
+  const lKneeY = hipY + Math.cos(rig.lThigh) * thighLen;
+  const lFootX = lKneeX - Math.sin(rig.lThigh + rig.lKnee) * shinLen;
+  const lFootY = lKneeY + Math.cos(rig.lThigh + rig.lKnee) * shinLen;
+
+  const rKneeX = hipX - Math.sin(rig.rThigh) * thighLen;
+  const rKneeY = hipY + Math.cos(rig.rThigh) * thighLen;
+  const rFootX = rKneeX - Math.sin(rig.rThigh + rig.rKnee) * shinLen;
+  const rFootY = rKneeY + Math.cos(rig.rThigh + rig.rKnee) * shinLen;
+
+  // Arms
+  const uArm = 36 * s, fArm = 36 * s;
+  const lElbX = shX - Math.sin(rig.lUpper) * uArm;
+  const lElbY = shY + Math.cos(rig.lUpper) * uArm;
+  const lHndX = lElbX - Math.sin(rig.lUpper + rig.lFore) * fArm;
+  const lHndY = lElbY + Math.cos(rig.lUpper + rig.lFore) * fArm;
+
+  const rElbX = shX - Math.sin(rig.rUpper) * uArm;
+  const rElbY = shY + Math.cos(rig.rUpper) * uArm;
+  const rHndX = rElbX - Math.sin(rig.rUpper + rig.rFore) * fArm;
+  const rHndY = rElbY + Math.cos(rig.rUpper + rig.rFore) * fArm;
+
+  // Update flowing Verlet physics scarf / cloak / chains in WORLD space
+  const neckWorldX = x + shX * facing;
+  const neckWorldY = y + shY;
+  for (let i = 0; i < rig.scarf.length; i++) {
+    const pt = rig.scarf[i];
+    if (!pt.init) {
+      pt.x = neckWorldX - facing * i * 16 * s;
+      pt.y = neckWorldY + i * 4 * s;
+      pt.init = true;
+    }
+    if (i === 0) {
+      pt.x = neckWorldX - facing * 8 * s;
+      pt.y = neckWorldY + 4 * s;
+    } else {
+      const prev = rig.scarf[i - 1];
+      const windX = -facing * (1.8 + Math.sin(time * 5.2 + i * 0.9) * 0.9);
+      const windY = 0.55 + Math.cos(time * 4.1 + i) * 0.45;
+      pt.x += windX; pt.y += windY;
+      const dx = pt.x - prev.x, dy = pt.y - prev.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const seg = 16 * s;
+      pt.x = prev.x + (dx / d) * seg;
+      pt.y = prev.y + (dy / d) * seg;
+    }
+  }
+
+  // Ground shadow + stance aura ring
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(x, y + 4, 58 * s, 14 * s, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.68)'; ctx.fill();
+
+  if (isStaggered) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + 4, (74 + Math.sin(time * 12) * 8) * s, 18 * s, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = '#ffe04a'; ctx.lineWidth = 3.5; ctx.stroke();
+  } else if (isPhase2) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + 4, (82 + Math.sin(time * 10) * 6) * s, 20 * s, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = '#ff3818'; ctx.lineWidth = 4; ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.ellipse(x, y + 4, 66 * s, 15 * s, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = style === 'ronin' ? 'rgba(90, 215, 255, 0.55)' : 'rgba(255, 72, 48, 0.50)';
+    ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  // Draw flowing scarf / cloak behind body in world coords
+  if (style === 'ronin' || style === 'swordsman' || style === 'reaper' || style === 'boss_wrath') {
+    ctx.beginPath();
+    ctx.moveTo(rig.scarf[0].x, rig.scarf[0].y);
+    for (let i = 1; i < rig.scarf.length; i++) ctx.lineTo(rig.scarf[i].x, rig.scarf[i].y);
+    ctx.strokeStyle = style === 'ronin' ? '#c8201e' : (style === 'boss_wrath' ? '#8c8a96' : '#1b1721');
+    ctx.lineWidth = (style === 'boss_wrath' ? 7 : 15) * s;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (style === 'boss_wrath') ctx.setLineDash([8 * s, 5 * s]); // Broken chains!
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (style === 'ronin') {
+      ctx.strokeStyle = '#ff6b35'; ctx.lineWidth = 3 * s; ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+  // Draw articulated body in local facing space
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(facing, 1);
+
+  const ink = '#09080d';
+  const rimCol = hitFlash ? '#ffffff' : (isDeflecting ? '#7eeeff' : (isPerilousWindup ? '#ff4232' : 'rgba(255, 168, 92, 0.52)'));
+  const bodyFill = hitFlash ? '#ffffff' : armor;
+  const trimFill = hitFlash ? '#ffe0d4' : trim;
+
+  if (isPhase2) {
+    ctx.shadowColor = '#ff3814';
+    ctx.shadowBlur = 24;
+  } else if (isDeflecting) {
+    ctx.shadowColor = '#5ce6ff';
+    ctx.shadowBlur = 18;
+  } else if (isPerilousWindup) {
+    ctx.shadowColor = '#ff2018';
+    ctx.shadowBlur = 22;
+  }
+
+  // 1. Back leg (Right)
+  drawLimb(ctx, hipX + 4 * s, hipY, rKneeX, rKneeY, 13 * s, 10 * s, '#121018', ink);
+  drawLimb(ctx, rKneeX, rKneeY, rFootX, rFootY, 9.5 * s, 7 * s, trimFill, ink);
+
+  // 2. Back arm (Left offhand)
+  drawLimb(ctx, shX, shY, lElbX, lElbY, 10 * s, 8 * s, '#15131d', ink);
+  drawLimb(ctx, lElbX, lElbY, lHndX, lHndY, 8 * s, 6.5 * s, trimFill, ink);
+
+  // 3. Front leg (Left)
+  drawLimb(ctx, hipX - 4 * s, hipY, lKneeX, lKneeY, 14 * s, 10.5 * s, bodyFill, ink, rimCol);
+  drawLimb(ctx, lKneeX, lKneeY, lFootX, lFootY, 10 * s, 7.5 * s, trimFill, ink, rimCol);
+
+  // 4. Torso Cuirass + Tattered Waist Hakama
+  drawLimb(ctx, hipX, hipY + 8 * s, shX, shY - 4 * s, 19 * s, 23 * s, bodyFill, ink, rimCol);
+  // Waist sash / belt
+  ctx.fillStyle = style === 'ronin' ? '#b8201c' : trimFill;
+  ctx.beginPath();
+  ctx.ellipse(hipX, hipY, 21 * s, 8 * s, rig.torsoLean, 0, Math.PI * 2);
+  ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
+
+  // Glowing Lava Chest Cracks / Chains on Boss & Mini-Boss
+  if (style === 'boss_wrath' || style === 'iron_jailer') {
+    ctx.strokeStyle = accent; ctx.lineWidth = 3 * s;
+    ctx.beginPath();
+    ctx.moveTo(shX - 4 * s, shY + 12 * s); ctx.lineTo(hipX + 8 * s, hipY - 12 * s);
+    ctx.moveTo(shX + 10 * s, shY + 16 * s); ctx.lineTo(hipX - 6 * s, hipY - 18 * s);
+    ctx.stroke();
+  }
+
+  // Shoulder Pauldron
+  ctx.fillStyle = trimFill;
+  ctx.beginPath();
+  ctx.ellipse(shX - 2 * s, shY + 2 * s, 17 * s, 12 * s, -0.3, 0, Math.PI * 2);
+  ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.stroke();
+
+  // 5. Head & Signature Silhouette (Kasa Hat / Kabuto / Jingasa / Hood / Iron Cage / Oni Horns)
+  ctx.save();
+  ctx.translate(headX, headY);
+  ctx.rotate(rig.torsoLean + rig.headTilt);
+
+  // Base head
+  ctx.fillStyle = style === 'boss_wrath' ? '#8f1b1c' : '#16141d';
+  ctx.beginPath(); ctx.arc(0, -6 * s, 14 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.stroke();
+
+  // Glowing eyes
+  ctx.fillStyle = eye;
+  ctx.fillRect(4 * s, -9 * s, 8 * s, 3.5 * s);
+
+  if (style === 'ronin') {
+    // Iconic wide conical Ronin Kasa Hat!
+    ctx.beginPath();
+    ctx.moveTo(-36 * s, -12 * s);
+    ctx.lineTo(0, -34 * s);
+    ctx.lineTo(38 * s, -10 * s);
+    ctx.quadraticCurveTo(0, -16 * s, -36 * s, -12 * s);
+    ctx.closePath();
+    ctx.fillStyle = '#382c24'; ctx.fill();
+    ctx.strokeStyle = ink; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-32 * s, -12 * s); ctx.lineTo(0, -33 * s); ctx.lineTo(34 * s, -10.5 * s);
+    ctx.strokeStyle = 'rgba(255,180,100,0.55)'; ctx.lineWidth = 1.6; ctx.stroke();
+  } else if (style === 'swordsman') {
+    // Horned Samurai Kabuto Crest
+    ctx.beginPath(); ctx.arc(0, -11 * s, 16 * s, Math.PI, 0); ctx.fillStyle = trimFill; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(4 * s, -22 * s); ctx.lineTo(18 * s, -42 * s); ctx.lineTo(10 * s, -20 * s);
+    ctx.moveTo(-4 * s, -22 * s); ctx.lineTo(-14 * s, -38 * s); ctx.lineTo(0, -21 * s);
+    ctx.fillStyle = '#d9a446'; ctx.fill(); ctx.stroke();
+  } else if (style === 'spearman') {
+    // Pointed Ashigaru Jingasa Hat
+    ctx.beginPath(); ctx.moveTo(-28 * s, -14 * s); ctx.lineTo(0, -34 * s); ctx.lineTo(28 * s, -14 * s); ctx.closePath();
+    ctx.fillStyle = '#4c2b22'; ctx.fill(); ctx.stroke();
+  } else if (style === 'reaper') {
+    // Sinister Hood + Cracked Skull Half-Mask
+    ctx.beginPath(); ctx.moveTo(-18 * s, 6 * s); ctx.lineTo(-14 * s, -26 * s); ctx.lineTo(16 * s, -20 * s); ctx.lineTo(10 * s, 6 * s); ctx.closePath();
+    ctx.fillStyle = '#1b1822'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#8b8590'; ctx.fillRect(1 * s, -12 * s, 11 * s, 12 * s);
+    ctx.fillStyle = '#ff2828'; ctx.fillRect(5 * s, -9 * s, 6 * s, 3 * s);
+  } else if (style === 'axeman') {
+    // Horned Iron Brute Helm
+    ctx.fillStyle = '#36333c'; ctx.fillRect(-14 * s, -22 * s, 28 * s, 24 * s); ctx.strokeRect(-14 * s, -22 * s, 28 * s, 24 * s);
+    ctx.beginPath(); ctx.moveTo(-12 * s, -20 * s); ctx.quadraticCurveTo(-28 * s, -38 * s, -16 * s, -44 * s);
+    ctx.moveTo(12 * s, -20 * s); ctx.quadraticCurveTo(28 * s, -38 * s, 16 * s, -44 * s);
+    ctx.strokeStyle = '#ff8828'; ctx.lineWidth = 4.5 * s; ctx.stroke();
+  } else if (style === 'iron_jailer') {
+    // Burning Iron Cage Helmet!
+    ctx.fillStyle = 'rgba(255, 110, 24, 0.72)'; ctx.fillRect(-15 * s, -32 * s, 30 * s, 32 * s);
+    ctx.strokeStyle = '#2c2933'; ctx.lineWidth = 3.5 * s;
+    ctx.strokeRect(-16 * s, -33 * s, 32 * s, 34 * s);
+    for (let bx = -10; bx <= 10; bx += 7) {
+      ctx.beginPath(); ctx.moveTo(bx * s, -33 * s); ctx.lineTo(bx * s, 1 * s); ctx.stroke();
+    }
+  } else if (style === 'boss_wrath') {
+    // Towering Curved Crimson Oni Horns + Flaming Mane!
+    ctx.beginPath();
+    ctx.moveTo(-6 * s, -16 * s); ctx.quadraticCurveTo(-26 * s, -34 * s, -38 * s, -18 * s);
+    ctx.lineTo(-14 * s, -4 * s); ctx.closePath();
+    ctx.fillStyle = '#f2dfd0'; ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(6 * s, -18 * s); ctx.quadraticCurveTo(24 * s, -48 * s, 8 * s, -58 * s);
+    ctx.moveTo(-4 * s, -18 * s); ctx.quadraticCurveTo(-18 * s, -46 * s, -4 * s, -54 * s);
+    ctx.strokeStyle = '#ff441e'; ctx.lineWidth = 6 * s; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.strokeStyle = '#ffd258'; ctx.lineWidth = 2 * s; ctx.stroke();
+  }
+  ctx.restore();
+
+  // 6. Weapon Arm (Right) + Actual Physical Weapon locked to forearm angle!
+  const foreAng = Math.atan2(rHndY - rElbY, rHndX - rElbX);
+  const wWorldAngle = foreAng + rig.weaponAng;
+  const wCoords = drawWeapon(ctx, weapon, rHndX, rHndY, wWorldAngle, s, accent, isPerilousWindup || isPhase2 || isDeflecting, isDeflecting ? '#62ebff' : (isPerilousWindup ? '#ff241c' : '#ff8c28'));
+  drawLimb(ctx, shX, shY, rElbX, rElbY, 11 * s, 9 * s, bodyFill, ink, rimCol);
+  drawLimb(ctx, rElbX, rElbY, rHndX, rHndY, 9 * s, 7 * s, trimFill, ink, rimCol);
+
+  ctx.restore();
+
+  // Record exact world blade tip & base for REAL ribbon slash trails!
+  const tipWorldX = x + wCoords.tipX * facing;
+  const tipWorldY = y + wCoords.tipY;
+  const baseWorldX = x + wCoords.baseX * facing;
+  const baseWorldY = y + wCoords.baseY;
+  rig.weaponTip.x = tipWorldX; rig.weaponTip.y = tipWorldY;
+  rig.weaponBase.x = baseWorldX; rig.weaponBase.y = baseWorldY;
+
+  if (recordTrail) {
+    rig.trail.push({ bx: baseWorldX, by: baseWorldY, tx: tipWorldX, ty: tipWorldY, age: 0, maxAge: 0.24, color: trailColor, glow: trailGlow });
+    if (rig.trail.length > 22) rig.trail.shift();
+  }
+}
+
+// Render smooth glowing multi-segment weapon ribbon trail!
+function drawWeaponTrail(ctx, rig) {
+  const tr = rig.trail;
+  if (tr.length < 2) return;
+  ctx.save();
+  for (let i = 1; i < tr.length; i++) {
+    const a = tr[i - 1], b = tr[i];
+    const alpha = clamp(1 - b.age / b.maxAge, 0, 1);
+    if (alpha <= 0.02) continue;
+    ctx.beginPath();
+    ctx.moveTo(a.tx, a.ty); ctx.lineTo(b.tx, b.ty);
+    ctx.lineTo(b.bx, b.by); ctx.lineTo(a.bx, a.by);
+    ctx.closePath();
+    ctx.fillStyle = b.glow;
+    ctx.globalAlpha = alpha * 0.52;
+    ctx.fill();
+
+    // Hot white-bright outer edge arc!
+    ctx.beginPath();
+    ctx.moveTo(a.tx, a.ty); ctx.lineTo(b.tx, b.ty);
+    ctx.strokeStyle = b.color;
+    ctx.lineWidth = 4 + alpha * 5;
+    ctx.globalAlpha = alpha * 0.96;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ============================================================
+// 5. 60 FPS GPU CANVAS VFX SYSTEM (Sparks, Slash Waves, Rings, Afterimages, Dust, Embers)
+// ============================================================
+const vfx = {
+  sparks: [],
+  rings: [],
+  slashes: [],
+  glints: [],
+  ghosts: [],
+  embers: [],
+  popups: [],
+  screenFlash: { color: '', alpha: 0 }
+};
+
+function initAmbientEmbers(w, h) {
+  vfx.embers = [];
+  for (let i = 0; i < 38; i++) {
+    vfx.embers.push({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: 14 + Math.random() * 28, vy: -(22 + Math.random() * 48),
+      r: 1.5 + Math.random() * 3.2, life: Math.random()
+    });
+  }
+}
+
+function spawnSparks(x, y, color, hotColor, count = 32, speed = 460) {
+  for (let i = 0; i < count; i++) {
+    const ang = (Math.PI * 2 * i / count) + (Math.random() - 0.5) * 0.5;
+    const spd = speed * (0.35 + Math.random() * 0.95);
+    vfx.sparks.push({
+      x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 90,
+      age: 0, maxAge: 0.28 + Math.random() * 0.28,
+      color: i % 3 === 0 ? hotColor : color,
+      width: 2 + Math.random() * 3
+    });
+  }
+}
+
+function spawnShockRing(x, y, color, maxR = 140, width = 8, withStar = false) {
+  vfx.rings.push({ x, y, r: 14, maxR, width, color, withStar, age: 0, maxAge: 0.32 });
+}
+
+function spawnSlashWave(x, y, facing, coreColor, glowColor, scale = 1.0, angle = -0.25) {
+  vfx.slashes.push({ x, y, facing, coreColor, glowColor, scale, angle, age: 0, maxAge: 0.26 });
+}
+
+function spawnHitX(x, y, color = '#ff241c', scale = 1.1) {
+  vfx.slashes.push({ x, y, facing: 1, coreColor: '#fff6da', glowColor: color, scale, angle: 0, isX: true, age: 0, maxAge: 0.26 });
+}
+
+function spawnBladeGlint(x, y, isPerilous = false) {
+  vfx.glints.push({ x, y, color: isPerilous ? '#ff2a20' : '#fff0aa', age: 0, maxAge: 0.24 });
+}
+
+function spawnPopup(x, y, text, color) {
+  vfx.popups.push({ x, y, text, color, age: 0, maxAge: 0.72 });
+}
+
+function spawnScreenFlash(color, alpha = 0.42) {
+  vfx.screenFlash.color = color;
+  vfx.screenFlash.alpha = alpha;
+}
+
+function updateAndDrawVfx(ctx, w, h, groundY, dt) {
+  // Ambient rising embers
+  for (const em of vfx.embers) {
+    em.x += em.vx * dt; em.y += em.vy * dt;
+    if (em.y < -10) { em.y = h + 10; em.x = Math.random() * w; }
+    if (em.x > w + 10) em.x = -10;
+    ctx.beginPath();
+    ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 138, 42, 0.72)';
+    ctx.fill();
+  }
+
+  // Slash Crescent Waves & Crimson X-Gashes
+  ctx.save();
+  for (let i = vfx.slashes.length - 1; i >= 0; i--) {
+    const s = vfx.slashes[i];
+    s.age += dt;
+    const p = clamp(s.age / s.maxAge, 0, 1);
+    const alpha = 1 - p * p;
+    ctx.save();
+    ctx.translate(s.x, s.y);
+    ctx.globalAlpha = alpha;
+    if (s.isX) {
+      const sc = s.scale * (0.8 + p * 0.5);
+      ctx.scale(sc, sc);
+      ctx.shadowColor = s.glowColor; ctx.shadowBlur = 22;
+      ctx.fillStyle = s.glowColor;
+      ctx.beginPath(); ctx.moveTo(-78, -66); ctx.lineTo(78, 66); ctx.lineTo(66, 78); ctx.lineTo(-88, -54); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(70, -68); ctx.lineTo(-70, 68); ctx.lineTo(-58, 78); ctx.lineTo(82, -56); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = s.coreColor;
+      ctx.beginPath(); ctx.moveTo(-66, -56); ctx.lineTo(66, 56); ctx.lineTo(60, 62); ctx.lineTo(-72, -50); ctx.closePath(); ctx.fill();
+    } else {
+      const sc = s.scale * (0.82 + p * 0.45);
+      ctx.scale(s.facing * sc, sc);
+      ctx.rotate(s.angle + p * 0.42);
+      ctx.shadowColor = s.glowColor; ctx.shadowBlur = 26;
+      ctx.fillStyle = s.glowColor;
+      ctx.beginPath(); ctx.moveTo(-82, -108); ctx.quadraticCurveTo(108, -18, 78, 118); ctx.quadraticCurveTo(36, 16, -82, -108); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = s.coreColor;
+      ctx.beginPath(); ctx.moveTo(-72, -96); ctx.quadraticCurveTo(84, -14, 62, 102); ctx.quadraticCurveTo(28, 12, -72, -96); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    if (p >= 1) vfx.slashes.splice(i, 1);
+  }
+  ctx.restore();
+
+  // Expanding Deflect / Dodge / Deathblow Shockwave Rings + Steel Star Flare
+  ctx.save();
+  for (let i = vfx.rings.length - 1; i >= 0; i--) {
+    const r = vfx.rings[i];
+    r.age += dt;
+    const p = clamp(r.age / r.maxAge, 0, 1);
+    const rad = lerp(14, r.maxR, Math.pow(p, 0.55));
+    ctx.save();
+    ctx.globalAlpha = 1 - p;
+    ctx.shadowColor = r.color; ctx.shadowBlur = 22;
+    ctx.strokeStyle = r.color;
+    ctx.lineWidth = Math.max(1.5, r.width * (1 - p));
+    ctx.beginPath(); ctx.arc(r.x, r.y, rad, 0, Math.PI * 2); ctx.stroke();
+
+    if (r.withStar && p < 0.55) {
+      const sp = 1 - p / 0.55;
+      const L = 95 * sp, T = 11 * sp;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(r.x, r.y - L); ctx.lineTo(r.x + T, r.y - T);
+      ctx.lineTo(r.x + L, r.y); ctx.lineTo(r.x + T, r.y + T);
+      ctx.lineTo(r.x, r.y + L); ctx.lineTo(r.x - T, r.y + T);
+      ctx.lineTo(r.x - L, r.y); ctx.lineTo(r.x - T, r.y - T);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    if (p >= 1) vfx.rings.splice(i, 1);
+  }
+  ctx.restore();
+
+  // Flying Motion-Blurred Sparks (with real floor bounce!)
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (let i = vfx.sparks.length - 1; i >= 0; i--) {
+    const sp = vfx.sparks[i];
+    sp.age += dt;
+    const p = clamp(sp.age / sp.maxAge, 0, 1);
+    const ox = sp.x, oy = sp.y;
+    sp.vy += 980 * dt;
+    sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+    if (sp.y > groundY) { sp.y = groundY; sp.vy *= -0.45; sp.vx *= 0.72; }
+    ctx.globalAlpha = 1 - p;
+    ctx.strokeStyle = sp.color;
+    ctx.lineWidth = sp.width * (1 - p * 0.4);
+    ctx.beginPath();
+    ctx.moveTo(sp.x, sp.y);
+    ctx.lineTo(ox - sp.vx * 0.028, oy - sp.vy * 0.028);
+    ctx.stroke();
+    if (p >= 1) vfx.sparks.splice(i, 1);
+  }
+  ctx.restore();
+
+  // Blade Steel Glints (Pure Sekiro flash right on enemy blade tip!)
+  ctx.save();
+  for (let i = vfx.glints.length - 1; i >= 0; i--) {
+    const g = vfx.glints[i];
+    g.age += dt;
+    const p = clamp(g.age / g.maxAge, 0, 1);
+    const s = Math.sin(p * Math.PI);
+    ctx.save();
+    ctx.translate(g.x, g.y);
+    ctx.rotate(p * 0.9);
+    ctx.globalAlpha = s;
+    ctx.shadowColor = g.color; ctx.shadowBlur = 24;
+    ctx.fillStyle = '#ffffff';
+    const L = 46 * s, T = 6 * s;
+    ctx.beginPath();
+    ctx.moveTo(0, -L); ctx.lineTo(T, -T); ctx.lineTo(L, 0); ctx.lineTo(T, T);
+    ctx.lineTo(0, L); ctx.lineTo(-T, T); ctx.lineTo(-L, 0); ctx.lineTo(-T, -T);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+    if (p >= 1) vfx.glints.splice(i, 1);
+  }
+  ctx.restore();
+
+  // Floating Combat Popups (DEFLECT! / -18 / BLOK!)
+  ctx.save();
+  ctx.textAlign = 'center';
+  for (let i = vfx.popups.length - 1; i >= 0; i--) {
+    const pp = vfx.popups[i];
+    pp.age += dt;
+    const p = clamp(pp.age / pp.maxAge, 0, 1);
+    ctx.globalAlpha = 1 - p * p;
+    ctx.font = '900 20px sans-serif';
+    ctx.fillStyle = '#000'; ctx.fillText(pp.text, pp.x + 2, pp.y - p * 46 + 2);
+    ctx.fillStyle = pp.color; ctx.fillText(pp.text, pp.x, pp.y - p * 46);
+    if (p >= 1) vfx.popups.splice(i, 1);
+  }
+  ctx.restore();
+
+  // Screen impact flash overlay
+  if (vfx.screenFlash.alpha > 0.01) {
+    ctx.save();
+    ctx.fillStyle = vfx.screenFlash.color;
+    ctx.globalAlpha = vfx.screenFlash.alpha;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+    vfx.screenFlash.alpha = Math.max(0, vfx.screenFlash.alpha - dt * 2.6);
+  }
+}
+
+// ============================================================
+// 6. RUN, MAP & HUB STATE
+// ============================================================
+let run = null;
+let currentScreen = 'hub-screen';
+const hubRoninRig = createRigState();
+let hubCanvas = document.getElementById('hub-canvas');
+let hubCtx = hubCanvas.getContext('2d');
+let gameCanvas = document.getElementById('game-canvas');
+let gameCtx = gameCanvas.getContext('2d');
+let canvasW = window.innerWidth, canvasH = window.innerHeight;
+
+function resizeCanvases() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvasW = window.innerWidth; canvasH = window.innerHeight;
+  for (const c of [hubCanvas, gameCanvas]) {
+    c.width = Math.floor(canvasW * dpr);
+    c.height = Math.floor(canvasH * dpr);
+    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  initAmbientEmbers(canvasW, canvasH);
+}
+window.addEventListener('resize', resizeCanvases);
+resizeCanvases();
+
+function getMod(stat) {
+  let sum = 0;
+  if (run && run.relics) {
+    for (const [id, tier] of Object.entries(run.relics)) {
+      const r = RELICS.find(x => x.id === id);
+      if (r && r.stat === stat) sum += r.val * tier;
+    }
+  }
+  if (stat === 'deflectPosture' && saveData.unlockedSins.includes('wrath')) sum += 0.15;
+  return sum;
+}
+
+function showScreen(id) {
+  currentScreen = id;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderHubStatus() {
+  const wrathSlain = saveData.unlockedSins.includes('wrath');
+  const sins = [
+    { label: wrathSlain ? '✓ I. ÖFKE' : '▶ I. ÖFKE', cls: wrathSlain ? 'slain' : 'unlocked' },
+    { label: '🔒 II. Açgözlülük', cls: '' }, { label: '🔒 III. Tembellik', cls: '' },
+    { label: '🔒 IV. Oburluk', cls: '' }, { label: '🔒 V. Kıskançlık', cls: '' },
+    { label: '🔒 VI. Şehvet', cls: '' }, { label: '🔒 VII. Kibir', cls: '' }
+  ];
+  document.getElementById('sin-gates-strip').innerHTML = sins.map(s => `<span class="sin-pill ${s.cls}">${s.label}</span>`).join('');
+  document.getElementById('hub-seals-text').innerHTML = wrathSlain
+    ? `<b style="color:#ffe285;">KALICI MÜHÜR AKTİF:</b> Öfke Mührü (+%15 Deflect Duruş Hasarı) · <b>Sol+Sağ Yetenek:</b> Kızıl Patlama`
+    : `<b style="color:#ffcf8f;">KALICI GÜNAH MÜHÜRLERİ:</b> Henüz yok — 20. Aşamada Öfke Boss'unu yenerek ilk kalıcı gücünü aç!`;
+}
+
+function toggleGuide(open) { document.getElementById('guide-modal').classList.toggle('open', open); }
+
+function goToHub() {
+  combat.active = false;
+  document.getElementById('relic-modal').classList.remove('open');
+  document.getElementById('rest-modal').classList.remove('open');
+  renderHubStatus();
+  showScreen('hub-screen');
+}
 
 function generateMapRows() {
   const pool = ['swordsman', 'spearman', 'reaper', 'axeman'];
   const rows = [];
   for (let s = 1; s <= 20; s++) {
-    if (s === 10) {
-      rows.push([{ title: 'Demir Gardiyan', type: 'MiniBoss', enemies: ['iron_jailer'] }]);
-    } else if (s === 20) {
-      rows.push([{ title: 'ÖFKE: Zincir Kıran Kızıl Oni', type: 'MainBoss', enemies: ['boss_wrath'] }]);
-    } else if (s === 5 || s === 9 || s === 15 || s === 19) {
+    if (s === 10) rows.push([{ title: 'Demir Gardiyan', type: 'MiniBoss', enemies: ['iron_jailer'] }]);
+    else if (s === 20) rows.push([{ title: 'ÖFKE: Zincir Kıran Kızıl Oni', type: 'MainBoss', enemies: ['boss_wrath'] }]);
+    else if (s === 5 || s === 9 || s === 15 || s === 19) {
       rows.push([
         { title: 'Sönük Ocak (Dinlen / Yükselt)', type: 'Rest', enemies: [] },
         { title: 'Elit Sınav (Çift Muhafız)', type: 'Elite', enemies: [pool[s % 4], pool[(s + 2) % 4]] }
       ]);
     } else {
-      const a = pool[(s - 1) % 4];
-      const b = pool[(s + 1) % 4];
+      const a = pool[(s - 1) % 4], b = pool[(s + 1) % 4];
       const pair = s >= 6 ? [a, pool[(s + 2) % 4]] : [a];
       rows.push([
         { title: ENEMY_DB[a].name + (pair.length > 1 ? ' + Yan Muhafız' : ''), type: 'Combat', enemies: pair },
@@ -858,97 +1507,17 @@ function generateMapRows() {
   return rows;
 }
 
-function getMod(stat) {
-  let sum = 0;
-  if (run && run.relics) {
-    for (const [id, tier] of Object.entries(run.relics)) {
-      const r = RELICS.find(x => x.id === id);
-      if (r && r.stat === stat) sum += r.val * tier;
-    }
-  }
-  // Permanent Wrath Sin Passive (+15% Deflect Posture Damage) NEVER resets on death!
-  if (stat === 'deflectPosture' && saveData.unlockedSins.includes('wrath')) sum += 0.15;
-  return sum;
-}
-
-// ============================================================
-// 4. SCREEN NAVIGATION & HUB
-// ============================================================
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-
-function initVisualAssets() {
-  document.getElementById('hub-screen').style.backgroundImage = `url("${ASSETS.bg_sanctuary}")`;
-  document.getElementById('arena-bg').style.backgroundImage = `url("${ASSETS.bg_arena}")`;
-  document.getElementById('hub-hero-sprite').src = ASSETS.ronin_idle;
-  document.getElementById('player-img').src = ASSETS.ronin_idle;
-
-  // Ambient rising campfire embers on Hub
-  const hubEmbers = document.getElementById('hub-embers');
-  hubEmbers.innerHTML = '';
-  for (let i = 0; i < 24; i++) {
-    const d = document.createElement('div');
-    d.className = 'ember-dot';
-    const sz = 3 + Math.random() * 5;
-    d.style.width = sz + 'px'; d.style.height = sz + 'px';
-    d.style.left = (18 + Math.random() * 34) + '%';
-    d.style.bottom = (8 + Math.random() * 20) + '%';
-    d.style.animationDuration = (3.2 + Math.random() * 3.8) + 's';
-    d.style.animationDelay = (-Math.random() * 5) + 's';
-    hubEmbers.appendChild(d);
-  }
-  renderHubStatus();
-}
-
-function renderHubStatus() {
-  const wrathSlain = saveData.unlockedSins.includes('wrath');
-  const sins = [
-    { label: wrathSlain ? '✓ I. ÖFKE' : '▶ I. ÖFKE', cls: wrathSlain ? 'slain' : 'unlocked' },
-    { label: '🔒 II. Açgözlülük', cls: '' },
-    { label: '🔒 III. Tembellik', cls: '' },
-    { label: '🔒 IV. Oburluk', cls: '' },
-    { label: '🔒 V. Kıskançlık', cls: '' },
-    { label: '🔒 VI. Şehvet', cls: '' },
-    { label: '🔒 VII. Kibir', cls: '' }
-  ];
-  document.getElementById('sin-gates-strip').innerHTML = sins
-    .map(s => `<span class="sin-pill ${s.cls}">${s.label}</span>`).join('');
-
-  document.getElementById('hub-seals-text').innerHTML = wrathSlain
-    ? `<b style="color:#ffe285;">KALICI MÜHÜR AKTİF:</b> Öfke Mührü (+%15 Deflect Duruş Hasarı) · <b>Sol+Sağ Yetenek:</b> Kızıl Patlama`
-    : `<b style="color:#ffcf8f;">KALICI GÜNAH MÜHÜRLERİ:</b> Henüz yok — 20. Aşamada Öfke Boss'unu yenerek ilk kalıcı gücünü aç!`;
-}
-
-function toggleGuide(open) {
-  document.getElementById('guide-modal').classList.toggle('open', open);
-}
-
-function goToHub() {
-  combat.active = false;
-  document.getElementById('relic-modal').classList.remove('open');
-  document.getElementById('rest-modal').classList.remove('open');
-  renderHubStatus();
-  showScreen('hub-screen');
-}
-
 function startExpedition() {
   ensureAudio();
-  run = {
-    stage: 1, hp: 100, maxHp: 100, flasks: 2, maxFlasks: 2,
-    relics: {}, quickDuel: false, map: generateMapRows(), activeNode: null
-  };
-  renderMap();
-  showScreen('map-screen');
+  run = { stage: 1, hp: 100, maxHp: 100, flasks: 2, maxFlasks: 2, relics: {}, quickDuel: false, map: generateMapRows(), activeNode: null };
+  renderMap(); showScreen('map-screen');
 }
 
 function startQuickDuel(enemyId) {
   ensureAudio();
   run = {
     stage: enemyId === 'boss_wrath' ? 20 : (enemyId === 'iron_jailer' ? 10 : 1),
-    hp: 100, maxHp: 100, flasks: 2, maxFlasks: 2,
-    relics: {}, quickDuel: true, map: null,
+    hp: 100, maxHp: 100, flasks: 2, maxFlasks: 2, relics: {}, quickDuel: true, map: null,
     activeNode: { title: ENEMY_DB[enemyId].name, type: 'QuickDuel', enemies: [enemyId] }
   };
   startCombat(run.activeNode);
@@ -956,43 +1525,27 @@ function startQuickDuel(enemyId) {
 
 function renderMap() {
   document.getElementById('map-title').textContent = `BÖLÜM I: ÖFKE — AŞAMA ${run.stage} / 20`;
-  const relicCount = Object.values(run.relics).reduce((a, b) => a + b, 0);
-  document.getElementById('map-status').innerHTML =
-    `<span>❤ Can: <b>${Math.ceil(run.hp)}/${Math.ceil(run.maxHp)}</b></span>` +
-    `<span>🔥 Matara: <b>${run.flasks}/${run.maxFlasks}</b></span>` +
-    `<span>✦ Yadigâr: <b>${relicCount}</b></span>`;
-
-  let trackHtml = '';
+  const rc = Object.values(run.relics).reduce((a, b) => a + b, 0);
+  document.getElementById('map-status').innerHTML = `<span>❤ Can: <b>${Math.ceil(run.hp)}/${Math.ceil(run.maxHp)}</b></span><span>🔥 Matara: <b>${run.flasks}/${run.maxFlasks}</b></span><span>✦ Yadigâr: <b>${rc}</b></span>`;
+  let html = '';
   for (let s = 1; s <= 20; s++) {
-    let cls = 'stage-dot';
-    if (s < run.stage) cls += ' done';
-    else if (s === run.stage) cls += ' cur';
-    if (s === 10 || s === 20) cls += ' boss';
-    const txt = s < run.stage ? '✓' : (s === 10 ? '⚔10' : (s === 20 ? '☠20' : s));
-    trackHtml += `<div class="${cls}">${txt}</div>`;
+    let cls = 'stage-dot' + (s < run.stage ? ' done' : (s === run.stage ? ' cur' : '')) + ((s === 10 || s === 20) ? ' boss' : '');
+    html += `<div class="${cls}">${s < run.stage ? '✓' : (s === 10 ? '⚔10' : (s === 20 ? '☠20' : s))}</div>`;
   }
-  document.getElementById('stage-track').innerHTML = trackHtml;
-
-  const row = run.map[run.stage - 1];
-  const box = document.getElementById('map-choices');
-  box.innerHTML = '';
-  row.forEach(node => {
+  document.getElementById('stage-track').innerHTML = html;
+  const box = document.getElementById('map-choices'); box.innerHTML = '';
+  run.map[run.stage - 1].forEach(node => {
     const el = document.createElement('div');
-    let cls = 'node-card';
-    let sub = '⚔ Öfke Muhafızları ile çatışma';
+    let cls = 'node-card', sub = '⚔ Öfke Muhafızları ile çatışma';
     if (node.type === 'Rest') { cls += ' rest'; sub = '🔥 Can yenile veya Yadigâr yükselt + Matara doldur'; }
-    else if (node.type === 'Elite') { cls += ' elite'; sub = '⚡ Zorlu sınav — Yüksek beceri testi'; }
+    else if (node.type === 'Elite') { cls += ' elite'; sub = '⚡ Zorlu sınav — Çift düşman beceri testi'; }
     else if (node.type === 'MiniBoss') { cls += ' boss'; sub = '⚔ 10. AŞAMA MİNİ-BOSS — Matara +1 ödüllü'; }
     else if (node.type === 'MainBoss') { cls += ' boss'; sub = '☠ 20. AŞAMA FİNAL BOSS — 2 Faz · Kalıcı Öfke Mührü!'; }
-    el.className = cls;
-    el.innerHTML = `<h3>${node.title}</h3><p>${sub}</p>`;
+    el.className = cls; el.innerHTML = `<h3>${node.title}</h3><p>${sub}</p>`;
     el.onclick = () => {
       run.activeNode = node;
-      if (node.type === 'Rest') {
-        document.getElementById('rest-modal').classList.add('open');
-      } else {
-        startCombat(node);
-      }
+      if (node.type === 'Rest') document.getElementById('rest-modal').classList.add('open');
+      else startCombat(node);
     };
     box.appendChild(el);
   });
@@ -1003,299 +1556,101 @@ function chooseRest(upgradeRelic) {
   run.flasks = run.maxFlasks;
   if (upgradeRelic) {
     const keys = Object.keys(run.relics);
-    if (keys.length > 0) {
-      const pick = keys[Math.floor(Math.random() * keys.length)];
-      run.relics[pick] = Math.min(3, run.relics[pick] + 1);
-    } else {
-      run.hp = Math.min(run.maxHp, run.hp + run.maxHp * 0.35);
-    }
-  } else {
-    run.hp = Math.min(run.maxHp, run.hp + run.maxHp * 0.50);
-  }
+    if (keys.length) { const k = keys[Math.floor(Math.random() * keys.length)]; run.relics[k] = Math.min(3, run.relics[k] + 1); }
+    else run.hp = Math.min(run.maxHp, run.hp + run.maxHp * 0.35);
+  } else run.hp = Math.min(run.maxHp, run.hp + run.maxHp * 0.50);
   run.stage = Math.min(20, run.stage + 1);
-  SFX.flask();
-  renderMap();
+  SFX.flask(); renderMap();
 }
 
 // ============================================================
-// 5. VECTOR SVG VFX ENGINE (Razor-sharp 60 FPS Slash Arcs, Sparks, Rings, Perilous Cues)
-// ============================================================
-const vfxSvg = document.getElementById('vfx-svg');
-const VFX_NS = 'http://www.w3.org/2000/svg';
-let activeVfx = [];
-
-function svgEl(tag, attrs = {}) {
-  const el = document.createElementNS(VFX_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-  return el;
-}
-
-function addVfx(node, dur, onUpdate) {
-  vfxSvg.appendChild(node);
-  activeVfx.push({ node, t: 0, dur, onUpdate });
-}
-
-function clearAllVfx() {
-  activeVfx.forEach(v => v.node.remove());
-  activeVfx = [];
-  vfxSvg.innerHTML = '';
-}
-
-// Bold multi-layered glowing curved katana/weapon slash arc!
-function spawnSlashArc(cx, cy, dir, colorCore, colorGlow, scale = 1.0, angleDeg = -18) {
-  const g = svgEl('g', { transform: `translate(${cx},${cy}) scale(${dir * scale},${scale}) rotate(${angleDeg})` });
-  // Outer glowing crescent
-  const outer = svgEl('path', {
-    d: 'M -110 -120 Q 115 -30 95 130 Q 45 20 -110 -120 Z',
-    fill: colorGlow, opacity: '0.78'
-  });
-  // Razor bright core crescent
-  const inner = svgEl('path', {
-    d: 'M -95 -105 Q 88 -22 76 112 Q 36 16 -95 -105 Z',
-    fill: colorCore, opacity: '0.96'
-  });
-  g.appendChild(outer); g.appendChild(inner);
-  addVfx(g, 0.24, (p) => {
-    const s = scale * (0.78 + p * 0.42);
-    const rot = angleDeg + dir * (p * 32);
-    g.setAttribute('transform', `translate(${cx},${cy}) scale(${dir * s},${s}) rotate(${rot})`);
-    g.setAttribute('opacity', (1 - p * p).toFixed(3));
-  });
-}
-
-// Crimson X-gash hit burst when a blade slices flesh/armor!
-function spawnHitSlashX(cx, cy, color = '#ff2a22', scale = 1.0) {
-  const g = svgEl('g', { transform: `translate(${cx},${cy}) scale(${scale})` });
-  g.appendChild(svgEl('path', { d: 'M -85 -75 L 85 75 L 72 86 L -96 -62 Z', fill: color }));
-  g.appendChild(svgEl('path', { d: 'M -75 -65 L 75 65 L 68 72 L -82 -58 Z', fill: '#fff3d6' }));
-  g.appendChild(svgEl('path', { d: 'M 70 -70 L -70 70 L -60 78 L 80 -60 Z', fill: color, opacity: '0.85' }));
-  addVfx(g, 0.22, (p) => {
-    g.setAttribute('transform', `translate(${cx},${cy}) scale(${scale * (0.85 + p * 0.45)})`);
-    g.setAttribute('opacity', (1 - p).toFixed(3));
-  });
-}
-
-// Flying needle-shaped spark starburst!
-function spawnSparks(cx, cy, colorMain, colorHot, count = 20, speed = 420) {
-  for (let i = 0; i < count; i++) {
-    const ang = (Math.PI * 2 * i / count) + (Math.random() - 0.5) * 0.4;
-    const spd = speed * (0.45 + Math.random() * 0.85);
-    const vx = Math.cos(ang) * spd;
-    const vy = Math.sin(ang) * spd - 90;
-    const len = 12 + Math.random() * 20;
-    const line = svgEl('line', {
-      x1: cx, y1: cy, x2: cx + Math.cos(ang) * len, y2: cy + Math.sin(ang) * len,
-      stroke: i % 3 === 0 ? colorHot : colorMain,
-      'stroke-width': (2.2 + Math.random() * 2.4).toFixed(1),
-      'stroke-linecap': 'round'
-    });
-    const dur = 0.24 + Math.random() * 0.18;
-    addVfx(line, dur, (p, dt, elapsed) => {
-      const x = cx + vx * elapsed;
-      const y = cy + vy * elapsed + 480 * elapsed * elapsed;
-      const dx = vx * 0.032 * (1 - p * 0.5);
-      const dy = (vy + 960 * elapsed) * 0.032 * (1 - p * 0.5);
-      line.setAttribute('x1', x); line.setAttribute('y1', y);
-      line.setAttribute('x2', x - dx); line.setAttribute('y2', y - dy);
-      line.setAttribute('opacity', (1 - p).toFixed(3));
-    });
-  }
-}
-
-// Expanding Deflect / Dodge / Deathblow shockwave ring + lens flare star
-function spawnShockRing(cx, cy, color, maxR = 130, strokeW = 7, withStar = false) {
-  const g = svgEl('g', {});
-  const c = svgEl('circle', { cx, cy, r: 16, fill: 'none', stroke: color, 'stroke-width': strokeW });
-  g.appendChild(c);
-  let star = null;
-  if (withStar) {
-    star = svgEl('path', {
-      d: `M ${cx} ${cy - 75} L ${cx + 12} ${cy - 12} L ${cx + 75} ${cy} L ${cx + 12} ${cy + 12} L ${cx} ${cy + 75} L ${cx - 12} ${cy + 12} L ${cx - 75} ${cy} L ${cx - 12} ${cy - 12} Z`,
-      fill: '#ffffff', opacity: '0.95'
-    });
-    g.appendChild(star);
-  }
-  addVfx(g, 0.28, (p) => {
-    c.setAttribute('r', (18 + maxR * Math.pow(p, 0.55)).toFixed(1));
-    c.setAttribute('stroke-width', Math.max(1, strokeW * (1 - p)).toFixed(1));
-    c.setAttribute('opacity', (1 - p).toFixed(3));
-    if (star) star.setAttribute('opacity', Math.max(0, 1 - p * 2.2).toFixed(3));
-  });
-}
-
-// Sharp white-gold steel gleam right on the enemy blade tip (no timing circle!)
-function spawnBladeGlint(cx, cy, isPerilous = false) {
-  const color = isPerilous ? '#ff3428' : '#fff0b8';
-  const g = svgEl('g', { transform: `translate(${cx},${cy})` });
-  g.appendChild(svgEl('path', {
-    d: 'M 0 -42 L 6 -6 L 42 0 L 6 6 L 0 42 L -6 6 L -42 0 L -6 -6 Z',
-    fill: '#ffffff'
-  }));
-  g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 16, fill: color, opacity: '0.75' }));
-  addVfx(g, 0.20, (p) => {
-    const s = Math.sin(p * Math.PI) * 1.25;
-    g.setAttribute('transform', `translate(${cx},${cy}) scale(${s.toFixed(2)}) rotate(${(p * 45).toFixed(1)})`);
-    g.setAttribute('opacity', Math.sin(p * Math.PI).toFixed(3));
-  });
-}
-
-// Persistent perilous ground/beam danger zone during perilous windup ONLY
-let perilousCueNode = null;
-function showPerilousCue(cat) {
-  hidePerilousCue();
-  const g = svgEl('g', {});
-  if (cat === 'Sweep_Jump') {
-    // Low sweeping crimson floor wave under player's feet -> JUMP UP!
-    g.appendChild(svgEl('ellipse', { cx: 560, cy: 590, rx: 320, ry: 34, fill: 'rgba(255,36,24,0.28)', stroke: '#ff3b2f', 'stroke-width': 4, 'stroke-dasharray': '16 10' }));
-  } else if (cat === 'Thrust_Sidestep') {
-    // Piercing crimson horizontal lance beam at chest height -> SIDESTEP!
-    g.appendChild(svgEl('line', { x1: 860, y1: 425, x2: 260, y2: 425, stroke: '#ff2b22', 'stroke-width': 12, opacity: '0.55', 'stroke-linecap': 'round' }));
-    g.appendChild(svgEl('line', { x1: 860, y1: 425, x2: 260, y2: 425, stroke: '#ffd2c4', 'stroke-width': 3, 'stroke-dasharray': '18 12' }));
-  } else if (cat === 'Heavy_Backstep') {
-    // Massive crimson impact crater zone in front of player -> BACKSTEP!
-    g.appendChild(svgEl('ellipse', { cx: 520, cy: 585, rx: 220, ry: 48, fill: 'rgba(255,75,20,0.34)', stroke: '#ff6424', 'stroke-width': 5 }));
-  }
-  vfxSvg.appendChild(g);
-  perilousCueNode = g;
-}
-function hidePerilousCue() {
-  if (perilousCueNode) { perilousCueNode.remove(); perilousCueNode = null; }
-}
-
-function flashScreen(rgba, durMs = 150) {
-  const el = document.getElementById('screen-flash');
-  el.style.background = rgba;
-  el.style.opacity = '1';
-  clearTimeout(el._tm);
-  el._tm = setTimeout(() => { el.style.opacity = '0'; }, durMs);
-}
-
-// ============================================================
-// 6. REAL-TIME 2.5D COMBAT ENGINE (EXACT BLADE-CONTACT SYNC!)
+// 7. REAL-TIME 60 FPS COMBAT ENGINE
 // ============================================================
 const combat = {
-  active: false,
-  finished: false,
-  hitstop: 0,
-  shake: 0,
-  calloutTimer: 0,
-  player: null,
-  enemies: [],
-  targetIdx: 0,
-  lastTime: 0
+  active: false, finished: false, hitstop: 0, shake: 0, calloutTimer: 0,
+  player: null, enemies: [], lastTime: 0, activePerilous: null
 };
 
 function makeEnemyRuntime(id, slotIdx) {
   const def = ENEMY_DB[id];
   const p0 = def.phases[0];
   return {
-    slotIdx, def,
-    phaseIdx: 0, totalPhases: def.phases.length,
-    hp: p0.hp, maxHp: p0.hp,
-    posture: 0, maxPosture: p0.posture,
-    staggered: false, staggerTimer: 0,
-    dead: false,
-    // 4-phase attack machine: idle -> windup -> lunge -> recovery
-    state: 'idle',
-    idleTimer: slotIdx === 0 ? 1.05 : 2.35,
-    chain: null, chainStep: 0, move: null,
-    moveTimer: 0, glintFired: false, impactFired: false,
-    // Anti-spam discipline
-    punishTimer: 0, spamBlocked: 0, guardVisualTimer: 0, hurtTimer: 0,
-    // Visual transform state
-    xOff: 0, yOff: 0, rot: 0, scaleX: 1, scaleY: 1, flash: ''
+    slotIdx, def, phaseIdx: 0, totalPhases: def.phases.length,
+    hp: p0.hp, maxHp: p0.hp, posture: 0, maxPosture: p0.posture,
+    staggered: false, staggerTimer: 0, dead: false,
+    state: 'idle', idleTimer: slotIdx === 0 ? 1.05 : 2.3,
+    chain: null, chainStep: 0, move: null, moveTimer: 0,
+    glintFired: false, impactFired: false,
+    punishTimer: 0, spamBlocked: 0, guardTimer: 0, hurtTimer: 0, hitFlashTimer: 0,
+    xOff: 0, yOff: 0, rig: createRigState()
   };
 }
 
 function startCombat(node) {
-  clearAllVfx();
-  hidePerilousCue();
+  vfx.sparks = []; vfx.rings = []; vfx.slashes = []; vfx.glints = []; vfx.ghosts = []; vfx.popups = [];
+  combat.activePerilous = null;
   document.getElementById('perilous-banner').style.display = 'none';
 
   const sinUnlocked = saveData.unlockedSins.includes('wrath');
   const maxPosture = Math.round(100 * (1 + getMod('maxPosture')));
-  combat.active = true;
-  combat.finished = false;
-  combat.hitstop = 0;
-  combat.shake = 0;
-  combat.calloutTimer = 0;
+  combat.active = true; combat.finished = false; combat.hitstop = 0; combat.shake = 0;
   combat.player = {
-    hp: run.hp, maxHp: run.maxHp,
-    posture: 0, maxPosture,
+    hp: run.hp, maxHp: run.maxHp, posture: 0, maxPosture,
     flasks: run.flasks, maxFlasks: run.maxFlasks,
     sinUnlocked, sinGauge: 0,
-    state: 'idle', // idle, deflect, block, attack, dodge, flask, guardBroken, hurt, dead
-    stateTimer: 0, holdingBlock: false, deflectStart: -99,
+    state: 'idle', stateTimer: 0, stateDur: 0.3,
+    holdingBlock: false, deflectStart: -99,
     dodgeDir: null, dodgeIframe: 0,
     postDeflectPunish: 0, postDodgeBuff: 0,
-    xOff: 0, yOff: 0, rot: 0, flash: ''
+    hitFlashTimer: 0, swingSide: 1,
+    xOff: 0, yOff: 0, rig: createRigState()
   };
 
   const ids = node.enemies && node.enemies.length ? node.enemies : ['swordsman'];
   combat.enemies = ids.slice(0, 2).map((id, i) => makeEnemyRuntime(id, i));
-  combat.targetIdx = 0;
 
-  // Bind initial enemy sprites & visibility
-  for (let i = 0; i < 2; i++) {
-    const wrap = document.getElementById(`enemy-wrap-${i}`);
-    if (i < combat.enemies.length) {
-      const e = combat.enemies[i];
-      wrap.style.display = 'block';
-      document.getElementById(`enemy-img-${i}`).src = ASSETS[e.def.spriteIdle];
-    } else {
-      wrap.style.display = 'none';
-    }
-  }
-  document.getElementById('player-img').src = ASSETS.ronin_idle;
   document.getElementById('sin-art-box').style.visibility = sinUnlocked ? 'visible' : 'hidden';
-  document.getElementById('stage-badge').textContent = run.quickDuel
-    ? 'HIZLI DÜELLO' : `BÖLÜM I: ÖFKE — ${run.stage}/20`;
-
-  const primary = combat.enemies[0];
-  showCallout(primary.def.name, primary.def.quote, '#ffd98d', 2.2);
+  document.getElementById('stage-badge').textContent = run.quickDuel ? 'HIZLI DÜELLO' : `BÖLÜM I: ÖFKE — ${run.stage}/20`;
+  showCallout(combat.enemies[0].def.name, combat.enemies[0].def.quote, '#ffd98d', 2.2);
   showScreen('arena-screen');
   updateHud();
-  combat.lastTime = performance.now();
 }
 
 function showCallout(title, sub, color = '#ffffff', dur = 0.95) {
-  const tEl = document.getElementById('callout-title');
-  const sEl = document.getElementById('callout-sub');
-  tEl.textContent = title; tEl.style.color = color;
-  sEl.textContent = sub || '';
+  const tEl = document.getElementById('callout-title'), sEl = document.getElementById('callout-sub');
+  tEl.textContent = title; tEl.style.color = color; sEl.textContent = sub || '';
   combat.calloutTimer = dur;
 }
 
 function getTargetEnemy() {
   if (!combat.enemies.length) return null;
-  // Auto-target whoever is currently winding up or lunging, else first alive
-  const attacking = combat.enemies.find(e => !e.dead && (e.state === 'windup' || e.state === 'lunge'));
-  if (attacking) return attacking;
-  return combat.enemies.find(e => !e.dead) || combat.enemies[0];
+  const att = combat.enemies.find(e => !e.dead && (e.state === 'windup' || e.state === 'lunge'));
+  return att || combat.enemies.find(e => !e.dead) || combat.enemies[0];
 }
 
-// ============================================================
-// 7. PLAYER ACTIONS (0ms Deflect, Block, Anti-Spam Attack, 4-Way Swipe, Flask, Sin Art)
-// ============================================================
+function getFighterAnchors() {
+  const groundY = canvasH * 0.81;
+  const unitScale = clamp(Math.min(canvasH / 410, canvasW / 760), 0.68, 1.32);
+  const playerBaseX = canvasW * 0.31;
+  const enemyBaseX0 = canvasW * 0.67;
+  const enemyBaseX1 = canvasW * 0.81;
+  return { groundY, unitScale, playerBaseX, enemyBaseX0, enemyBaseX1 };
+}
+
 function onDeflectStart() {
   if (!combat.active || combat.finished) return;
   const p = combat.player;
   if (p.state === 'dead' || p.state === 'guardBroken') return;
   p.holdingBlock = true;
   p.deflectStart = performance.now() / 1000;
-  p.state = 'deflect';
-  p.stateTimer = 0.22; // Crisp Sekiro 220ms perfect deflect window
-  document.getElementById('player-img').src = ASSETS.ronin_deflect;
+  p.state = 'deflect'; p.stateTimer = 0.24; p.stateDur = 0.24;
 }
 
 function onBlockRelease() {
   if (!combat.active) return;
   const p = combat.player;
   p.holdingBlock = false;
-  if (p.state === 'block' || p.state === 'deflect') {
-    p.state = 'idle';
-    document.getElementById('player-img').src = ASSETS.ronin_idle;
-  }
+  if (p.state === 'block' || p.state === 'deflect') p.state = 'idle';
 }
 
 function onAttackTap() {
@@ -1303,105 +1658,90 @@ function onAttackTap() {
   const p = combat.player;
   if (p.state === 'dead' || p.state === 'guardBroken' || p.state === 'attack' || p.state === 'hurt') return;
   p.holdingBlock = false;
-
   const target = getTargetEnemy();
   if (!target || target.dead) return;
 
-  // DEATHBLOW (İNFAZ) on Staggered Enemy!
-  if (target.staggered) {
-    executeDeathblow(target);
-    return;
-  }
+  if (target.staggered) { executeDeathblow(target); return; }
 
-  p.state = 'attack';
-  p.stateTimer = 0.34;
-  document.getElementById('player-img').src = ASSETS.ronin_slash;
+  p.state = 'attack'; p.stateTimer = 0.34; p.stateDur = 0.34;
+  p.swingSide = -p.swingSide;
   SFX.slash(false);
 
-  // Check if player earned a clean punish window (anti-spam!)
+  const { groundY, unitScale, enemyBaseX0, enemyBaseX1 } = getFighterAnchors();
+  const ex = (target.slotIdx === 0 ? enemyBaseX0 : enemyBaseX1) + target.xOff;
+  const ey = groundY - 95 * unitScale;
+
   const earnedPunish = p.postDeflectPunish > 0 || p.postDodgeBuff > 0 || target.punishTimer > 0;
   let dmg = 18 * (1 + getMod('dmg'));
   if (p.postDodgeBuff > 0) dmg *= (1.35 + getMod('counterDmg'));
   if (p.postDeflectPunish > 0) dmg *= (1.25 + getMod('deflectCounter'));
-  p.postDeflectPunish = 0;
-  p.postDodgeBuff = 0;
-
-  const hitX = target.slotIdx === 0 ? 790 : 960;
-  const hitY = 415;
+  p.postDeflectPunish = 0; p.postDodgeBuff = 0;
 
   if (!earnedPunish) {
-    // ANTI-SPAM: Enemy blocks/parries reckless neutral mashing!
     target.hp = Math.max(1, target.hp - dmg * 0.15);
     target.posture = Math.min(target.maxPosture - 1, target.posture + 3);
     target.spamBlocked++;
-    target.guardVisualTimer = 0.24;
+    target.guardTimer = 0.25;
     SFX.block();
-    spawnSlashArc(hitX - 110, hitY, 1, '#fff4d2', '#ffae42', 0.85, -14);
-    spawnSparks(hitX - 60, hitY, '#ff9c33', '#fff4c8', 14, 340);
-    combat.shake = Math.max(combat.shake, 5);
+    spawnSlashWave(ex - 65 * unitScale, ey, 1, '#fff5d4', '#ff9d36', unitScale * 0.85, -0.2);
+    spawnSparks(ex - 42 * unitScale, ey, '#ff9c33', '#fff4c8', 18, 360);
+    spawnPopup(ex, ey - 55 * unitScale, 'BLOKLADI!', '#ffbe55');
+    combat.shake = Math.max(combat.shake, 7);
 
     if (target.spamBlocked >= 2 && target.state === 'idle') {
       target.spamBlocked = 0;
       startEnemyChain(target, true);
-      showCallout('DÜŞMAN KARŞI SALDIRIYA GEÇTİ!', 'SOL EKRANA BAS — DEFLECT YAP!', '#ff5244', 0.95);
+      showCallout('KARŞI SALDIRI GELİYOR!', 'SOL EKRANLA DEFLECT YAP!', '#ff5244', 0.95);
     } else {
-      showCallout('DÜŞMAN BLOKLADI!', 'Rastgele tıklama — önce SOL ile Deflect yap!', '#ffbd52', 0.85);
+      showCallout('DÜŞMAN BLOKLADI!', 'Önce SOL ile Deflect yapıp açık yakala!', '#ffbd52', 0.85);
     }
     return;
   }
 
-  // EARNED CLEAN PUNISH HIT!
   target.spamBlocked = 0;
-  applyEnemyDamage(target, dmg, 14);
-  target.hurtTimer = 0.22;
-  target.flash = 'brightness(2.2) saturate(0.4)';
-  combat.hitstop = 0.045;
-  combat.shake = Math.max(combat.shake, 9);
-  spawnSlashArc(hitX - 95, hitY, 1, '#ffffff', '#7ce6ff', 1.15, -16);
-  spawnHitSlashX(hitX - 45, hitY, '#ff2c24', 0.95);
-  spawnSparks(hitX - 45, hitY, '#ff452e', '#ffe49e', 20, 440);
+  applyEnemyDamage(target, dmg, 15);
+  target.hurtTimer = 0.24;
+  target.hitFlashTimer = 0.11;
+  combat.hitstop = 0.05;
+  combat.shake = Math.max(combat.shake, 11);
+  spawnSlashWave(ex - 55 * unitScale, ey, 1, '#ffffff', '#6be6ff', unitScale * 1.15, p.swingSide > 0 ? -0.25 : 0.35);
+  spawnHitX(ex - 20 * unitScale, ey, '#ff261e', unitScale * 1.0);
+  spawnSparks(ex - 20 * unitScale, ey, '#ff3c28', '#ffe49e', 26, 480);
+  spawnPopup(ex, ey - 58 * unitScale, `-${Math.round(dmg)}`, '#ffdf78');
 }
 
 function executeDeathblow(target) {
   const p = combat.player;
-  p.state = 'attack';
-  p.stateTimer = 0.48;
-  document.getElementById('player-img').src = ASSETS.ronin_slash;
-
+  p.state = 'attack'; p.stateTimer = 0.50; p.stateDur = 0.50;
   const heal = getMod('deathblowHeal');
   if (heal > 0) p.hp = Math.min(p.maxHp, p.hp + heal);
 
+  const { groundY, unitScale, enemyBaseX0, enemyBaseX1 } = getFighterAnchors();
+  const ex = (target.slotIdx === 0 ? enemyBaseX0 : enemyBaseX1) + target.xOff;
+  const ey = groundY - 95 * unitScale;
+
   SFX.deathblow();
-  combat.hitstop = 0.12;
-  combat.shake = 22;
-  flashScreen('radial-gradient(circle, rgba(255,215,90,0.42), rgba(255,40,25,0.28))', 220);
+  combat.hitstop = 0.13;
+  combat.shake = 26;
+  spawnScreenFlash('#ffcc44', 0.45);
+  spawnHitX(ex - 15 * unitScale, ey, '#ff2218', unitScale * 1.65);
+  spawnShockRing(ex - 15 * unitScale, ey, '#ffe052', 195 * unitScale, 11, true);
+  spawnSparks(ex - 15 * unitScale, ey, '#ffcf38', '#ffffff', 46, 660);
+  spawnSparks(ex - 15 * unitScale, ey, '#ff2a1c', '#ff9848', 28, 520);
+  spawnPopup(ex, ey - 75 * unitScale, 'İNFAZ!', '#ffe252');
 
-  const cx = target.slotIdx === 0 ? 790 : 960;
-  const cy = 400;
-  spawnHitSlashX(cx - 40, cy, '#ff261c', 1.65);
-  spawnShockRing(cx - 40, cy, '#ffd94a', 210, 10, true);
-  spawnSparks(cx - 40, cy, '#ffcb38', '#ffffff', 36, 620);
-  spawnSparks(cx - 40, cy, '#ff2e1f', '#ff9848', 22, 480);
-
-  target.staggered = false;
-  target.posture = 0;
-  target.spamBlocked = 0;
-  target.state = 'idle';
-  target.idleTimer = 1.25;
-  hidePerilousCue();
+  target.staggered = false; target.posture = 0; target.spamBlocked = 0;
+  target.state = 'idle'; target.idleTimer = 1.25;
+  combat.activePerilous = null;
   document.getElementById('perilous-banner').style.display = 'none';
 
-  // Sekiro Phase Orb rule: Deathblow ends current phase immediately regardless of remaining HP!
   if (target.phaseIdx + 1 < target.totalPhases) {
     target.phaseIdx++;
-    const nextP = target.def.phases[target.phaseIdx];
-    target.hp = nextP.hp; target.maxHp = nextP.hp;
-    target.maxPosture = nextP.posture;
-    target.posture = 0;
-    showCallout('FAZ II — ZİNCİRLER KIRILDI!', nextP.phaseQuote || 'Boss öfkelendi!', '#ff5538', 2.2);
+    const np = target.def.phases[target.phaseIdx];
+    target.hp = np.hp; target.maxHp = np.hp; target.maxPosture = np.posture; target.posture = 0;
+    showCallout('FAZ II — ZİNCİRLER KIRILDI!', np.phaseQuote || 'Boss öfkelendi!', '#ff5538', 2.2);
   } else {
-    target.hp = 0;
-    target.dead = true;
+    target.hp = 0; target.dead = true;
     showCallout('MÜHÜR KIRILDI!', 'İNFAZ TAMAMLANDI', '#ffe058', 1.3);
     checkVictory();
   }
@@ -1412,23 +1752,19 @@ function onSwipeDodge(dir) {
   const p = combat.player;
   if (p.state === 'dead' || p.state === 'guardBroken') return;
   p.holdingBlock = false;
-  p.state = 'dodge';
-  p.dodgeDir = dir;
-  p.stateTimer = 0.36;
-  p.dodgeIframe = 0.30;
-  document.getElementById('player-img').src = ASSETS.ronin_idle;
+  p.state = 'dodge'; p.dodgeDir = dir; p.stateTimer = 0.36; p.stateDur = 0.36; p.dodgeIframe = 0.30;
   SFX.dodge();
-  spawnShockRing(370, 460, '#5ef0a8', 75, 4, false);
+  const { groundY, unitScale, playerBaseX } = getFighterAnchors();
+  spawnShockRing(playerBaseX + p.xOff, groundY - 70 * unitScale, '#5ef0a8', 78 * unitScale, 5, false);
+  spawnSparks(playerBaseX + p.xOff, groundY - 12, '#a8b8c8', '#ffffff', 10, 220);
 }
 
 function useFlask() {
   if (!combat.active || combat.finished) return;
   const p = combat.player;
   if (p.flasks <= 0 || (p.state !== 'idle' && p.state !== 'block')) return;
-  p.holdingBlock = false;
-  p.flasks--;
-  p.state = 'flask';
-  p.stateTimer = 0.65;
+  p.holdingBlock = false; p.flasks--;
+  p.state = 'flask'; p.stateTimer = 0.65; p.stateDur = 0.65;
   showCallout('OCAK MATARASI...', 'İyileşiliyor (savunmasız!)', '#ffba66', 0.65);
 }
 
@@ -1436,22 +1772,18 @@ function activateSinArt() {
   if (!combat.active || combat.finished) return;
   const p = combat.player;
   if (!p.sinUnlocked || p.sinGauge < 1.0) return;
-  p.sinGauge = 0;
-  p.state = 'attack';
-  p.stateTimer = 0.52;
-  document.getElementById('player-img').src = ASSETS.ronin_slash;
-  SFX.deathblow();
-  combat.hitstop = 0.095;
-  combat.shake = 20;
-  flashScreen('radial-gradient(circle, rgba(255,95,25,0.45), transparent 72%)', 200);
+  p.sinGauge = 0; p.state = 'attack'; p.stateTimer = 0.52; p.stateDur = 0.52;
+  SFX.deathblow(); combat.hitstop = 0.10; combat.shake = 22;
+  spawnScreenFlash('#ff5518', 0.42);
   showCallout('KIZIL PATLAMA!', 'Öfke Günah Yeteneği', '#ff6428', 1.2);
-
+  const { groundY, unitScale, enemyBaseX0, enemyBaseX1 } = getFighterAnchors();
   combat.enemies.forEach(e => {
     if (e.dead) return;
-    const cx = e.slotIdx === 0 ? 790 : 960;
-    spawnSlashArc(cx - 80, 410, 1, '#fff3b8', '#ff4518', 1.55, -10);
-    spawnShockRing(cx - 40, 410, '#ff6822', 180, 9, true);
-    spawnSparks(cx - 40, 410, '#ff5e1a', '#fff0a8', 34, 580);
+    const ex = (e.slotIdx === 0 ? enemyBaseX0 : enemyBaseX1) + e.xOff;
+    const ey = groundY - 95 * unitScale;
+    spawnSlashWave(ex - 45 * unitScale, ey, 1, '#fff3b8', '#ff4518', unitScale * 1.55, -0.15);
+    spawnShockRing(ex, ey, '#ff6822', 170 * unitScale, 9, true);
+    spawnSparks(ex, ey, '#ff5e1a', '#fff0a8', 38, 600);
     applyEnemyDamage(e, 75, 50);
   });
 }
@@ -1460,48 +1792,32 @@ function applyEnemyDamage(target, hpDmg, postureDmg) {
   if (target.dead) return;
   target.hp = Math.max(0, target.hp - hpDmg);
   target.posture = Math.min(target.maxPosture, target.posture + postureDmg);
-
   if (target.hp <= 0) {
-    if (target.phaseIdx + 1 < target.totalPhases) {
-      // Force immediate stagger/deathblow opportunity or phase shift
-      target.hp = 1;
-      triggerEnemyStagger(target);
-    } else {
-      target.dead = true;
-      target.state = 'idle';
-      hidePerilousCue();
+    if (target.phaseIdx + 1 < target.totalPhases) { target.hp = 1; triggerEnemyStagger(target); }
+    else {
+      target.dead = true; target.state = 'idle'; combat.activePerilous = null;
       document.getElementById('perilous-banner').style.display = 'none';
-      SFX.deathblow();
-      showCallout('DÜŞMAN DÜŞTÜ!', '', '#ffe078', 1.2);
-      checkVictory();
+      SFX.deathblow(); showCallout('DÜŞMAN DÜŞTÜ!', '', '#ffe078', 1.2); checkVictory();
     }
     return;
   }
-
-  if (target.posture >= target.maxPosture && !target.staggered) {
-    triggerEnemyStagger(target);
-  }
+  if (target.posture >= target.maxPosture && !target.staggered) triggerEnemyStagger(target);
 }
 
 function triggerEnemyStagger(target) {
-  target.staggered = true;
-  target.staggerTimer = 3.2;
-  target.state = 'idle';
-  target.move = null;
-  hidePerilousCue();
+  target.staggered = true; target.staggerTimer = 3.2; target.state = 'idle'; target.move = null;
+  combat.activePerilous = null;
   document.getElementById('perilous-banner').style.display = 'none';
   SFX.stagger();
-  spawnShockRing(target.slotIdx === 0 ? 770 : 940, 430, '#ffe052', 145, 7, true);
+  const { groundY, unitScale, enemyBaseX0, enemyBaseX1 } = getFighterAnchors();
+  const ex = (target.slotIdx === 0 ? enemyBaseX0 : enemyBaseX1) + target.xOff;
+  spawnShockRing(ex, groundY - 85 * unitScale, '#ffe052', 145 * unitScale, 8, true);
   showCallout('⚡ DURUŞ KIRILDI — İNFAZ AÇIK! ⚡', 'SAĞ EKRANA DOKUN VE MÜHRÜ KIR!', '#ffe252', 1.6);
 }
 
-// ============================================================
-// 8. ENEMY 4-PHASE ATTACK AI & EXACT BLADE-CONTACT RESOLUTION
-// ============================================================
 function startEnemyChain(e, fastCounter = false) {
   const phase = e.def.phases[e.phaseIdx];
-  const chain = phase.chains[Math.floor(Math.random() * phase.chains.length)];
-  e.chain = chain;
+  e.chain = phase.chains[Math.floor(Math.random() * phase.chains.length)];
   e.chainStep = 0;
   beginEnemyStep(e, fastCounter ? 0.80 : 1.0);
 }
@@ -1509,15 +1825,11 @@ function startEnemyChain(e, fastCounter = false) {
 function beginEnemyStep(e, windupMult = 1.0) {
   const m = e.chain[e.chainStep];
   e.move = { ...m, windup: m.windup * windupMult };
-  e.state = 'windup';
-  e.moveTimer = 0;
-  e.glintFired = false;
-  e.impactFired = false;
-  document.getElementById(`enemy-img-${e.slotIdx}`).src = ASSETS[e.def.spriteWindup];
+  e.state = 'windup'; e.moveTimer = 0; e.glintFired = false; e.impactFired = false;
 
   if (m.cat !== 'Normal') {
     SFX.perilous();
-    showPerilousCue(m.cat);
+    combat.activePerilous = m.cat;
     const pb = document.getElementById('perilous-banner');
     pb.style.display = 'block';
     if (m.cat === 'Sweep_Jump') pb.textContent = '⚠ YERDEN SÜPÜRME — ↑ YUKARI KAYDIR (ZIPLA)!';
@@ -1530,63 +1842,55 @@ function resolveEnemyImpact(e, move) {
   const p = combat.player;
   if (p.state === 'dead' || combat.finished) return;
 
-  const clashX = 480;
-  const clashY = 415;
+  const { groundY, unitScale, playerBaseX } = getFighterAnchors();
+  const px = playerBaseX + p.xOff;
+  const clashX = px + 46 * unitScale;
+  const clashY = groundY - 96 * unitScale;
 
-  // Always paint the enemy's physical slash arc right across the Ronin ON CONTACT!
-  const arcColor = move.cat === 'Normal' ? '#ff7d2a' : '#ff1e1e';
+  const arcCol = move.cat === 'Normal' ? '#ff7d2a' : '#ff1e1e';
   const arcCore = move.cat === 'Normal' ? '#fff0c8' : '#ffd2cc';
-  spawnSlashArc(clashX + 40, clashY, -1, arcCore, arcColor, e.def.scale * 1.15, move.cat === 'Sweep_Jump' ? 58 : -16);
+  spawnSlashWave(clashX, clashY, -1, arcCore, arcCol, e.def.scale * unitScale * 1.1, move.cat === 'Sweep_Jump' ? 0.95 : -0.25);
   SFX.slash(move.cat !== 'Normal');
 
   const nowSec = performance.now() / 1000;
-  const isPerfectDeflect = (nowSec - p.deflectStart <= 0.22) && (p.state === 'deflect' || p.state === 'block');
+  const isPerfectDeflect = (nowSec - p.deflectStart <= 0.24) && (p.state === 'deflect' || p.state === 'block');
   const isBlock = !isPerfectDeflect && (p.state === 'block' || p.holdingBlock);
   const isDodging = p.state === 'dodge' && p.dodgeIframe > 0;
-
-  // Check Perilous directional match
   const perilousMatch =
     (move.cat === 'Sweep_Jump' && p.dodgeDir === 'Up') ||
     (move.cat === 'Heavy_Backstep' && p.dodgeDir === 'Down') ||
     (move.cat === 'Thrust_Sidestep' && (p.dodgeDir === 'Left' || p.dodgeDir === 'Right'));
 
-  // 1. PERILOUS ATTACK RESOLUTION
   if (move.cat !== 'Normal') {
     if (isDodging && perilousMatch) {
       p.postDodgeBuff = 1.65;
       if (p.sinUnlocked) p.sinGauge = Math.min(1, p.sinGauge + 0.14);
       e.punishTimer = 1.45;
-      SFX.dodge();
-      combat.hitstop = 0.055;
-      combat.shake = 7;
-      spawnShockRing(385, 430, '#46f5a0', 120, 6, true);
-      spawnSparks(385, 430, '#48f5a2', '#ffffff', 22, 420);
+      SFX.dodge(); combat.hitstop = 0.06; combat.shake = 8;
+      spawnShockRing(px, groundY - 88 * unitScale, '#46f5a0', 115 * unitScale, 7, true);
+      spawnSparks(px, groundY - 88 * unitScale, '#48f5a2', '#ffffff', 26, 440);
+      spawnPopup(px, groundY - 165 * unitScale, 'KUSURSUZ KAÇINMA!', '#5ef7ab');
       showCallout('KUSURSUZ KAÇINMA!', 'KARŞI VURUŞ AÇIK — SAĞA DOKUN!', '#5ef7ab', 1.0);
       return;
     }
-    // Wrong dodge or tried to block/deflect Perilous -> Full Hit!
     applyPlayerHit(move.dmg, move.pDmg, p.state === 'attack', 'TEHLİKELİ DARBE! (Bloklanamaz — Swipe ile kaç!)');
     return;
   }
 
-  // 2. NORMAL ATTACK RESOLUTION
   if (isPerfectDeflect) {
-    // SEKIRO PERFECT DEFLECT!
     const ePostureDmg = move.pDmg * 1.15 * (1 + getMod('deflectPosture'));
-    p.posture = Math.min(p.maxPosture - 1, p.posture + move.pDmg * 0.28); // NEVER Guard Breaks on Perfect Deflect!
+    p.posture = Math.min(p.maxPosture - 1, p.posture + move.pDmg * 0.28);
     p.postDeflectPunish = 1.35;
     if (p.sinUnlocked) p.sinGauge = Math.min(1, p.sinGauge + 0.12);
-    e.punishTimer = 1.35;
-    e.spamBlocked = 0;
+    e.punishTimer = 1.35; e.spamBlocked = 0;
 
-    SFX.deflect();
-    combat.hitstop = 0.075;
-    combat.shake = 14;
-    flashScreen('radial-gradient(circle at 42% 55%, rgba(115,228,255,0.34), rgba(255,212,92,0.16) 45%, transparent 72%)', 140);
-    spawnShockRing(clashX, clashY, '#ffd94f', 150, 8, true);
-    spawnShockRing(clashX, clashY, '#66e3ff', 95, 5, false);
-    spawnSparks(clashX, clashY, '#ffd84d', '#ffffff', 28, 560);
-    spawnSparks(clashX, clashY, '#52dcff', '#e8fcff', 14, 420);
+    SFX.deflect(); combat.hitstop = 0.085; combat.shake = 16;
+    spawnScreenFlash('#88ebff', 0.34);
+    spawnShockRing(clashX, clashY, '#ffd94f', 155 * unitScale, 9, true);
+    spawnShockRing(clashX, clashY, '#66e3ff', 98 * unitScale, 6, false);
+    spawnSparks(clashX, clashY, '#ffd84d', '#ffffff', 36, 580);
+    spawnSparks(clashX, clashY, '#52dcff', '#e8fcff', 18, 440);
+    spawnPopup(clashX, clashY - 58 * unitScale, 'DEFLECT!', '#6be6ff');
     showCallout('KUSURSUZ DEFLECT!', 'Karşı vuruş açık — SAĞA DOKUN!', '#6be6ff', 0.90);
     applyEnemyDamage(e, 0, ePostureDmg);
     return;
@@ -1594,32 +1898,25 @@ function resolveEnemyImpact(e, move) {
 
   if (isBlock) {
     p.posture += move.pDmg * 0.85;
-    SFX.block();
-    combat.shake = 7;
-    spawnSparks(clashX, clashY, '#ff9836', '#ffe7a8', 14, 340);
-    spawnShockRing(clashX, clashY, '#ff9d3b', 72, 4, false);
+    SFX.block(); combat.shake = 8;
+    spawnSparks(clashX, clashY, '#ff9836', '#ffe7a8', 18, 360);
+    spawnShockRing(clashX, clashY, '#ff9d3b', 74 * unitScale, 5, false);
+    spawnPopup(clashX, clashY - 52 * unitScale, 'BLOK', '#ffbe6b');
     if (p.posture >= p.maxPosture) {
-      p.posture = p.maxPosture;
-      p.state = 'guardBroken';
-      p.stateTimer = 0.90;
-      p.holdingBlock = false;
-      combat.shake = 16;
+      p.posture = p.maxPosture; p.state = 'guardBroken'; p.stateTimer = 0.90; p.holdingBlock = false;
+      combat.shake = 18;
       showCallout('DENGE BOZULDU!', 'Çok erken blokladın — kısa sersemleme!', '#ff5648', 0.95);
-    } else {
-      showCallout('BLOK', 'Biraz daha geç bas → Kusursuz Deflect!', '#ffbe6b', 0.65);
-    }
+    } else showCallout('BLOK', 'Biraz daha geç bas → Kusursuz Deflect!', '#ffbe6b', 0.65);
     return;
   }
 
   if (isDodging) {
-    // Flexible dodge on normal attack evades cleanly, 0 enemy posture & 0 gauge
     SFX.dodge();
     showCallout('KAÇINILDI', 'Duruş kırmak için Sol ile Deflect yap', '#b8d4e8', 0.65);
     return;
   }
 
-  // Clean Hit on Player
-  applyPlayerHit(move.dmg, move.pDmg, p.state === 'attack', 'Tam temas anında SOL ekrana bas!');
+  applyPlayerHit(move.dmg, move.pDmg, p.state === 'attack', 'Kılıç inerken tam temas anında SOL ekrana bas!');
 }
 
 function applyPlayerHit(dmg, pDmg, caughtAttacking, tip) {
@@ -1627,27 +1924,20 @@ function applyPlayerHit(dmg, pDmg, caughtAttacking, tip) {
   const finalDmg = caughtAttacking ? dmg * 1.35 : dmg;
   p.hp = Math.max(0, p.hp - finalDmg);
   p.posture = Math.min(p.maxPosture, p.posture + pDmg * 0.65);
-  p.state = 'hurt';
-  p.stateTimer = 0.30;
-  p.holdingBlock = false;
-  p.flash = 'brightness(1.8) sepia(1) hue-rotate(-50deg) saturate(6)';
+  p.state = 'hurt'; p.stateTimer = 0.30; p.stateDur = 0.30; p.holdingBlock = false;
+  p.hitFlashTimer = 0.14;
 
-  SFX.hit();
-  combat.hitstop = 0.07;
-  combat.shake = 18;
-  flashScreen('radial-gradient(circle, transparent 35%, rgba(220, 20, 20, 0.58) 100%)', 210);
-  spawnHitSlashX(380, 425, '#ff1f1a', 1.25);
-  spawnSparks(380, 425, '#ff261e', '#ffb86c', 22, 460);
-
-  showCallout(
-    caughtAttacking ? `KARŞI DARBE! -${Math.round(finalDmg)}` : `DARBE! -${Math.round(finalDmg)}`,
-    tip, '#ff4842', 0.90
-  );
+  const { groundY, unitScale, playerBaseX } = getFighterAnchors();
+  const px = playerBaseX + p.xOff, py = groundY - 92 * unitScale;
+  SFX.hit(); combat.hitstop = 0.075; combat.shake = 20;
+  spawnScreenFlash('#d81818', 0.42);
+  spawnHitX(px, py, '#ff1f1a', unitScale * 1.25);
+  spawnSparks(px, py, '#ff261e', '#ffb86c', 28, 480);
+  spawnPopup(px, py - 62 * unitScale, `-${Math.round(finalDmg)}`, '#ff4842');
+  showCallout(caughtAttacking ? `KARŞI DARBE! -${Math.round(finalDmg)}` : `DARBE! -${Math.round(finalDmg)}`, tip, '#ff4842', 0.90);
 
   if (p.hp <= 0) {
-    p.state = 'dead';
-    combat.finished = true;
-    hidePerilousCue();
+    p.state = 'dead'; combat.finished = true; combat.activePerilous = null;
     document.getElementById('perilous-banner').style.display = 'none';
     showCallout('ATEŞİN SÖNDÜ', run.quickDuel ? 'İlk Ocak\'a dönülüyor...' : '1. Aşamaya dönülüyor (Kalıcı Günah Mühürlerin korunur)', '#ff423c', 2.2);
     setTimeout(() => goToHub(), 2100);
@@ -1655,65 +1945,43 @@ function applyPlayerHit(dmg, pDmg, caughtAttacking, tip) {
 }
 
 function checkVictory() {
-  if (combat.finished) return;
-  if (combat.enemies.some(e => !e.dead)) return;
-  combat.finished = true;
-  hidePerilousCue();
+  if (combat.finished || combat.enemies.some(e => !e.dead)) return;
+  combat.finished = true; combat.activePerilous = null;
   document.getElementById('perilous-banner').style.display = 'none';
-
   setTimeout(() => {
     if (run.quickDuel) {
       if (run.activeNode.enemies[0] === 'boss_wrath' && !saveData.unlockedSins.includes('wrath')) {
-        saveData.unlockedSins.push('wrath');
-        saveData.equippedSinArt = 'wrath';
-        persistSave(saveData);
+        saveData.unlockedSins.push('wrath'); saveData.equippedSinArt = 'wrath'; persistSave(saveData);
         showCallout('ÖFKE MÜHÜRLENDİ!', 'Kalıcı Öfke Mührü & Kızıl Patlama açıldı!', '#ffe052', 2.2);
-        setTimeout(() => goToHub(), 2000);
-        return;
+        setTimeout(() => goToHub(), 2000); return;
       }
-      goToHub();
-      return;
+      goToHub(); return;
     }
-
-    run.hp = combat.player.hp;
-    run.flasks = combat.player.flasks;
-
+    run.hp = combat.player.hp; run.flasks = combat.player.flasks;
     if (run.stage === 20) {
-      if (!saveData.unlockedSins.includes('wrath')) {
-        saveData.unlockedSins.push('wrath');
-        saveData.equippedSinArt = 'wrath';
-        persistSave(saveData);
-      }
+      if (!saveData.unlockedSins.includes('wrath')) { saveData.unlockedSins.push('wrath'); saveData.equippedSinArt = 'wrath'; persistSave(saveData); }
       showCallout('ÖFKE MÜHÜRLENDİ!', 'Bölüm I tamamlandı! Kalıcı Öfke Mührü açıldı.', '#ffe052', 2.6);
-      setTimeout(() => goToHub(), 2400);
-      return;
+      setTimeout(() => goToHub(), 2400); return;
     }
-
-    if (run.stage === 10) {
-      run.maxFlasks++;
-      run.flasks = run.maxFlasks;
-    }
+    if (run.stage === 10) { run.maxFlasks++; run.flasks = run.maxFlasks; }
     openRelicPicker();
   }, 1100);
 }
 
 function openRelicPicker() {
   const pool = [...RELICS].sort(() => Math.random() - 0.5).slice(0, 3);
-  const grid = document.getElementById('relic-grid');
-  grid.innerHTML = '';
+  const grid = document.getElementById('relic-grid'); grid.innerHTML = '';
   pool.forEach(r => {
-    const curTier = run.relics[r.id] || 0;
-    const card = document.createElement('div');
-    card.className = 'relic-card';
-    card.innerHTML = `<h4>${r.name} ${curTier > 0 ? `(Seviye ${curTier + 1})` : ''}</h4><p>${r.desc}</p>`;
+    const cur = run.relics[r.id] || 0;
+    const card = document.createElement('div'); card.className = 'relic-card';
+    card.innerHTML = `<h4>${r.name} ${cur > 0 ? `(Seviye ${cur + 1})` : ''}</h4><p>${r.desc}</p>`;
     card.onclick = () => {
-      run.relics[r.id] = Math.min(3, curTier + 1);
+      run.relics[r.id] = Math.min(3, cur + 1);
       if (r.stat === 'maxHp') { run.maxHp += r.val; run.hp = Math.min(run.maxHp, run.hp + r.val); }
-      if (r.stat === 'flask') { run.maxFlasks += 1; run.flasks = Math.min(run.maxFlasks, run.flasks + 1); }
+      if (r.stat === 'flask') { run.maxFlasks++; run.flasks = Math.min(run.maxFlasks, run.flasks + 1); }
       document.getElementById('relic-modal').classList.remove('open');
       run.stage = Math.min(20, run.stage + 1);
-      renderMap();
-      showScreen('map-screen');
+      renderMap(); showScreen('map-screen');
     };
     grid.appendChild(card);
   });
@@ -1721,21 +1989,88 @@ function openRelicPicker() {
 }
 
 // ============================================================
-// 9. MAIN 60 FPS GAME LOOP
+// 8. DRAW COVER BACKGROUND & LIVE ARENA ATMOSPHERE
 // ============================================================
-function tick(now) {
-  requestAnimationFrame(tick);
+function drawCoverImage(ctx, img, w, h, fallbackTop, fallbackBot) {
+  if (img && img.complete && img.naturalWidth > 0) {
+    const ir = img.naturalWidth / img.naturalHeight, cr = w / h;
+    let dw = w, dh = h, dx = 0, dy = 0;
+    if (cr > ir) { dh = w / ir; dy = (h - dh) * 0.65; }
+    else { dw = h * ir; dx = (w - dw) * 0.5; }
+    ctx.drawImage(img, dx, dy, dw, dh);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, fallbackTop); g.addColorStop(1, fallbackBot);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  }
+}
+
+function drawPerilousGroundCue(ctx, cat, groundY, playerX, enemyX, time) {
+  if (!cat) return;
+  const pulse = 0.65 + Math.sin(time * 24) * 0.35;
+  ctx.save();
+  ctx.globalAlpha = pulse;
+  if (cat === 'Sweep_Jump') {
+    ctx.fillStyle = 'rgba(255, 36, 24, 0.32)';
+    ctx.strokeStyle = '#ff3b2f'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.ellipse((playerX + enemyX) * 0.5, groundY - 4, Math.abs(enemyX - playerX) * 0.62, 22, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+  } else if (cat === 'Thrust_Sidestep') {
+    const y = groundY - 96;
+    ctx.strokeStyle = 'rgba(255, 32, 24, 0.55)'; ctx.lineWidth = 18; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(enemyX, y); ctx.lineTo(playerX - 45, y); ctx.stroke();
+    ctx.strokeStyle = '#ffd6c8'; ctx.lineWidth = 3; ctx.setLineDash([16, 10]);
+    ctx.beginPath(); ctx.moveTo(enemyX, y); ctx.lineTo(playerX - 45, y); ctx.stroke();
+    ctx.setLineDash([]);
+  } else if (cat === 'Heavy_Backstep') {
+    ctx.fillStyle = 'rgba(255, 76, 20, 0.36)';
+    ctx.strokeStyle = '#ff6a24'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(playerX + 40, groundY - 2, 130, 32, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ============================================================
+// 9. MAIN 60 FPS RENDER & SIMULATION LOOP (HUB + ARENA)
+// ============================================================
+let prevFrameTime = performance.now();
+function mainLoop(now) {
+  requestAnimationFrame(mainLoop);
+  const rawDt = Math.min(0.05, (now - prevFrameTime) / 1000);
+  prevFrameTime = now;
+  const t = now / 1000;
+
+  // --- HUB LIVE CAMPFIRE CANVAS ---
+  if (currentScreen === 'hub-screen') {
+    const ctx = hubCtx, w = canvasW, h = canvasH;
+    drawCoverImage(ctx, bgSanctuary, w, h, '#140c1a', '#07050b');
+    // Flickering warm campfire glow + dark menu readability gradient on right
+    const flk = 0.22 + Math.sin(t * 9.5) * 0.05 + Math.sin(t * 16.2) * 0.03;
+    const fg = ctx.createRadialGradient(w * 0.32, h * 0.68, 10, w * 0.32, h * 0.68, w * 0.36);
+    fg.addColorStop(0, `rgba(255, 135, 42, ${flk})`); fg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = fg; ctx.fillRect(0, 0, w, h);
+
+    const sideGrad = ctx.createLinearGradient(0, 0, w, 0);
+    sideGrad.addColorStop(0, 'rgba(7,6,11,0.12)'); sideGrad.addColorStop(0.45, 'rgba(7,6,11,0.34)');
+    sideGrad.addColorStop(0.75, 'rgba(7,6,11,0.85)'); sideGrad.addColorStop(1, 'rgba(7,6,11,0.95)');
+    ctx.fillStyle = sideGrad; ctx.fillRect(0, 0, w, h);
+
+    // Live breathing articulated Ronin standing by the First Campfire!
+    blendRig(hubRoninRig, getTargetPose('idle', '', t, 1), 0.16);
+    drawFighterSkeleton(ctx, {
+      x: w * 0.18, y: h * 0.84, facing: 1, scale: clamp(h / 400, 0.72, 1.25),
+      rig: hubRoninRig, style: 'ronin', armor: '#1c1b26', trim: '#383645', accent: '#ff6628', eye: '#ffb84a',
+      weapon: 'katana', time: t, recordTrail: false
+    });
+    updateAndDrawVfx(ctx, w, h, h * 0.88, rawDt);
+    return;
+  }
+
   if (!combat.active) return;
 
-  const rawDt = Math.min(0.05, (now - combat.lastTime) / 1000);
-  combat.lastTime = now;
-
-  // Update VFX even slightly during hitstop, decay camera shake
-  if (combat.shake > 0) combat.shake = Math.max(0, combat.shake - rawDt * 48);
-  const sx = combat.shake > 0.2 ? (Math.random() - 0.5) * combat.shake : 0;
-  const sy = combat.shake > 0.2 ? (Math.random() - 0.5) * combat.shake : 0;
-  document.getElementById('camera-shake-wrap').style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
-
+  // --- COMBAT ARENA SIMULATION ---
+  if (combat.shake > 0) combat.shake = Math.max(0, combat.shake - rawDt * 58);
   if (combat.calloutTimer > 0) {
     combat.calloutTimer -= rawDt;
     if (combat.calloutTimer <= 0) {
@@ -1744,255 +2079,237 @@ function tick(now) {
     }
   }
 
-  for (let i = activeVfx.length - 1; i >= 0; i--) {
-    const v = activeVfx[i];
-    v.t += rawDt;
-    const p = Math.min(1, v.t / v.dur);
-    v.onUpdate(p, rawDt, v.t);
-    if (p >= 1) { v.node.remove(); activeVfx.splice(i, 1); }
-  }
+  const dt = combat.hitstop > 0 ? 0 : rawDt;
+  if (combat.hitstop > 0) combat.hitstop -= rawDt;
 
-  // Hitstop freeze for crisp Sekiro impact weight!
-  if (combat.hitstop > 0) {
-    combat.hitstop -= rawDt;
-    return;
-  }
-
-  const dt = rawDt;
+  const { groundY, unitScale, playerBaseX, enemyBaseX0, enemyBaseX1 } = getFighterAnchors();
   const p = combat.player;
 
-  // Player timers
-  if (p.sinUnlocked && p.state !== 'dead') p.sinGauge = Math.min(1, p.sinGauge + dt * 0.025);
-  if (p.dodgeIframe > 0) p.dodgeIframe -= dt;
-  if (p.postDeflectPunish > 0) p.postDeflectPunish -= dt;
-  if (p.postDodgeBuff > 0) p.postDodgeBuff -= dt;
-  if (p.stateTimer > 0) {
-    p.stateTimer -= dt;
-    if (p.stateTimer <= 0) {
-      if (p.state === 'flask') {
-        const healAmt = p.maxHp * (0.42 + getMod('flask') * 0.12);
-        p.hp = Math.min(p.maxHp, p.hp + healAmt);
-        SFX.flask();
-        spawnShockRing(365, 455, '#54f09d', 95, 5, false);
-        showCallout(`+${Math.round(healAmt)} CAN`, '', '#5cf5a2', 0.7);
-      }
-      if (p.state === 'guardBroken') p.posture = p.maxPosture * 0.25;
-      if (p.state === 'deflect' && p.holdingBlock) {
-        p.state = 'block';
-      } else if (p.state !== 'dead') {
-        p.state = p.holdingBlock ? 'block' : 'idle';
-        p.dodgeDir = null;
-        p.flash = '';
-        document.getElementById('player-img').src = p.state === 'block' ? ASSETS.ronin_deflect : ASSETS.ronin_idle;
+  if (dt > 0) {
+    if (p.sinUnlocked && p.state !== 'dead') p.sinGauge = Math.min(1, p.sinGauge + dt * 0.025);
+    if (p.dodgeIframe > 0) p.dodgeIframe -= dt;
+    if (p.postDeflectPunish > 0) p.postDeflectPunish -= dt;
+    if (p.postDodgeBuff > 0) p.postDodgeBuff -= dt;
+    if (p.hitFlashTimer > 0) p.hitFlashTimer -= dt;
+
+    if (p.stateTimer > 0) {
+      p.stateTimer -= dt;
+      if (p.stateTimer <= 0) {
+        if (p.state === 'flask') {
+          const healAmt = p.maxHp * (0.42 + getMod('flask') * 0.12);
+          p.hp = Math.min(p.maxHp, p.hp + healAmt);
+          SFX.flask();
+          spawnShockRing(playerBaseX + p.xOff, groundY - 82 * unitScale, '#54f09d', 95 * unitScale, 6, false);
+          spawnPopup(playerBaseX + p.xOff, groundY - 150 * unitScale, `+${Math.round(healAmt)} CAN`, '#5cf5a2');
+        }
+        if (p.state === 'guardBroken') p.posture = p.maxPosture * 0.25;
+        if (p.state === 'deflect' && p.holdingBlock) p.state = 'block';
+        else if (p.state !== 'dead') { p.state = p.holdingBlock ? 'block' : 'idle'; p.dodgeDir = null; }
       }
     }
-  }
-  if (p.state === 'idle') {
-    const hpRatio = Math.max(0.25, p.hp / p.maxHp);
-    p.posture = Math.max(0, p.posture - 12 * hpRatio * dt);
-  }
+    if (p.state === 'idle') p.posture = Math.max(0, p.posture - 12 * Math.max(0.25, p.hp / p.maxHp) * dt);
 
-  // Enemy AI & exact 4-phase physical sync
-  const anyOtherAttacking = (me) => combat.enemies.some(o => o !== me && !o.dead && (o.state === 'windup' || o.state === 'lunge'));
+    // Player root lunge / dodge physics
+    let tx = 0, ty = 0;
+    if (p.state === 'attack') tx = 115 * unitScale;
+    else if (p.state === 'deflect') tx = 16 * unitScale;
+    else if (p.state === 'dodge') {
+      if (p.dodgeDir === 'Up') { ty = -105 * unitScale * Math.sin(clamp(1 - p.stateTimer / p.stateDur, 0, 1) * Math.PI); tx = 20 * unitScale; }
+      else if (p.dodgeDir === 'Down') tx = -105 * unitScale;
+      else if (p.dodgeDir === 'Left') { tx = -42 * unitScale; ty = -16 * unitScale; }
+      else if (p.dodgeDir === 'Right') { tx = 42 * unitScale; ty = 14 * unitScale; }
+    } else if (p.state === 'hurt' || p.state === 'guardBroken') tx = -54 * unitScale;
 
-  combat.enemies.forEach((e, idx) => {
-    if (e.dead) return;
-    if (e.punishTimer > 0) e.punishTimer -= dt;
-    if (e.guardVisualTimer > 0) e.guardVisualTimer -= dt;
-    if (e.hurtTimer > 0) {
-      e.hurtTimer -= dt;
-      if (e.hurtTimer <= 0) e.flash = '';
+    p.xOff = lerp(p.xOff, tx, clamp(dt * 16, 0, 1));
+    p.yOff = lerp(p.yOff, ty, clamp(dt * 16, 0, 1));
+
+    // Blend player skeleton pose
+    let pPoseKind = 'idle', pProg = t;
+    if (p.state === 'attack') { pPoseKind = 'player_slash'; pProg = 1 - clamp(p.stateTimer / p.stateDur, 0, 1); }
+    else if (p.state === 'deflect') pPoseKind = 'deflect';
+    else if (p.state === 'block') pPoseKind = 'block';
+    else if (p.state === 'dodge') pPoseKind = p.dodgeDir === 'Up' ? 'dodge_Up' : (p.dodgeDir === 'Down' ? 'dodge_Down' : 'dodge_Side');
+    else if (p.state === 'hurt') pPoseKind = 'hurt';
+    else if (p.state === 'guardBroken') pPoseKind = 'staggered';
+    else if (p.state === 'flask') pPoseKind = 'flask';
+    else if (p.state === 'dead') pPoseKind = 'dead';
+    blendRig(p.rig, getTargetPose(pPoseKind, '', pProg, p.swingSide), p.state === 'attack' || p.state === 'deflect' ? 0.55 : 0.24);
+
+    // Decay player weapon trail
+    for (let i = p.rig.trail.length - 1; i >= 0; i--) {
+      p.rig.trail[i].age += dt;
+      if (p.rig.trail[i].age >= p.rig.trail[i].maxAge) p.rig.trail.splice(i, 1);
     }
 
-    if (e.staggered) {
-      e.staggerTimer -= dt;
-      if (e.staggerTimer <= 0) {
-        e.staggered = false;
-        e.posture = e.maxPosture * 0.60;
+    // Enemies update
+    const anyOtherAtt = (me) => combat.enemies.some(o => o !== me && !o.dead && (o.state === 'windup' || o.state === 'lunge'));
+    combat.enemies.forEach((e, idx) => {
+      for (let i = e.rig.trail.length - 1; i >= 0; i--) {
+        e.rig.trail[i].age += dt;
+        if (e.rig.trail[i].age >= e.rig.trail[i].maxAge) e.rig.trail.splice(i, 1);
       }
-      return;
-    }
+      if (e.dead) { blendRig(e.rig, getTargetPose('dead', '', 1, 1), 0.16); return; }
+      if (e.punishTimer > 0) e.punishTimer -= dt;
+      if (e.guardTimer > 0) e.guardTimer -= dt;
+      if (e.hurtTimer > 0) e.hurtTimer -= dt;
+      if (e.hitFlashTimer > 0) e.hitFlashTimer -= dt;
 
-    // Sekiro posture decay slows as HP drops
-    if (e.state === 'idle') {
-      const hpRatio = Math.max(0.2, e.hp / e.maxHp);
-      e.posture = Math.max(0, e.posture - e.def.phases[e.phaseIdx].decay * hpRatio * dt);
-      e.idleTimer -= dt;
-      if (e.idleTimer <= 0 && !combat.finished) {
-        if (!anyOtherAttacking(e)) {
-          startEnemyChain(e, false);
-        } else {
-          e.idleTimer = 0.50; // Fair multi-enemy stagger!
+      if (e.staggered) {
+        e.staggerTimer -= dt;
+        if (e.staggerTimer <= 0) { e.staggered = false; e.posture = e.maxPosture * 0.60; }
+        e.xOff = lerp(e.xOff, 0, clamp(dt * 8, 0, 1));
+        blendRig(e.rig, getTargetPose('staggered', '', 1, 1), 0.22);
+        return;
+      }
+
+      let targetEx = 0;
+      let ePose = 'idle', eSub = '', eProg = t + idx;
+
+      if (e.state === 'idle') {
+        e.posture = Math.max(0, e.posture - e.def.phases[e.phaseIdx].decay * Math.max(0.2, e.hp / e.maxHp) * dt);
+        e.idleTimer -= dt;
+        if (e.idleTimer <= 0 && !combat.finished) {
+          if (!anyOtherAtt(e)) startEnemyChain(e, false);
+          else e.idleTimer = 0.50;
+        }
+        if (e.guardTimer > 0) { ePose = 'block'; targetEx = 16 * unitScale; }
+        else if (e.hurtTimer > 0) { ePose = 'hurt'; targetEx = 30 * unitScale; }
+      } else if (e.state === 'windup') {
+        e.moveTimer += dt;
+        const wn = clamp(e.moveTimer / Math.max(0.1, e.move.windup), 0, 1);
+        ePose = 'windup'; eSub = e.move.cat; eProg = wn;
+        targetEx = 32 * unitScale * wn;
+        if (!e.glintFired && e.move.windup - e.moveTimer <= 0.22) {
+          e.glintFired = true; SFX.glint();
+          spawnBladeGlint(e.rig.weaponTip.x, e.rig.weaponTip.y, e.move.cat !== 'Normal');
+        }
+        if (e.moveTimer >= e.move.windup) {
+          e.state = 'lunge'; e.moveTimer = 0; e.impactFired = false;
+          combat.activePerilous = null;
+          document.getElementById('perilous-banner').style.display = 'none';
+        }
+      } else if (e.state === 'lunge') {
+        e.moveTimer += dt;
+        const ln = clamp(e.moveTimer / Math.max(0.06, e.move.lunge), 0, 1);
+        ePose = 'strike'; eSub = e.move.cat; eProg = ln;
+        // Close the exact physical gap right into blade-clash distance!
+        const baseX = idx === 0 ? enemyBaseX0 : enemyBaseX1;
+        const desiredClashX = playerBaseX + 122 * unitScale;
+        targetEx = (desiredClashX - baseX) * easeOutCubic(ln);
+        // EXACT BLADE-CONTACT RESOLUTION at 55% of physical lunge swing!
+        if (!e.impactFired && ln >= 0.55) {
+          e.impactFired = true;
+          resolveEnemyImpact(e, e.move);
+        }
+        if (e.moveTimer >= e.move.lunge) { e.state = 'recovery'; e.moveTimer = 0; }
+      } else if (e.state === 'recovery') {
+        e.moveTimer += dt;
+        const rn = clamp(e.moveTimer / Math.max(0.1, e.move.rec), 0, 1);
+        ePose = 'strike'; eSub = e.move.cat; eProg = 1;
+        const baseX = idx === 0 ? enemyBaseX0 : enemyBaseX1;
+        const desiredClashX = playerBaseX + 122 * unitScale;
+        targetEx = (desiredClashX - baseX) * (1 - easeOutCubic(rn));
+        if (e.moveTimer >= e.move.rec) {
+          e.chainStep++;
+          if (e.chain && e.chainStep < e.chain.length && !combat.finished) beginEnemyStep(e, 1.0);
+          else {
+            e.state = 'idle'; e.move = null; e.chain = null;
+            e.punishTimer = 0.85; e.idleTimer = e.phaseIdx === 1 ? 0.85 : 1.15;
+          }
         }
       }
-    } else if (e.state === 'windup') {
-      e.moveTimer += dt;
-      const wNorm = Math.min(1, e.moveTimer / e.move.windup);
-      // Crisp Sekiro blade steel flash ~0.22s before swing (pure blade glint, NO circle!)
-      if (!e.glintFired && e.move.windup - e.moveTimer <= 0.22) {
-        e.glintFired = true;
-        SFX.glint();
-        spawnBladeGlint(idx === 0 ? 790 : 940, 315, e.move.cat !== 'Normal');
-      }
-      // Windup complete -> BEGIN PHYSICAL LUNGE SWING!
-      if (e.moveTimer >= e.move.windup) {
-        e.state = 'lunge';
-        e.moveTimer = 0;
-        e.impactFired = false;
-        hidePerilousCue();
-        document.getElementById('perilous-banner').style.display = 'none';
-        document.getElementById(`enemy-img-${e.slotIdx}`).src = ASSETS[e.def.spriteStrike];
-      }
-    } else if (e.state === 'lunge') {
-      e.moveTimer += dt;
-      const lNorm = Math.min(1, e.moveTimer / e.move.lunge);
-      // EXACT BLADE CONTACT: resolve impact ONLY when enemy has physically lunged into the Ronin (60% of swing)!
-      if (!e.impactFired && lNorm >= 0.60) {
-        e.impactFired = true;
-        resolveEnemyImpact(e, e.move);
-      }
-      if (e.moveTimer >= e.move.lunge) {
-        e.state = 'recovery';
-        e.moveTimer = 0;
-      }
-    } else if (e.state === 'recovery') {
-      e.moveTimer += dt;
-      if (e.moveTimer >= e.move.rec) {
-        e.chainStep++;
-        if (e.chain && e.chainStep < e.chain.length && !combat.finished) {
-          beginEnemyStep(e, 1.0);
-        } else {
-          e.state = 'idle';
-          e.move = null;
-          e.chain = null;
-          e.punishTimer = 0.80; // Fair earned punish window after combo ends!
-          e.idleTimer = e.phaseIdx === 1 ? 0.85 : 1.15;
-          document.getElementById(`enemy-img-${e.slotIdx}`).src = ASSETS[e.def.spriteIdle];
-        }
-      }
-    }
+
+      e.xOff = lerp(e.xOff, targetEx, e.state === 'lunge' ? 0.60 : clamp(dt * 12, 0, 1));
+      blendRig(e.rig, getTargetPose(ePose, eSub, eProg, 1), e.state === 'lunge' ? 0.62 : 0.24);
+    });
+  }
+
+  // --- DRAW FULL 60 FPS ARENA FRAME ---
+  const ctx = gameCtx, w = canvasW, h = canvasH;
+  ctx.save();
+  if (combat.shake > 0.2) {
+    ctx.translate((Math.random() - 0.5) * combat.shake, (Math.random() - 0.5) * combat.shake);
+  }
+
+  // 1. Painted Obsidian Ritual Arena Background
+  drawCoverImage(ctx, bgArena, w, h, '#140e1f', '#07060b');
+
+  // Subtle dark atmospheric top/bottom vignette for HUD contrast
+  const vig = ctx.createLinearGradient(0, 0, 0, h);
+  vig.addColorStop(0, 'rgba(6,5,12,0.58)'); vig.addColorStop(0.24, 'rgba(0,0,0,0)');
+  vig.addColorStop(0.76, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(6,5,12,0.68)');
+  ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
+
+  // 2. Perilous Ground/Lane Danger Zone (ONLY during perilous windup!)
+  const primaryEnemy = combat.enemies[0];
+  if (combat.activePerilous && primaryEnemy) {
+    drawPerilousGroundCue(ctx, combat.activePerilous, groundY, playerBaseX + p.xOff, enemyBaseX0 + primaryEnemy.xOff, t);
+  }
+
+  // 3. Draw Enemies (back to front) + their Weapon Trails
+  for (let i = combat.enemies.length - 1; i >= 0; i--) {
+    const e = combat.enemies[i];
+    const ex = (i === 0 ? enemyBaseX0 : enemyBaseX1) + e.xOff;
+    const ey = groundY - (i === 1 ? 26 * unitScale : 0);
+    const sc = unitScale * e.def.scale * (i === 1 ? 0.88 : 1.0);
+    const isPeril = e.state === 'windup' && e.move && e.move.cat !== 'Normal';
+    drawFighterSkeleton(ctx, {
+      x: ex, y: ey, facing: -1, scale: sc, rig: e.rig,
+      style: e.def.style, armor: e.def.armor, trim: e.def.trim, accent: e.def.accent, eye: e.def.eye,
+      weapon: e.def.weapon, hitFlash: e.hitFlashTimer > 0, isPhase2: e.phaseIdx === 1,
+      isPerilousWindup: isPeril, isDeflecting: e.guardTimer > 0, isStaggered: e.staggered, time: t,
+      recordTrail: e.state === 'lunge',
+      trailColor: e.move && e.move.cat !== 'Normal' ? '#ffd0c8' : '#fff0c8',
+      trailGlow: e.move && e.move.cat !== 'Normal' ? '#ff1c18' : '#ff6c1e'
+    });
+    drawWeaponTrail(ctx, e.rig);
+  }
+
+  // 4. Draw Player (Kül Ronin) + Weapon Trail
+  drawFighterSkeleton(ctx, {
+    x: playerBaseX + p.xOff, y: groundY + p.yOff, facing: 1, scale: unitScale, rig: p.rig,
+    style: 'ronin', armor: '#1c1b26', trim: '#383645', accent: '#ff6628', eye: '#ffb84a',
+    weapon: 'katana', hitFlash: p.hitFlashTimer > 0, isPhase2: false,
+    isPerilousWindup: false, isDeflecting: p.state === 'deflect', isStaggered: p.state === 'guardBroken', time: t,
+    recordTrail: p.state === 'attack',
+    trailColor: '#ffffff', trailGlow: '#62e5ff'
   });
+  drawWeaponTrail(ctx, p.rig);
 
-  renderFighters(now / 1000);
+  // 5. All GPU VFX (Sparks, Slash Waves, Deflect Shockwave Rings, Blade Glints, Embers, Popups)
+  updateAndDrawVfx(ctx, w, h, groundY, rawDt);
+
+  ctx.restore();
   updateHud();
 }
 
-function renderFighters(t) {
-  const p = combat.player;
-  const pw = document.getElementById('player-wrap');
-  let px = 0, py = 0, prot = 0, psx = 1, psy = 1;
-  const breath = Math.sin(t * 3.4) * 3;
-
-  if (p.state === 'attack') { px = 118; prot = 6; psx = 1.04; }
-  else if (p.state === 'deflect') { px = 14; prot = -4; psx = 1.02; }
-  else if (p.state === 'block') { px = 4; prot = -3; }
-  else if (p.state === 'dodge') {
-    if (p.dodgeDir === 'Up') { py = -125; px = 22; prot = 12; }
-    else if (p.dodgeDir === 'Down') { px = -105; prot = -10; }
-    else if (p.dodgeDir === 'Left') { px = -40; py = -22; psx = 0.92; }
-    else if (p.dodgeDir === 'Right') { px = 38; py = 18; psx = 1.06; }
-  }
-  else if (p.state === 'hurt' || p.state === 'guardBroken') { px = -52; prot = -12; }
-  else if (p.state === 'dead') { py = 55; prot = -78; }
-  else { py = breath; }
-
-  p.xOff += (px - p.xOff) * 0.28;
-  p.yOff += (py - p.yOff) * 0.28;
-  p.rot += (prot - p.rot) * 0.28;
-  pw.style.transform = `translate3d(${p.xOff.toFixed(1)}px, ${p.yOff.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg) scale(${psx}, ${psy})`;
-  document.getElementById('player-img').style.filter = p.flash
-    ? `${p.flash} drop-shadow(0 10px 18px rgba(0,0,0,0.75))`
-    : (p.state === 'deflect'
-        ? 'brightness(1.22) drop-shadow(0 0 18px rgba(95,225,255,0.65))'
-        : 'drop-shadow(0 10px 18px rgba(0,0,0,0.75))');
-
-  combat.enemies.forEach((e, i) => {
-    const ew = document.getElementById(`enemy-wrap-${i}`);
-    const eimg = document.getElementById(`enemy-img-${i}`);
-    const ring = document.getElementById(`enemy-ring-${i}`);
-    if (e.dead) {
-      ew.style.transform = `translate3d(40px, 65px, 0) rotate(72deg) scale(${e.def.scale})`;
-      ew.style.opacity = '0.28';
-      return;
-    }
-    ew.style.opacity = '1';
-    ring.classList.toggle('staggered', e.staggered);
-
-    let ex = 0, ey = Math.sin(t * 2.7 + i) * 3, erot = 0, esx = e.def.scale, esy = e.def.scale;
-    if (e.staggered) {
-      ey = 44; erot = -10; esy = e.def.scale * 0.88;
-    } else if (e.state === 'windup') {
-      const wn = Math.min(1, e.moveTimer / Math.max(0.1, e.move.windup));
-      if (e.move.cat === 'Sweep_Jump') { ex = 34 * wn; ey = 28 * wn; erot = 10 * wn; esy = e.def.scale * (1 - 0.08 * wn); }
-      else if (e.move.cat === 'Heavy_Backstep') { ex = 42 * wn; ey = -18 * wn; erot = 14 * wn; esx = e.def.scale * (1 + 0.06 * wn); }
-      else { ex = 44 * wn; erot = 11 * wn; }
-    } else if (e.state === 'lunge') {
-      // PHYSICAL CLOSE-RANGE LUNGE RIGHT INTO BLADE CONTACT!
-      const ln = Math.min(1, e.moveTimer / Math.max(0.05, e.move.lunge));
-      const lungeDist = i === 0 ? -245 : -355;
-      ex = lungeDist * Math.pow(ln, 0.65);
-      erot = -14 * ln;
-      esx = e.def.scale * 1.07;
-    } else if (e.state === 'recovery') {
-      const rn = Math.min(1, e.moveTimer / Math.max(0.1, e.move.rec));
-      const lungeDist = i === 0 ? -245 : -355;
-      ex = lungeDist * (1 - rn * 0.85);
-      erot = -10 * (1 - rn);
-    } else if (e.guardVisualTimer > 0) {
-      ex = 16; erot = 5;
-    } else if (e.hurtTimer > 0) {
-      ex = 32; erot = 8;
-    }
-
-    e.xOff += (ex - e.xOff) * (e.state === 'lunge' ? 0.52 : 0.24);
-    e.yOff += (ey - e.yOff) * 0.24;
-    e.rot += (erot - e.rot) * 0.26;
-
-    ew.style.transform = `translate3d(${e.xOff.toFixed(1)}px, ${e.yOff.toFixed(1)}px, 0) rotate(${e.rot.toFixed(1)}deg) scale(${esx.toFixed(2)}, ${esy.toFixed(2)})`;
-    let flt = 'drop-shadow(0 12px 22px rgba(0,0,0,0.82))';
-    if (e.flash) flt = `${e.flash} ${flt}`;
-    else if (e.phaseIdx === 1) flt = `drop-shadow(0 0 22px rgba(255,68,24,0.75)) ${flt}`;
-    else if (e.state === 'windup' && e.move && e.move.cat !== 'Normal') flt = `drop-shadow(0 0 20px rgba(255,34,26,0.85)) ${flt}`;
-    eimg.style.filter = flt;
-  });
-}
-
 function updateHud() {
-  const p = combat.player;
-  const target = getTargetEnemy();
+  const p = combat.player, target = getTargetEnemy();
   document.getElementById('player-hp-text').textContent = `CAN: ${Math.ceil(p.hp)} / ${Math.ceil(p.maxHp)}`;
   document.getElementById('player-hp-fill').style.width = `${Math.max(0, (p.hp / p.maxHp) * 100)}%`;
   document.getElementById('player-posture-fill').style.width = `${Math.min(100, (p.posture / p.maxPosture) * 100)}%`;
-
   const fBtn = document.getElementById('flask-btn');
-  fBtn.textContent = `🔥 Matara (${p.flasks})`;
-  fBtn.disabled = p.flasks <= 0;
+  fBtn.textContent = `🔥 Matara (${p.flasks})`; fBtn.disabled = p.flasks <= 0;
 
   if (p.sinUnlocked) {
     document.getElementById('sin-art-fill').style.width = `${Math.floor(p.sinGauge * 100)}%`;
-    document.getElementById('sin-art-label').textContent = p.sinGauge >= 1
-      ? '⚡ SOL+SAĞ BASILI TUT (KIZIL PATLAMA!)'
-      : `Günah Yeteneği %${Math.floor(p.sinGauge * 100)}`;
+    document.getElementById('sin-art-label').textContent = p.sinGauge >= 1 ? '⚡ SOL+SAĞ BASILI TUT!' : `Günah Yeteneği %${Math.floor(p.sinGauge * 100)}`;
   }
-
   if (target) {
     const bn = document.getElementById('boss-name');
     bn.textContent = target.staggered ? `⚡ ${target.def.name} — İNFAZ AÇIK! ⚡` : target.def.name;
     bn.classList.toggle('stagger', target.staggered);
     document.getElementById('boss-hp-fill').style.width = `${Math.max(0, (target.hp / target.maxHp) * 100)}%`;
     document.getElementById('boss-posture-fill').style.width = `${Math.min(100, (target.posture / target.maxPosture) * 100)}%`;
-
     const remOrbs = target.dead ? 0 : (target.totalPhases - target.phaseIdx);
-    let orbsHtml = '';
-    for (let i = 0; i < target.totalPhases; i++) {
-      orbsHtml += `<span class="orb ${i < remOrbs ? '' : 'spent'}"></span>`;
-    }
-    document.getElementById('phase-orbs').innerHTML = orbsHtml;
+    let orbs = '';
+    for (let i = 0; i < target.totalPhases; i++) orbs += `<span class="orb ${i < remOrbs ? '' : 'spent'}"></span>`;
+    document.getElementById('phase-orbs').innerHTML = orbs;
   }
 }
 
 // ============================================================
-// 10. MULTI-TOUCH (0ms DEFLECT + 4-WAY SWIPE + DUAL-HOLD) & PC CONTROLS
+// 10. MULTI-TOUCH (0ms DEFLECT, 4-WAY SWIPE, DUAL-HOLD) & PC CONTROLS
 // ============================================================
 const touchSurface = document.getElementById('touch-surface');
 const activePointers = new Map();
@@ -2000,55 +2317,39 @@ let dualHoldTimer = null;
 
 function checkDualHold() {
   let hasL = false, hasR = false;
-  for (const pt of activePointers.values()) {
-    if (pt.side === 'L') hasL = true;
-    if (pt.side === 'R') hasR = true;
-  }
+  for (const pt of activePointers.values()) { if (pt.side === 'L') hasL = true; if (pt.side === 'R') hasR = true; }
   if (hasL && hasR && combat.player && combat.player.sinUnlocked && combat.player.sinGauge >= 1) {
     if (!dualHoldTimer) dualHoldTimer = setTimeout(() => { dualHoldTimer = null; activateSinArt(); }, 240);
-  } else if (dualHoldTimer) {
-    clearTimeout(dualHoldTimer); dualHoldTimer = null;
-  }
+  } else if (dualHoldTimer) { clearTimeout(dualHoldTimer); dualHoldTimer = null; }
 }
 
 touchSurface.addEventListener('pointerdown', (e) => {
   if (!combat.active || combat.finished) return;
   ensureAudio();
-  touchSurface.setPointerCapture(e.pointerId);
-  const w = window.innerWidth;
-  const side = e.clientX < w * 0.5 ? 'L' : 'R';
+  try { touchSurface.setPointerCapture(e.pointerId); } catch (_) {}
+  const side = e.clientX < window.innerWidth * 0.5 ? 'L' : 'R';
   activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, side, swiped: false });
-
-  if (side === 'L') onDeflectStart();
-  else onAttackTap();
+  if (side === 'L') onDeflectStart(); else onAttackTap();
   checkDualHold();
 });
-
 touchSurface.addEventListener('pointermove', (e) => {
   const pt = activePointers.get(e.pointerId);
   if (!pt || pt.swiped) return;
-  const dx = e.clientX - pt.x;
-  const dy = e.clientY - pt.y;
-  const thresh = Math.max(28, Math.min(window.innerWidth, window.innerHeight) * 0.06);
+  const dx = e.clientX - pt.x, dy = e.clientY - pt.y;
+  const thresh = Math.max(26, Math.min(window.innerWidth, window.innerHeight) * 0.055);
   if (Math.hypot(dx, dy) >= thresh) {
     pt.swiped = true;
     if (Math.abs(dx) > Math.abs(dy)) onSwipeDodge(dx > 0 ? 'Right' : 'Left');
     else onSwipeDodge(dy < 0 ? 'Up' : 'Down');
   }
 });
-
 function handlePointerEnd(e) {
   const pt = activePointers.get(e.pointerId);
-  if (pt) {
-    activePointers.delete(e.pointerId);
-    if (pt.side === 'L') onBlockRelease();
-    checkDualHold();
-  }
+  if (pt) { activePointers.delete(e.pointerId); if (pt.side === 'L') onBlockRelease(); checkDualHold(); }
 }
 touchSurface.addEventListener('pointerup', handlePointerEnd);
 touchSurface.addEventListener('pointercancel', handlePointerEnd);
 
-// PC Keyboard Controls
 window.addEventListener('keydown', (e) => {
   if (!combat.active || combat.finished || e.repeat) return;
   const k = e.code;
@@ -2061,12 +2362,10 @@ window.addEventListener('keydown', (e) => {
   else if (k === 'KeyR' || k === 'KeyQ') useFlask();
   else if (k === 'KeyE') activateSinArt();
 });
-window.addEventListener('keyup', (e) => {
-  if (e.code === 'Space' || e.code === 'KeyJ') onBlockRelease();
-});
+window.addEventListener('keyup', (e) => { if (e.code === 'Space' || e.code === 'KeyJ') onBlockRelease(); });
 
-initVisualAssets();
-requestAnimationFrame(tick);
+renderHubStatus();
+requestAnimationFrame(mainLoop);
 </script>
 </body>
 </html>
