@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Seven Embers — Yedi Ocak (2.5D Bölüm I: Öfke)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100%; height: 100%; min-height: 100vh; overflow: hidden;
+    background: #07060b; color: #f3ece1;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    touch-action: none;
+  }
+  #app {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+    overflow: hidden; background: #07060b;
+  }
+  .screen {
+    position: absolute; inset: 0; display: none; width: 100%; height: 100%;
+  }
+  .screen.active { display: flex; }
+
+  /* ---------- SHARED BUTTONS & PANELS ---------- */
+  .btn {
+    border: 1px solid rgba(255, 195, 120, 0.32);
+    background: linear-gradient(180deg, rgba(36, 26, 40, 0.92), rgba(18, 13, 24, 0.96));
+    color: #f6efe4; font-weight: 700; letter-spacing: 0.4px;
+    border-radius: 10px; cursor: pointer; transition: transform 0.08s ease, filter 0.12s ease, border-color 0.15s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,220,170,0.12);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn:active { transform: scale(0.97); filter: brightness(1.15); }
+  .btn-primary {
+    background: linear-gradient(180deg, #b8251e, #6d1012);
+    border-color: rgba(255, 150, 95, 0.72);
+    box-shadow: 0 8px 24px rgba(185, 32, 24, 0.45), inset 0 1px 0 rgba(255,220,170,0.28);
+  }
+  .btn-boss {
+    background: linear-gradient(180deg, #7c1824, #3d0a12);
+    border-color: rgba(255, 95, 85, 0.62);
+  }
+  .btn-mini {
+    background: linear-gradient(180deg, #592222, #2b1014);
+    border-color: rgba(255, 145, 90, 0.5);
+  }
+  .btn-ghost {
+    background: rgba(12, 11, 18, 0.78);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  /* ---------- HUB: İLK OCAK MAIN MENU ---------- */
+  #hub-screen {
+    flex-direction: column; justify-content: space-between;
+    background-size: cover; background-position: center;
+    padding: 12px 16px 14px;
+  }
+  .hub-vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 31% 66%, rgba(255, 125, 42, 0.24), transparent 34%),
+      linear-gradient(90deg, rgba(7,6,11,0.12) 0%, rgba(7,6,11,0.38) 46%, rgba(7,6,11,0.88) 76%, rgba(7,6,11,0.95) 100%),
+      linear-gradient(180deg, rgba(7,6,11,0.72) 0%, transparent 24%, transparent 74%, rgba(7,6,11,0.88) 100%);
+  }
+  #hub-hero-sprite {
+    position: absolute; left: 4%; bottom: 8%; height: 64%; max-height: 410px;
+    pointer-events: none; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.85)) drop-shadow(10px 0 22px rgba(255,110,35,0.28));
+    animation: heroBreathe 3.2s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes heroBreathe {
+    0%, 100% { transform: translateY(0px) scaleY(1); }
+    50% { transform: translateY(-4px) scaleY(1.015); }
+  }
+  #hub-embers { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .hub-top {
+    position: relative; z-index: 2; text-align: center;
+    background: rgba(9, 8, 15, 0.68); border: 1px solid rgba(255, 180, 105, 0.22);
+    border-radius: 12px; padding: 8px 14px; backdrop-filter: blur(4px);
+  }
+  .hub-title {
+    font-size: clamp(19px, 3.2vw, 30px); font-weight: 900; letter-spacing: 3px;
+    color: #ffd996; text-shadow: 0 2px 14px rgba(255, 105, 35, 0.55);
+  }
+  .hub-sub { font-size: clamp(11px, 1.5vw, 13px); color: #cfc3b4; margin-top: 2px; }
+  .sin-gates {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px;
+    font-size: 11px; font-weight: 700;
+  }
+  .sin-pill {
+    padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,0.06);
+    color: #8f8798; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .sin-pill.unlocked {
+    background: rgba(196, 38, 28, 0.32); color: #ffcf96; border-color: rgba(255, 128, 66, 0.65);
+  }
+  .sin-pill.slain {
+    background: rgba(215, 152, 32, 0.28); color: #ffe79a; border-color: rgba(255, 210, 95, 0.78);
+  }
+
+  .hub-body {
+    position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: flex-end;
+    padding: 8px 4px;
+  }
+  .hub-panel {
+    width: min(460px, 60vw); max-width: 100%;
+    background: rgba(11, 9, 18, 0.84); border: 1px solid rgba(255, 175, 100, 0.28);
+    border-radius: 14px; padding: 12px 14px; backdrop-filter: blur(6px);
+    display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.75);
+  }
+  .hub-section-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: #f3b878; text-align: center; margin-top: 2px; font-weight: 800;
+  }
+  .duel-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  .duel-grid .btn { padding: 8px 8px; font-size: 12px; line-height: 1.2; text-align: center; }
+  .duel-grid .span-2 { grid-column: span 2; }
+  .hub-bottom {
+    position: relative; z-index: 2;
+    background: rgba(9, 8, 15, 0.78); border: 1px solid rgba(255, 180, 105, 0.2);
+    border-radius: 10px; padding: 7px 12px; font-size: 12px; color: #e2d6c5;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  /* ---------- MAP SCREEN ---------- */
+  #map-screen {
+    flex-direction: column; justify-content: space-between; align-items: center;
+    background: radial-gradient(circle at 50% 25%, #23111c 0%, #0b0912 68%, #060509 100%);
+    padding: 16px;
+  }
+  .map-header { text-align: center; width: 100%; max-width: 980px; }
+  .map-header h2 { font-size: clamp(18px, 3vw, 26px); color: #ffd996; letter-spacing: 1.5px; }
+  .map-status { margin-top: 6px; font-size: 13px; color: #d6d0dc; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .stage-track {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    margin-top: 10px; max-width: 960px;
+  }
+  .stage-dot {
+    width: 30px; height: 26px; border-radius: 6px; font-size: 11px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.06); color: #8c8497; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .stage-dot.done { background: rgba(45, 130, 86, 0.35); color: #8ef0bc; border-color: rgba(88, 212, 145, 0.5); }
+  .stage-dot.cur { background: rgba(215, 58, 36, 0.85); color: #fff; border-color: #ffd085; transform: scale(1.12); box-shadow: 0 0 12px rgba(255, 105, 48, 0.7); }
+  .stage-dot.boss { border-color: rgba(255, 85, 70, 0.65); color: #ff9c90; }
+  .map-choices {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; width: 100%; max-width: 920px;
+  }
+  .node-card {
+    flex: 1 1 250px; max-width: 340px; min-height: 135px; padding: 16px;
+    border-radius: 14px; cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px;
+    border: 1px solid rgba(255, 185, 115, 0.35);
+    background: linear-gradient(180deg, rgba(35, 22, 34, 0.94), rgba(16, 11, 20, 0.98));
+    box-shadow: 0 12px 28px rgba(0,0,0,0.6); transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+  .node-card:active { transform: scale(0.97); }
+  .node-card.rest { background: linear-gradient(180deg, rgba(22, 58, 44, 0.94), rgba(11, 28, 22, 0.98)); border-color: rgba(95, 220, 155, 0.55); }
+  .node-card.elite { background: linear-gradient(180deg, rgba(78, 34, 18, 0.94), rgba(34, 14, 10, 0.98)); border-color: rgba(255, 155, 65, 0.65); }
+  .node-card.boss { background: linear-gradient(180deg, rgba(115, 18, 24, 0.96), rgba(45, 7, 12, 0.98)); border-color: rgba(255, 92, 78, 0.85); }
+  .node-card h3 { font-size: 17px; color: #ffe2ad; }
+  .node-card p { font-size: 12px; color: #d5c7ba; line-height: 1.35; }
+
+  /* ---------- ARENA COMBAT SCREEN ---------- */
+  #arena-screen {
+    position: absolute; inset: 0; overflow: hidden; background: #07060b;
+  }
+  #camera-shake-wrap {
+    position: absolute; inset: -16px;
+    transition: transform 0.04s linear;
+    will-change: transform;
+  }
+  #arena-bg {
+    position: absolute; inset: 0; background-size: cover; background-position: center bottom;
+    filter: brightness(0.92) contrast(1.06);
+  }
+  #arena-atmosphere {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 62%, rgba(255, 118, 42, 0.14), transparent 44%),
+      linear-gradient(180deg, rgba(5,4,10,0.62) 0%, transparent 25%, transparent 78%, rgba(5,4,10,0.72) 100%);
+  }
+  #stage-layer {
+    position: absolute; inset: 16px; pointer-events: none;
+  }
+  .fighter-wrap {
+    position: absolute; bottom: 13%;
+    transform-origin: bottom center;
+    will-change: transform, filter;
+  }
+  .fighter-shadow {
+    position: absolute; left: 50%; bottom: 4%;
+    width: 68%; height: 22px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.35) 55%, transparent 75%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .fighter-ring {
+    position: absolute; left: 50%; bottom: 2.5%;
+    width: 78%; height: 26px; transform: translateX(-50%);
+    border-radius: 50%; pointer-events: none; opacity: 0.65;
+  }
+  .player-ring { border: 2px solid rgba(90, 215, 255, 0.72); box-shadow: 0 0 14px rgba(80, 200, 255, 0.45); }
+  .enemy-ring { border: 2px solid rgba(255, 72, 48, 0.75); box-shadow: 0 0 16px rgba(255, 65, 40, 0.5); }
+  .enemy-ring.staggered { border: 3px solid #ffd84a; box-shadow: 0 0 26px rgba(255, 216, 74, 0.95); animation: pulseGold 0.45s ease-in-out infinite alternate; }
+  @keyframes pulseGold { from { transform: translateX(-50%) scale(0.95); } to { transform: translateX(-50%) scale(1.12); } }
+
+  .fighter-img {
+    display: block; height: 100%; width: auto; object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.72));
+    pointer-events: none;
+  }
+  #player-wrap { left: 17%; height: clamp(195px, 50vh, 360px); z-index: 6; }
+  #enemy-wrap-0 { right: 16%; height: clamp(210px, 54vh, 385px); z-index: 5; }
+  #enemy-wrap-1 { right: 4%; bottom: 18%; height: clamp(175px, 44vh, 315px); z-index: 4; opacity: 0.92; }
+
+  /* Glint star on enemy blade right before normal swing (pure Sekiro blade flash — NO timing circle!) */
+  .blade-glint {
+    position: absolute; width: 46px; height: 46px; pointer-events: none; opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+    transition: opacity 0.06s linear;
+  }
+
+  /* Full-screen SVG VFX layer (Slash Crescent Arcs, Spark Shards, Shockwave Rings, Perilous Cues) */
+  #vfx-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 12; overflow: visible;
+  }
+  #screen-flash {
+    position: absolute; inset: 0; pointer-events: none; z-index: 15; opacity: 0;
+    transition: opacity 0.14s ease-out;
+  }
+
+  /* ---------- COMBAT HUD ---------- */
+  #hud {
+    position: absolute; inset: 0; pointer-events: none; z-index: 20;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 10px 14px 10px;
+  }
+  .hud-top {
+    display: grid; grid-template-columns: 110px 1fr 140px; align-items: start; gap: 8px;
+  }
+  .hud-menu-btn {
+    pointer-events: auto; padding: 6px 10px; font-size: 12px; border-radius: 8px;
+  }
+  .boss-box {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .boss-name-row {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .phase-orbs { display: flex; gap: 6px; }
+  .orb {
+    width: 15px; height: 15px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff8b6b, #c81b1b 70%, #5a060a);
+    border: 1.5px solid #ffd4a3; box-shadow: 0 0 10px rgba(255, 56, 36, 0.85);
+  }
+  .orb.spent { background: #26232d; border-color: #554f62; box-shadow: none; }
+  #boss-name {
+    font-size: clamp(13px, 2.2vw, 18px); font-weight: 900; letter-spacing: 1px;
+    color: #ffe7bd; text-shadow: 0 2px 10px rgba(0,0,0,0.95);
+  }
+  #boss-name.stagger { color: #ffe052; text-shadow: 0 0 16px rgba(255, 200, 35, 0.95); }
+  .bar-shell {
+    width: min(460px, 56vw); height: 13px; border-radius: 99px;
+    background: rgba(10, 8, 16, 0.86); border: 1px solid rgba(255, 205, 145, 0.3);
+    overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.7);
+  }
+  .bar-shell.thin { width: min(380px, 46vw); height: 8px; }
+  .bar-fill { height: 100%; width: 100%; transition: width 0.08s linear; }
+  .fill-boss-hp { background: linear-gradient(90deg, #a61418, #e83226); }
+  .fill-boss-posture { background: linear-gradient(90deg, #d89515, #ffe252); }
+  .fill-player-hp { background: linear-gradient(90deg, #17824b, #34d17a); }
+  .fill-player-posture { background: linear-gradient(90deg, #1d7db8, #63d8ff); }
+  .fill-sin { background: linear-gradient(90deg, #c93212, #ff9d2e); }
+  .stage-badge {
+    text-align: right; font-size: 11px; font-weight: 800; color: #f7c782;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  }
+
+  /* Center Callouts + Perilous Alert */
+  #callout-wrap {
+    position: absolute; top: 21%; left: 50%; transform: translateX(-50%);
+    text-align: center; pointer-events: none; width: min(92vw, 680px);
+  }
+  #callout-title {
+    font-size: clamp(19px, 3.6vw, 30px); font-weight: 900; letter-spacing: 1.5px;
+    text-shadow: 0 3px 14px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.8);
+  }
+  #callout-sub {
+    font-size: clamp(12px, 1.9vw, 15px); font-weight: 700; color: #ffebc7; margin-top: 2px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.95);
+  }
+  #perilous-banner {
+    display: none; margin: 4px auto 0; padding: 6px 18px; border-radius: 99px;
+    background: rgba(165, 16, 18, 0.90); border: 2px solid #ff9482;
+    color: #fff; font-size: clamp(14px, 2.5vw, 20px); font-weight: 900; letter-spacing: 1px;
+    box-shadow: 0 0 28px rgba(255, 38, 28, 0.85); width: fit-content;
+    animation: perilPulse 0.22s ease-in-out infinite alternate;
+  }
+  @keyframes perilPulse { from { transform: scale(0.97); } to { transform: scale(1.06); } }
+
+  /* Bottom HUD */
+  .hud-bottom {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px;
+  }
+  .player-bars { display: flex; flex-direction: column; gap: 4px; max-width: 240px; }
+  .player-bars .bar-shell { width: 100%; height: 12px; }
+  .player-bars .bar-shell.thin { width: 100%; height: 8px; }
+  .mini-label { font-size: 11px; font-weight: 800; color: #e8e0d5; text-shadow: 0 1px 6px #000; }
+
+  #flask-btn {
+    pointer-events: auto; padding: 8px 16px; border-radius: 12px; font-size: 13px;
+    background: linear-gradient(180deg, rgba(145, 62, 18, 0.92), rgba(74, 28, 8, 0.96));
+    border: 1.5px solid rgba(255, 180, 90, 0.65);
+  }
+  #flask-btn:disabled { opacity: 0.45; filter: grayscale(0.7); }
+
+  .sin-art-box {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  }
+  .sin-art-box .bar-shell { width: min(210px, 28vw); height: 11px; }
+  .touch-hints {
+    position: absolute; bottom: 2px; left: 0; right: 0;
+    display: flex; justify-content: space-between; padding: 0 14px;
+    font-size: 10px; color: rgba(255, 240, 220, 0.48); pointer-events: none;
+  }
+
+  /* Touch capture overlay sits BELOW clickable HUD buttons */
+  #touch-surface {
+    position: absolute; inset: 0; z-index: 18;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: absolute; inset: 0; z-index: 40;
+    background: rgba(6, 5, 11, 0.92); backdrop-filter: blur(6px);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 16px; text-align: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: min(760px, 95vw); max-height: 90vh; overflow-y: auto;
+    background: rgba(16, 13, 24, 0.98); border: 1px solid rgba(255, 182, 105, 0.35);
+    border-radius: 16px; padding: 18px 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.85);
+  }
+  .modal-card h2 { color: #ffd996; font-size: clamp(17px, 2.8vw, 24px); margin-bottom: 10px; }
+  .guide-list { text-align: left; font-size: 13px; line-height: 1.55; color: #e2d9ce; display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .guide-list b { color: #ffcf82; }
+  .relic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+  .relic-card {
+    padding: 12px; border-radius: 12px; cursor: pointer; text-align: left;
+    background: linear-gradient(180deg, rgba(44, 24, 28, 0.95), rgba(20, 12, 18, 0.98));
+    border: 1px solid rgba(255, 175, 95, 0.48); transition: transform 0.1s ease;
+  }
+  .relic-card:active { transform: scale(0.97); }
+  .relic-card h4 { color: #ffd98d; font-size: 14px; margin-bottom: 4px; }
+  .relic-card p { color: #d5c8bc; font-size: 12px; line-height: 1.35; }
+
+  /* Floating ambient ember particles */
+  .ember-dot {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, #ffe49e 0%, #ff6c1e 65%, transparent 100%);
+    pointer-events: none; animation: emberRise linear infinite;
+  }
+  @keyframes emberRise {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.7; }
+    100% { transform: translateY(-78vh) translateX(35px) scale(0.2); opacity: 0; }
+  }
+
+  @media (max-width: 680px) {
+    #hub-hero-sprite { left: -2%; height: 48%; bottom: 11%; opacity: 0.92; }
+    .hub-panel { width: min(370px, 70vw); padding: 10px; }
+    #player-wrap { left: 8%; height: clamp(165px, 46vh, 270px); }
+    #enemy-wrap-0 { right: 8%; height: clamp(180px, 50vh, 295px); }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ================= HUB: İLK OCAK ================= -->
+  <section id="hub-screen" class="screen active">
+    <div class="hub-vignette"></div>
+    <div id="hub-embers"></div>
+    <img id="hub-hero-sprite" alt="Kül Ronin" />
+
+    <div class="hub-top">
+      <div class="hub-title">SEVEN EMBERS — YEDİ OCAK</div>
+      <div class="hub-sub">Karanlık yutar. Sadece çelik ve kusursuz zamanlama hayatta tutar.</div>
+      <div id="sin-gates-strip" class="sin-gates"></div>
+    </div>
+
+    <div class="hub-body">
+      <div class="hub-panel">
+        <button class="btn btn-primary" style="padding:12px 14px; font-size:14px;" onclick="startExpedition()">
+          ⚔ BÖLÜM I: ÖFKE — 20 AŞAMALI SEFER
+        </button>
+
+        <div class="hub-section-label">— Hızlı Düello (Doğrudan Dövüş Testi) —</div>
+        <div class="duel-grid">
+          <button class="btn" onclick="startQuickDuel('swordsman')">Kızıl Kılıççı<br/><span style="font-size:10px;color:#f5b780;">Normal Deflect</span></button>
+          <button class="btn" onclick="startQuickDuel('spearman')">Kor Mızrakçı<br/><span style="font-size:10px;color:#f5b780;">Saplama (← →)</span></button>
+          <button class="btn" onclick="startQuickDuel('reaper')">Kül Orakçısı<br/><span style="font-size:10px;color:#f5b780;">Süpürme (↑)</span></button>
+          <button class="btn" onclick="startQuickDuel('axeman')">Kül Baltacı<br/><span style="font-size:10px;color:#f5b780;">Ağır Darbe (↓)</span></button>
+          <button class="btn btn-mini span-2" onclick="startQuickDuel('iron_jailer')">⚔ 10. AŞAMA MİNİ-BOSS: DEMİR GARDİYAN</button>
+          <button class="btn btn-boss span-2" onclick="startQuickDuel('boss_wrath')">☠ 20. AŞAMA BOSS: ÖFKE — KIZIL ONİ (2 FAZ)</button>
+        </div>
+
+        <button class="btn btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="toggleGuide(true)">
+          📖 KONTROL &amp; SAVAŞ DİSİPLİNİ REHBERİ
+        </button>
+      </div>
+    </div>
+
+    <div class="hub-bottom">
+      <div id="hub-seals-text">Kalıcı Günah Mühürleri yükleniyor...</div>
+      <div style="font-size:11px; color:#b6a99d;">PC: Space/J Deflect · K/F Saldır · WASD Kaçın · R Matara</div>
+    </div>
+  </section>
+
+  <!-- ================= MAP: 20 AŞAMA ================= -->
+  <section id="map-screen" class="screen">
+    <div class="map-header">
+      <h2 id="map-title">Bölüm I: Öfke — Aşama 1 / 20</h2>
+      <div id="map-status" class="map-status"></div>
+      <div id="stage-track" class="stage-track"></div>
+    </div>
+    <div id="map-choices" class="map-choices"></div>
+    <button class="btn btn-ghost" style="padding:10px 20px; font-size:13px;" onclick="goToHub()">◀ İlk Ocak'a Dön</button>
+  </section>
+
+  <!-- ================= ARENA COMBAT ================= -->
+  <section id="arena-screen" class="screen">
+    <div id="camera-shake-wrap">
+      <div id="arena-bg"></div>
+      <div id="arena-atmosphere"></div>
+
+      <div id="stage-layer">
+        <!-- Player Fighter -->
+        <div id="player-wrap" class="fighter-wrap">
+          <div class="fighter-shadow"></div>
+          <div class="fighter-ring player-ring"></div>
+          <img id="player-img" class="fighter-img" alt="Kül Ronin" />
+        </div>
+
+        <!-- Primary Enemy -->
+        <div id="enemy-wrap-0" class="fighter-wrap">
+          <div class="fighter-shadow"></div>
+          <div id="enemy-ring-0" class="fighter-ring enemy-ring"></div>
+          <img id="enemy-img-0" class="fighter-img" alt="Düşman" />
+        </div>
+
+        <!-- Secondary Enemy (for multi-enemy stages) -->
+        <div id="enemy-wrap-1" class="fighter-wrap" style="display:none;">
+          <div class="fighter-shadow"></div>
+          <div id="enemy-ring-1" class="fighter-ring enemy-ring"></div>
+          <img id="enemy-img-1" class="fighter-img" alt="Yan Düşman" />
+        </div>
+      </div>
+
+      <!-- Crisp Vector VFX Overlay (Slash Arcs, Sparks, Shockwave Rings, Perilous Beams, Glint) -->
+      <svg id="vfx-svg" viewBox="0 0 1280 720" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div id="screen-flash"></div>
+    <div id="touch-surface"></div>
+
+    <!-- Minimalist Landscape HUD -->
+    <div id="hud">
+      <div class="hud-top">
+        <button class="btn btn-ghost hud-menu-btn" onclick="goToHub()">◀ MENÜ</button>
+        <div class="boss-box">
+          <div class="boss-name-row">
+            <div id="phase-orbs" class="phase-orbs"></div>
+            <div id="boss-name">KIZIL KILIÇÇI</div>
+          </div>
+          <div class="bar-shell"><div id="boss-hp-fill" class="bar-fill fill-boss-hp"></div></div>
+          <div class="bar-shell thin"><div id="boss-posture-fill" class="bar-fill fill-boss-posture"></div></div>
+        </div>
+        <div id="stage-badge" class="stage-badge">HIZLI DÜELLO</div>
+      </div>
+
+      <div id="callout-wrap">
+        <div id="callout-title"></div>
+        <div id="callout-sub"></div>
+        <div id="perilous-banner"></div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="player-bars">
+          <div id="player-hp-text" class="mini-label">CAN: 100 / 100</div>
+          <div class="bar-shell"><div id="player-hp-fill" class="bar-fill fill-player-hp"></div></div>
+          <div class="bar-shell thin"><div id="player-posture-fill" class="bar-fill fill-player-posture"></div></div>
+        </div>
+
+        <button id="flask-btn" class="btn" onclick="useFlask()">🔥 Matara (2)</button>
+
+        <div id="sin-art-box" class="sin-art-box" style="visibility:hidden;">
+          <div id="sin-art-label" class="mini-label" style="color:#ffbc72;">Günah Yeteneği %0</div>
+          <div class="bar-shell"><div id="sin-art-fill" class="bar-fill fill-sin" style="width:0%;"></div></div>
+        </div>
+      </div>
+
+      <div class="touch-hints">
+        <span>SOL EKRAN: 0ms DEFLECT / BASILI TUT: BLOK · 4 YÖN KAYDIR: KAÇIN</span>
+        <span>SAĞ EKRAN: SALDIR / İNFAZ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODALS ================= -->
+  <div id="guide-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>SEVEN EMBERS — SAVAŞ DİSİPLİNİ &amp; KONTROLLER</h2>
+      <div class="guide-list">
+        <div>• <b>SOL EKRAN (PC: Space / J):</b> Düşmanın kılıcı parlayıp sana <b>tam inerken</b> bas → <b>KUSURSUZ DEFLECT!</b> Hasar almazsın, düşmanın sarı duruşu ağır kırılır ve <b>Karşı Vuruş Açığı</b> kazanırsın. Basılı tutmak normal blok yapar.</div>
+        <div>• <b>SAĞ EKRAN (PC: K / F):</b> Saldırı ve <b>İnfaz</b>. <b>DİKKAT:</b> Düşman savunmadayken rastgele spam yaparsan saldırını <b>bloklar</b> ve 2. blokta <b>anında karşı saldırıya geçer!</b> Önce Deflect veya Kaçınma ile açık yakala.</div>
+        <div>• <b>4 YÖNLÜ SWIPE (Ekranın her yerinden kaydır · PC: WASD / Oklar):</b> Kırmızı tehlikeli saldırılar bloklanamaz!
+          <br/>&nbsp;&nbsp;↑ <b>Yukarı Kaydır:</b> Yerden Süpürme saldırısının üstünden <b>ZIPLA</b>
+          <br/>&nbsp;&nbsp;← / → <b>Yana Kaydır:</b> İleri Saplama mızrağından <b>YANA KAÇ</b>
+          <br/>&nbsp;&nbsp;↓ <b>Aşağı Kaydır:</b> Ağır Ezici darbeden <b>GERİ KAÇ</b>
+        </div>
+        <div>• <b>İNFAZ (MÜHÜR KIRMA):</b> Düşmanın sarı duruş barı %100 olunca diz çöker → <b>SAĞ EKRANA DOKUN</b>, mevcut fazı canı ne olursa olsun anında bitir!</div>
+        <div>• <b>GÜNAH YETENEĞİ (Sol+Sağ Basılı Tut · PC: E):</b> 20. Aşamada <b>Öfke: Kızıl Oni</b>'yi yendiğinde kalıcı olarak açılır ve ölümde asla sıfırlanmaz.</div>
+      </div>
+      <button class="btn btn-primary" style="padding:10px 26px; font-size:14px;" onclick="toggleGuide(false)">ANLADIM — KAPAT</button>
+    </div>
+  </div>
+
+  <div id="rest-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>🔥 SÖNÜK OCAK — BİR SEÇİM YAP</h2>
+      <p style="font-size:13px; color:#d5c8bc; margin-bottom:16px;">Ateşin başında soluklan. İki seçenek de Ocak Mataranı tamamen doldurur.</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn" style="padding:14px 20px; background:linear-gradient(180deg,#1a5e3f,#0d3020);" onclick="chooseRest(false)">❤ DİNLEN (+%50 Can &amp; Matara)</button>
+        <button class="btn btn-primary" style="padding:14px 20px;" onclick="chooseRest(true)">✦ YADİGÂR YÜKSELT (+Matara)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="relic-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>AŞAMA TEMİZLENDİ — BİR YADİGÂR SEÇ</h2>
+      <p style="font-size:12px; color:#cbbdaf;">Yadigârlar bu sefer boyunca güçlenir (ölümde sıfırlanır; Günah Mühürlerin ise kalıcıdır).</p>
+      <div id="relic-grid" class="relic-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ASSETS = {
+  "ronin_idle": "assets/ronin_idle.webp",
+  "ronin_deflect": "assets/ronin_deflect.webp",
+  "ronin_slash": "assets/ronin_slash.webp",
+  "swordsman": "assets/swordsman.webp",
+  "spearman": "assets/spearman.webp",
+  "reaper": "assets/reaper.webp",
+  "axeman": "assets/axeman.webp",
+  "iron_jailer": "assets/iron_jailer.webp",
+  "boss_idle": "assets/boss_idle.webp",
+  "boss_windup": "assets/boss_windup.webp",
+  "boss_strike": "assets/boss_strike.webp",
+  "bg_sanctuary": "assets/bg_sanctuary.webp",
+  "bg_arena": "assets/bg_arena.webp"
+};
+
+// ============================================================
+// 1. WEB AUDIO DARK-FANTASY SFX ENGINE (Zero external audio files)
+// ============================================================
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, freqEnd, dur, type = 'triangle', gainVal = 0.22, delay = 0) {
+  try {
+    ensureAudio();
+    if (!audioCtx) return;
+    const t = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(25, freqEnd), t + dur);
+    g.gain.setValueAtTime(gainVal, t);
+    g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  } catch (e) {}
+}
+
+function playNoise(dur, filterFreq, gainVal = 0.22, delay = 0) {
+  try {
+    ensureAudio();
+    if (!audioCtx) return;
+    const t = audioCtx.currentTime + delay;
+    const len = Math.floor(audioCtx.sampleRate * dur);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const flt = audioCtx.createBiquadFilter();
+    flt.type = 'bandpass'; flt.frequency.value = filterFreq; flt.Q.value = 1.4;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(gainVal, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
+    src.start(t);
+  } catch (e) {}
+}
+
+const SFX = {
+  glint() { playTone(1850, 2750, 0.09, 'sine', 0.14); },
+  deflect() {
+    playTone(1480, 920, 0.26, 'triangle', 0.28);
+    playTone(2320, 1780, 0.22, 'sine', 0.22);
+    playTone(3450, 2600, 0.16, 'sine', 0.14);
+    playNoise(0.11, 4200, 0.28);
+  },
+  block() {
+    playTone(420, 180, 0.14, 'sawtooth', 0.22);
+    playNoise(0.09, 1400, 0.24);
+  },
+  slash(heavy = false) {
+    playNoise(heavy ? 0.20 : 0.12, heavy ? 1200 : 2400, heavy ? 0.30 : 0.20);
+    playTone(heavy ? 320 : 620, heavy ? 90 : 180, heavy ? 0.18 : 0.10, 'sawtooth', 0.14);
+  },
+  hit() {
+    playTone(150, 48, 0.22, 'sawtooth', 0.32);
+    playNoise(0.16, 850, 0.34);
+  },
+  perilous() {
+    playTone(540, 220, 0.32, 'sawtooth', 0.22);
+    playTone(810, 330, 0.28, 'triangle', 0.16, 0.04);
+  },
+  dodge() {
+    playNoise(0.13, 3000, 0.16);
+    playTone(520, 880, 0.11, 'sine', 0.12);
+  },
+  stagger() {
+    playTone(380, 760, 0.35, 'triangle', 0.26);
+    playTone(760, 1140, 0.42, 'sine', 0.20, 0.06);
+  },
+  deathblow() {
+    playTone(120, 36, 0.48, 'sawtooth', 0.38);
+    playTone(880, 220, 0.36, 'triangle', 0.24);
+    playNoise(0.32, 1600, 0.36);
+  },
+  flask() {
+    playTone(440, 880, 0.28, 'sine', 0.18);
+    playTone(660, 1100, 0.25, 'triangle', 0.14, 0.10);
+  }
+};
+
+// ============================================================
+// 2. DATA: CHAPTER 1 (ÖFKE / WRATH) ENEMIES, RELICS & PERSISTENCE
+// ============================================================
+const SAVE_KEY = 'seven_embers_25d_save_v1';
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { unlockedSins: [], equippedSinArt: null };
+}
+function persistSave(s) {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch (e) {}
+}
+let saveData = loadSave();
+
+const RELICS = [
+  { id: 'r_edge', name: 'Köz Bileği', desc: 'Saldırı hasarı +%15 artar.', stat: 'dmg', val: 0.15 },
+  { id: 'r_posture', name: 'Çelik Sabır', desc: 'Kusursuz Deflect duruş hasarı +%20 artar.', stat: 'deflectPosture', val: 0.20 },
+  { id: 'r_breath', name: 'Demir Nefes', desc: 'Oyuncu maks. duruşu +%20 artar.', stat: 'maxPosture', val: 0.20 },
+  { id: 'r_step', name: 'Kıvılcım Adımı', desc: 'Kaçınma sonrası karşı vuruş +%30 güçlenir.', stat: 'counterDmg', val: 0.30 },
+  { id: 'r_blood', name: 'Kanlı İnfaz', desc: 'Her İnfaz (Mühür Kırma) +18 Can yeniler.', stat: 'deathblowHeal', val: 18 },
+  { id: 'r_flask', name: 'Sıcak Matara', desc: 'Matara iyileştirmesi +%25 ve +1 yük.', stat: 'flask', val: 1 },
+  { id: 'r_ash', name: 'Kül Zırhı', desc: 'Maksimum Can +20 artar (hemen yenilenir).', stat: 'maxHp', val: 20 },
+  { id: 'r_echo', name: 'Öfke Yankısı', desc: 'Deflect sonrası karşı vuruş +%25 güçlenir.', stat: 'deflectCounter', val: 0.25 }
+];
+
+// Moves use strict 4-phase timing: windup -> lungeSwing (blade physically hits at contact) -> recovery
+const ENEMY_DB = {
+  swordsman: {
+    id: 'swordsman', name: 'Kızıl Kılıççı', quote: 'Çeliğin ısınmadan düşersen, küle dönersin.',
+    spriteIdle: 'swordsman', spriteWindup: 'swordsman', spriteStrike: 'swordsman',
+    scale: 1.0, phases: [
+      {
+        hp: 110, posture: 70, decay: 4.5,
+        chains: [
+          [
+            { name: 'Kızıl Kesik', cat: 'Normal', dmg: 14, pDmg: 20, windup: 0.66, lunge: 0.14, rec: 0.34 },
+            { name: 'Çapraz Kesik', cat: 'Normal', dmg: 16, pDmg: 22, windup: 0.54, lunge: 0.14, rec: 0.44 }
+          ],
+          [
+            { name: 'Hızlı İniş', cat: 'Normal', dmg: 14, pDmg: 18, windup: 0.62, lunge: 0.14, rec: 0.30 },
+            { name: 'Ters Kesik', cat: 'Normal', dmg: 15, pDmg: 20, windup: 0.50, lunge: 0.14, rec: 0.30 },
+            { name: 'Öfke Kırıcı', cat: 'Normal', dmg: 20, pDmg: 26, windup: 0.72, lunge: 0.15, rec: 0.58 }
+          ]
+        ]
+      }
+    ]
+  },
+  spearman: {
+    id: 'spearman', name: 'Kor Mızrakçı', quote: 'Mesafeyi koruyan kazanır — mızrağımdan yana kaç!',
+    spriteIdle: 'spearman', spriteWindup: 'spearman', spriteStrike: 'spearman',
+    scale: 1.02, phases: [
+      {
+        hp: 105, posture: 70, decay: 4.5,
+        chains: [
+          [
+            { name: 'Mızrak Dürtüsü', cat: 'Normal', dmg: 13, pDmg: 18, windup: 0.60, lunge: 0.13, rec: 0.34 },
+            { name: 'Kor Saplaması', cat: 'Thrust_Sidestep', dmg: 24, pDmg: 28, windup: 0.84, lunge: 0.15, rec: 0.62 }
+          ],
+          [
+            { name: 'Çift Dürtü I', cat: 'Normal', dmg: 13, pDmg: 17, windup: 0.58, lunge: 0.13, rec: 0.28 },
+            { name: 'Çift Dürtü II', cat: 'Normal', dmg: 15, pDmg: 19, windup: 0.48, lunge: 0.13, rec: 0.34 },
+            { name: 'Alevli Saplama', cat: 'Thrust_Sidestep', dmg: 25, pDmg: 28, windup: 0.82, lunge: 0.15, rec: 0.62 }
+          ]
+        ]
+      }
+    ]
+  },
+  reaper: {
+    id: 'reaper', name: 'Kül Orakçısı', quote: 'Ayakların yerden kesilmezse orağım seni biçer!',
+    spriteIdle: 'reaper', spriteWindup: 'reaper', spriteStrike: 'reaper',
+    scale: 1.04, phases: [
+      {
+        hp: 115, posture: 75, decay: 4.5,
+        chains: [
+          [
+            { name: 'Kül Biçişi', cat: 'Normal', dmg: 15, pDmg: 20, windup: 0.64, lunge: 0.14, rec: 0.36 },
+            { name: 'Yerden Orak Süpürmesi', cat: 'Sweep_Jump', dmg: 24, pDmg: 26, windup: 0.84, lunge: 0.15, rec: 0.60 }
+          ],
+          [
+            { name: 'Gölge Kesik', cat: 'Normal', dmg: 16, pDmg: 22, windup: 0.60, lunge: 0.14, rec: 0.30 },
+            { name: 'Dönen Biçiş', cat: 'Normal', dmg: 18, pDmg: 24, windup: 0.52, lunge: 0.14, rec: 0.48 }
+          ]
+        ]
+      }
+    ]
+  },
+  axeman: {
+    id: 'axeman', name: 'Kül Baltacı', quote: 'Ağır balta indiği yeri yarar — geri kaç!',
+    spriteIdle: 'axeman', spriteWindup: 'axeman', spriteStrike: 'axeman',
+    scale: 1.12, phases: [
+      {
+        hp: 145, posture: 85, decay: 4.0,
+        chains: [
+          [
+            { name: 'Ağır Balta İnişi', cat: 'Normal', dmg: 21, pDmg: 28, windup: 0.84, lunge: 0.16, rec: 0.48 },
+            { name: 'Zemin Yaran Darbe', cat: 'Heavy_Backstep', dmg: 30, pDmg: 34, windup: 0.98, lunge: 0.16, rec: 0.72 }
+          ],
+          [
+            { name: 'Çift Balta I', cat: 'Normal', dmg: 20, pDmg: 26, windup: 0.82, lunge: 0.16, rec: 0.44 },
+            { name: 'Çift Balta II', cat: 'Normal', dmg: 22, pDmg: 28, windup: 0.72, lunge: 0.16, rec: 0.58 }
+          ]
+        ]
+      }
+    ]
+  },
+  iron_jailer: {
+    id: 'iron_jailer', name: 'Demir Gardiyan', quote: 'Zincirleri geçemeyen, Öfke\'nin karşısına çıkamaz!',
+    spriteIdle: 'iron_jailer', spriteWindup: 'iron_jailer', spriteStrike: 'iron_jailer',
+    scale: 1.18, isMiniBoss: true, phases: [
+      {
+        hp: 260, posture: 115, decay: 5.5,
+        chains: [
+          [
+            { name: 'Zincir Savurması I', cat: 'Normal', dmg: 19, pDmg: 24, windup: 0.68, lunge: 0.15, rec: 0.34 },
+            { name: 'Zincir Savurması II', cat: 'Normal', dmg: 20, pDmg: 25, windup: 0.54, lunge: 0.15, rec: 0.36 },
+            { name: 'Zincir Süpürmesi', cat: 'Sweep_Jump', dmg: 26, pDmg: 28, windup: 0.86, lunge: 0.16, rec: 0.62 }
+          ],
+          [
+            { name: 'Satır Kesimi', cat: 'Normal', dmg: 20, pDmg: 26, windup: 0.66, lunge: 0.15, rec: 0.34 },
+            { name: 'Kilit Saplaması', cat: 'Thrust_Sidestep', dmg: 26, pDmg: 28, windup: 0.82, lunge: 0.15, rec: 0.60 }
+          ],
+          [
+            { name: 'Demir Ezici', cat: 'Heavy_Backstep', dmg: 32, pDmg: 34, windup: 0.96, lunge: 0.17, rec: 0.72 }
+          ]
+        ]
+      }
+    ]
+  },
+  boss_wrath: {
+    id: 'boss_wrath', name: 'ÖFKE — Zincir Kıran Kızıl Oni', quote: 'Yedi Ocak\'ın ilk mührü kanla kırılır!',
+    spriteIdle: 'boss_idle', spriteWindup: 'boss_windup', spriteStrike: 'boss_strike',
+    scale: 1.24, isMainBoss: true, phases: [
+      {
+        hp: 300, posture: 125, decay: 5.5,
+        chains: [
+          [
+            { name: 'Kızıl Odachi I', cat: 'Normal', dmg: 19, pDmg: 24, windup: 0.66, lunge: 0.15, rec: 0.32 },
+            { name: 'Kızıl Odachi II', cat: 'Normal', dmg: 20, pDmg: 25, windup: 0.50, lunge: 0.15, rec: 0.34 },
+            { name: 'Öfke Kırıcısı', cat: 'Normal', dmg: 24, pDmg: 30, windup: 0.72, lunge: 0.16, rec: 0.56 }
+          ],
+          [
+            { name: 'Kızıl Kesik', cat: 'Normal', dmg: 20, pDmg: 24, windup: 0.64, lunge: 0.15, rec: 0.34 },
+            { name: 'Yerden Alev Süpürmesi', cat: 'Sweep_Jump', dmg: 28, pDmg: 30, windup: 0.86, lunge: 0.16, rec: 0.62 }
+          ]
+        ]
+      },
+      {
+        hp: 340, posture: 145, decay: 6.5, phaseQuote: 'ZİNCİRLERİM KOPTU! ÖFKEM SENİ YAKACAK!',
+        chains: [
+          [
+            { name: 'Alevli Öfke I', cat: 'Normal', dmg: 21, pDmg: 26, windup: 0.56, lunge: 0.14, rec: 0.26 },
+            { name: 'Alevli Öfke II', cat: 'Normal', dmg: 21, pDmg: 26, windup: 0.44, lunge: 0.14, rec: 0.30 },
+            { name: 'Zincir Kıran Saplama', cat: 'Thrust_Sidestep', dmg: 30, pDmg: 32, windup: 0.80, lunge: 0.15, rec: 0.60 }
+          ],
+          [
+            { name: 'Alevli Kesik', cat: 'Normal', dmg: 22, pDmg: 26, windup: 0.58, lunge: 0.14, rec: 0.30 },
+            { name: 'Kor Yaran Kıyamet', cat: 'Heavy_Backstep', dmg: 36, pDmg: 38, windup: 0.94, lunge: 0.17, rec: 0.74 }
+          ]
+        ]
+      }
+    ]
+  }
+};
+
+// ============================================================
+// 3. RUN & MAP STATE
+// ============================================================
+let run = null; // { stage: 1..20, hp, maxHp, flasks, maxFlasks, relics: {id: tier}, quickDuel: bool, activeNode }
+
+function generateMapRows() {
+  const pool = ['swordsman', 'spearman', 'reaper', 'axeman'];
+  const rows = [];
+  for (let s = 1; s <= 20; s++) {
+    if (s === 10) {
+      rows.push([{ title: 'Demir Gardiyan', type: 'MiniBoss', enemies: ['iron_jailer'] }]);
+    } else if (s === 20) {
+      rows.push([{ title: 'ÖFKE: Zincir Kıran Kızıl Oni', type: 'MainBoss', enemies: ['boss_wrath'] }]);
+    } else if (s === 5 || s === 9 || s === 15 || s === 19) {
+      rows.push([
+        { title: 'Sönük Ocak (Dinlen / Yükselt)', type: 'Rest', enemies: [] },
+        { title: 'Elit Sınav (Çift Muhafız)', type: 'Elite', enemies: [pool[s % 4], pool[(s + 2) % 4]] }
+      ]);
+    } else {
+      const a = pool[(s - 1) % 4];
+      const b = pool[(s + 1) % 4];
+      const pair = s >= 6 ? [a, pool[(s + 2) % 4]] : [a];
+      rows.push([
+        { title: ENEMY_DB[a].name + (pair.length > 1 ? ' + Yan Muhafız' : ''), type: 'Combat', enemies: pair },
+        { title: ENEMY_DB[b].name + (s >= 12 ? ' (Elit)' : ''), type: s >= 12 ? 'Elite' : 'Combat', enemies: [b] }
+      ]);
+    }
+  }
+  return rows;
+}
+
+function getMod(stat) {
+  let sum = 0;
+  if (run && run.relics) {
+    for (const [id, tier] of Object.entries(run.relics)) {
+      const r = RELICS.find(x => x.id === id);
+      if (r && r.stat === stat) sum += r.val * tier;
+    }
+  }
+  // Permanent Wrath Sin Passive (+15% Deflect Posture Damage) NEVER resets on death!
+  if (stat === 'deflectPosture' && saveData.unlockedSins.includes('wrath')) sum += 0.15;
+  return sum;
+}
+
+// ============================================================
+// 4. SCREEN NAVIGATION & HUB
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function initVisualAssets() {
+  document.getElementById('hub-screen').style.backgroundImage = `url("${ASSETS.bg_sanctuary}")`;
+  document.getElementById('arena-bg').style.backgroundImage = `url("${ASSETS.bg_arena}")`;
+  document.getElementById('hub-hero-sprite').src = ASSETS.ronin_idle;
+  document.getElementById('player-img').src = ASSETS.ronin_idle;
+
+  // Ambient rising campfire embers on Hub
+  const hubEmbers = document.getElementById('hub-embers');
+  hubEmbers.innerHTML = '';
+  for (let i = 0; i < 24; i++) {
+    const d = document.createElement('div');
+    d.className = 'ember-dot';
+    const sz = 3 + Math.random() * 5;
+    d.style.width = sz + 'px'; d.style.height = sz + 'px';
+    d.style.left = (18 + Math.random() * 34) + '%';
+    d.style.bottom = (8 + Math.random() * 20) + '%';
+    d.style.animationDuration = (3.2 + Math.random() * 3.8) + 's';
+    d.style.animationDelay = (-Math.random() * 5) + 's';
+    hubEmbers.appendChild(d);
+  }
+  renderHubStatus();
+}
+
+function renderHubStatus() {
+  const wrathSlain = saveData.unlockedSins.includes('wrath');
+  const sins = [
+    { label: wrathSlain ? '✓ I. ÖFKE' : '▶ I. ÖFKE', cls: wrathSlain ? 'slain' : 'unlocked' },
+    { label: '🔒 II. Açgözlülük', cls: '' },
+    { label: '🔒 III. Tembellik', cls: '' },
+    { label: '🔒 IV. Oburluk', cls: '' },
+    { label: '🔒 V. Kıskançlık', cls: '' },
+    { label: '🔒 VI. Şehvet', cls: '' },
+    { label: '🔒 VII. Kibir', cls: '' }
+  ];
+  document.getElementById('sin-gates-strip').innerHTML = sins
+    .map(s => `<span class="sin-pill ${s.cls}">${s.label}</span>`).join('');
+
+  document.getElementById('hub-seals-text').innerHTML = wrathSlain
+    ? `<b style="color:#ffe285;">KALICI MÜHÜR AKTİF:</b> Öfke Mührü (+%15 Deflect Duruş Hasarı) · <b>Sol+Sağ Yetenek:</b> Kızıl Patlama`
+    : `<b style="color:#ffcf8f;">KALICI GÜNAH MÜHÜRLERİ:</b> Henüz yok — 20. Aşamada Öfke Boss'unu yenerek ilk kalıcı gücünü aç!`;
+}
+
+function toggleGuide(open) {
+  document.getElementById('guide-modal').classList.toggle('open', open);
+}
+
+function goToHub() {
+  combat.active = false;
+  document.getElementById('relic-modal').classList.remove('open');
+  document.getElementById('rest-modal').classList.remove('open');
+  renderHubStatus();
+  showScreen('hub-screen');
+}
+
+function startExpedition() {
+  ensureAudio();
+  run = {
+    stage: 1, hp: 100, maxHp: 100, flasks: 2, maxFlasks: 2,
+    relics: {}, quickDuel: false, map: generateMapRows(), activeNode: null
+  };
+  renderMap();
+  showScreen('map-screen');
+}
+
+function startQuickDuel(enemyId) {
+  ensureAudio();
+  run = {
+    stage: enemyId === 'boss_wrath' ? 20 : (enemyId === 'iron_jailer' ? 10 : 1),
+    hp: 100, maxHp: 100, flasks: 2, maxFlasks: 2,
+    relics: {}, quickDuel: true, map: null,
+    activeNode: { title: ENEMY_DB[enemyId].name, type: 'QuickDuel', enemies: [enemyId] }
+  };
+  startCombat(run.activeNode);
+}
+
+function renderMap() {
+  document.getElementById('map-title').textContent = `BÖLÜM I: ÖFKE — AŞAMA ${run.stage} / 20`;
+  const relicCount = Object.values(run.relics).reduce((a, b) => a + b, 0);
+  document.getElementById('map-status').innerHTML =
+    `<span>❤ Can: <b>${Math.ceil(run.hp)}/${Math.ceil(run.maxHp)}</b></span>` +
+    `<span>🔥 Matara: <b>${run.flasks}/${run.maxFlasks}</b></span>` +
+    `<span>✦ Yadigâr: <b>${relicCount}</b></span>`;
+
+  let trackHtml = '';
+  for (let s = 1; s <= 20; s++) {
+    let cls = 'stage-dot';
+    if (s < run.stage) cls += ' done';
+    else if (s === run.stage) cls += ' cur';
+    if (s === 10 || s === 20) cls += ' boss';
+    const txt = s < run.stage ? '✓' : (s === 10 ? '⚔10' : (s === 20 ? '☠20' : s));
+    trackHtml += `<div class="${cls}">${txt}</div>`;
+  }
+  document.getElementById('stage-track').innerHTML = trackHtml;
+
+  const row = run.map[run.stage - 1];
+  const box = document.getElementById('map-choices');
+  box.innerHTML = '';
+  row.forEach(node => {
+    const el = document.createElement('div');
+    let cls = 'node-card';
+    let sub = '⚔ Öfke Muhafızları ile çatışma';
+    if (node.type === 'Rest') { cls += ' rest'; sub = '🔥 Can yenile veya Yadigâr yükselt + Matara doldur'; }
+    else if (node.type === 'Elite') { cls += ' elite'; sub = '⚡ Zorlu sınav — Yüksek beceri testi'; }
+    else if (node.type === 'MiniBoss') { cls += ' boss'; sub = '⚔ 10. AŞAMA MİNİ-BOSS — Matara +1 ödüllü'; }
+    else if (node.type === 'MainBoss') { cls += ' boss'; sub = '☠ 20. AŞAMA FİNAL BOSS — 2 Faz · Kalıcı Öfke Mührü!'; }
+    el.className = cls;
+    el.innerHTML = `<h3>${node.title}</h3><p>${sub}</p>`;
+    el.onclick = () => {
+      run.activeNode = node;
+      if (node.type === 'Rest') {
+        document.getElementById('rest-modal').classList.add('open');
+      } else {
+        startCombat(node);
+      }
+    };
+    box.appendChild(el);
+  });
+}
+
+function chooseRest(upgradeRelic) {
+  document.getElementById('rest-modal').classList.remove('open');
+  run.flasks = run.maxFlasks;
+  if (upgradeRelic) {
+    const keys = Object.keys(run.relics);
+    if (keys.length > 0) {
+      const pick = keys[Math.floor(Math.random() * keys.length)];
+      run.relics[pick] = Math.min(3, run.relics[pick] + 1);
+    } else {
+      run.hp = Math.min(run.maxHp, run.hp + run.maxHp * 0.35);
+    }
+  } else {
+    run.hp = Math.min(run.maxHp, run.hp + run.maxHp * 0.50);
+  }
+  run.stage = Math.min(20, run.stage + 1);
+  SFX.flask();
+  renderMap();
+}
+
+// ============================================================
+// 5. VECTOR SVG VFX ENGINE (Razor-sharp 60 FPS Slash Arcs, Sparks, Rings, Perilous Cues)
+// ============================================================
+const vfxSvg = document.getElementById('vfx-svg');
+const VFX_NS = 'http://www.w3.org/2000/svg';
+let activeVfx = [];
+
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS(VFX_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function addVfx(node, dur, onUpdate) {
+  vfxSvg.appendChild(node);
+  activeVfx.push({ node, t: 0, dur, onUpdate });
+}
+
+function clearAllVfx() {
+  activeVfx.forEach(v => v.node.remove());
+  activeVfx = [];
+  vfxSvg.innerHTML = '';
+}
+
+// Bold multi-layered glowing curved katana/weapon slash arc!
+function spawnSlashArc(cx, cy, dir, colorCore, colorGlow, scale = 1.0, angleDeg = -18) {
+  const g = svgEl('g', { transform: `translate(${cx},${cy}) scale(${dir * scale},${scale}) rotate(${angleDeg})` });
+  // Outer glowing crescent
+  const outer = svgEl('path', {
+    d: 'M -110 -120 Q 115 -30 95 130 Q 45 20 -110 -120 Z',
+    fill: colorGlow, opacity: '0.78'
+  });
+  // Razor bright core crescent
+  const inner = svgEl('path', {
+    d: 'M -95 -105 Q 88 -22 76 112 Q 36 16 -95 -105 Z',
+    fill: colorCore, opacity: '0.96'
+  });
+  g.appendChild(outer); g.appendChild(inner);
+  addVfx(g, 0.24, (p) => {
+    const s = scale * (0.78 + p * 0.42);
+    const rot = angleDeg + dir * (p * 32);
+    g.setAttribute('transform', `translate(${cx},${cy}) scale(${dir * s},${s}) rotate(${rot})`);
+    g.setAttribute('opacity', (1 - p * p).toFixed(3));
+  });
+}
+
+// Crimson X-gash hit burst when a blade slices flesh/armor!
+function spawnHitSlashX(cx, cy, color = '#ff2a22', scale = 1.0) {
+  const g = svgEl('g', { transform: `translate(${cx},${cy}) scale(${scale})` });
+  g.appendChild(svgEl('path', { d: 'M -85 -75 L 85 75 L 72 86 L -96 -62 Z', fill: color }));
+  g.appendChild(svgEl('path', { d: 'M -75 -65 L 75 65 L 68 72 L -82 -58 Z', fill: '#fff3d6' }));
+  g.appendChild(svgEl('path', { d: 'M 70 -70 L -70 70 L -60 78 L 80 -60 Z', fill: color, opacity: '0.85' }));
+  addVfx(g, 0.22, (p) => {
+    g.setAttribute('transform', `translate(${cx},${cy}) scale(${scale * (0.85 + p * 0.45)})`);
+    g.setAttribute('opacity', (1 - p).toFixed(3));
+  });
+}
+
+// Flying needle-shaped spark starburst!
+function spawnSparks(cx, cy, colorMain, colorHot, count = 20, speed = 420) {
+  for (let i = 0; i < count; i++) {
+    const ang = (Math.PI * 2 * i / count) + (Math.random() - 0.5) * 0.4;
+    const spd = speed * (0.45 + Math.random() * 0.85);
+    const vx = Math.cos(ang) * spd;
+    const vy = Math.sin(ang) * spd - 90;
+    const len = 12 + Math.random() * 20;
+    const line = svgEl('line', {
+      x1: cx, y1: cy, x2: cx + Math.cos(ang) * len, y2: cy + Math.sin(ang) * len,
+      stroke: i % 3 === 0 ? colorHot : colorMain,
+      'stroke-width': (2.2 + Math.random() * 2.4).toFixed(1),
+      'stroke-linecap': 'round'
+    });
+    const dur = 0.24 + Math.random() * 0.18;
+    addVfx(line, dur, (p, dt, elapsed) => {
+      const x = cx + vx * elapsed;
+      const y = cy + vy * elapsed + 480 * elapsed * elapsed;
+      const dx = vx * 0.032 * (1 - p * 0.5);
+      const dy = (vy + 960 * elapsed) * 0.032 * (1 - p * 0.5);
+      line.setAttribute('x1', x); line.setAttribute('y1', y);
+      line.setAttribute('x2', x - dx); line.setAttribute('y2', y - dy);
+      line.setAttribute('opacity', (1 - p).toFixed(3));
+    });
+  }
+}
+
+// Expanding Deflect / Dodge / Deathblow shockwave ring + lens flare star
+function spawnShockRing(cx, cy, color, maxR = 130, strokeW = 7, withStar = false) {
+  const g = svgEl('g', {});
+  const c = svgEl('circle', { cx, cy, r: 16, fill: 'none', stroke: color, 'stroke-width': strokeW });
+  g.appendChild(c);
+  let star = null;
+  if (withStar) {
+    star = svgEl('path', {
+      d: `M ${cx} ${cy - 75} L ${cx + 12} ${cy - 12} L ${cx + 75} ${cy} L ${cx + 12} ${cy + 12} L ${cx} ${cy + 75} L ${cx - 12} ${cy + 12} L ${cx - 75} ${cy} L ${cx - 12} ${cy - 12} Z`,
+      fill: '#ffffff', opacity: '0.95'
+    });
+    g.appendChild(star);
+  }
+  addVfx(g, 0.28, (p) => {
+    c.setAttribute('r', (18 + maxR * Math.pow(p, 0.55)).toFixed(1));
+    c.setAttribute('stroke-width', Math.max(1, strokeW * (1 - p)).toFixed(1));
+    c.setAttribute('opacity', (1 - p).toFixed(3));
+    if (star) star.setAttribute('opacity', Math.max(0, 1 - p * 2.2).toFixed(3));
+  });
+}
+
+// Sharp white-gold steel gleam right on the enemy blade tip (no timing circle!)
+function spawnBladeGlint(cx, cy, isPerilous = false) {
+  const color = isPerilous ? '#ff3428' : '#fff0b8';
+  const g = svgEl('g', { transform: `translate(${cx},${cy})` });
+  g.appendChild(svgEl('path', {
+    d: 'M 0 -42 L 6 -6 L 42 0 L 6 6 L 0 42 L -6 6 L -42 0 L -6 -6 Z',
+    fill: '#ffffff'
+  }));
+  g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 16, fill: color, opacity: '0.75' }));
+  addVfx(g, 0.20, (p) => {
+    const s = Math.sin(p * Math.PI) * 1.25;
+    g.setAttribute('transform', `translate(${cx},${cy}) scale(${s.toFixed(2)}) rotate(${(p * 45).toFixed(1)})`);
+    g.setAttribute('opacity', Math.sin(p * Math.PI).toFixed(3));
+  });
+}
+
+// Persistent perilous ground/beam danger zone during perilous windup ONLY
+let perilousCueNode = null;
+function showPerilousCue(cat) {
+  hidePerilousCue();
+  const g = svgEl('g', {});
+  if (cat === 'Sweep_Jump') {
+    // Low sweeping crimson floor wave under player's feet -> JUMP UP!
+    g.appendChild(svgEl('ellipse', { cx: 560, cy: 590, rx: 320, ry: 34, fill: 'rgba(255,36,24,0.28)', stroke: '#ff3b2f', 'stroke-width': 4, 'stroke-dasharray': '16 10' }));
+  } else if (cat === 'Thrust_Sidestep') {
+    // Piercing crimson horizontal lance beam at chest height -> SIDESTEP!
+    g.appendChild(svgEl('line', { x1: 860, y1: 425, x2: 260, y2: 425, stroke: '#ff2b22', 'stroke-width': 12, opacity: '0.55', 'stroke-linecap': 'round' }));
+    g.appendChild(svgEl('line', { x1: 860, y1: 425, x2: 260, y2: 425, stroke: '#ffd2c4', 'stroke-width': 3, 'stroke-dasharray': '18 12' }));
+  } else if (cat === 'Heavy_Backstep') {
+    // Massive crimson impact crater zone in front of player -> BACKSTEP!
+    g.appendChild(svgEl('ellipse', { cx: 520, cy: 585, rx: 220, ry: 48, fill: 'rgba(255,75,20,0.34)', stroke: '#ff6424', 'stroke-width': 5 }));
+  }
+  vfxSvg.appendChild(g);
+  perilousCueNode = g;
+}
+function hidePerilousCue() {
+  if (perilousCueNode) { perilousCueNode.remove(); perilousCueNode = null; }
+}
+
+function flashScreen(rgba, durMs = 150) {
+  const el = document.getElementById('screen-flash');
+  el.style.background = rgba;
+  el.style.opacity = '1';
+  clearTimeout(el._tm);
+  el._tm = setTimeout(() => { el.style.opacity = '0'; }, durMs);
+}
+
+// ============================================================
+// 6. REAL-TIME 2.5D COMBAT ENGINE (EXACT BLADE-CONTACT SYNC!)
+// ============================================================
+const combat = {
+  active: false,
+  finished: false,
+  hitstop: 0,
+  shake: 0,
+  calloutTimer: 0,
+  player: null,
+  enemies: [],
+  targetIdx: 0,
+  lastTime: 0
+};
+
+function makeEnemyRuntime(id, slotIdx) {
+  const def = ENEMY_DB[id];
+  const p0 = def.phases[0];
+  return {
+    slotIdx, def,
+    phaseIdx: 0, totalPhases: def.phases.length,
+    hp: p0.hp, maxHp: p0.hp,
+    posture: 0, maxPosture: p0.posture,
+    staggered: false, staggerTimer: 0,
+    dead: false,
+    // 4-phase attack machine: idle -> windup -> lunge -> recovery
+    state: 'idle',
+    idleTimer: slotIdx === 0 ? 1.05 : 2.35,
+    chain: null, chainStep: 0, move: null,
+    moveTimer: 0, glintFired: false, impactFired: false,
+    // Anti-spam discipline
+    punishTimer: 0, spamBlocked: 0, guardVisualTimer: 0, hurtTimer: 0,
+    // Visual transform state
+    xOff: 0, yOff: 0, rot: 0, scaleX: 1, scaleY: 1, flash: ''
+  };
+}
+
+function startCombat(node) {
+  clearAllVfx();
+  hidePerilousCue();
+  document.getElementById('perilous-banner').style.display = 'none';
+
+  const sinUnlocked = saveData.unlockedSins.includes('wrath');
+  const maxPosture = Math.round(100 * (1 + getMod('maxPosture')));
+  combat.active = true;
+  combat.finished = false;
+  combat.hitstop = 0;
+  combat.shake = 0;
+  combat.calloutTimer = 0;
+  combat.player = {
+    hp: run.hp, maxHp: run.maxHp,
+    posture: 0, maxPosture,
+    flasks: run.flasks, maxFlasks: run.maxFlasks,
+    sinUnlocked, sinGauge: 0,
+    state: 'idle', // idle, deflect, block, attack, dodge, flask, guardBroken, hurt, dead
+    stateTimer: 0, holdingBlock: false, deflectStart: -99,
+    dodgeDir: null, dodgeIframe: 0,
+    postDeflectPunish: 0, postDodgeBuff: 0,
+    xOff: 0, yOff: 0, rot: 0, flash: ''
+  };
+
+  const ids = node.enemies && node.enemies.length ? node.enemies : ['swordsman'];
+  combat.enemies = ids.slice(0, 2).map((id, i) => makeEnemyRuntime(id, i));
+  combat.targetIdx = 0;
+
+  // Bind initial enemy sprites & visibility
+  for (let i = 0; i < 2; i++) {
+    const wrap = document.getElementById(`enemy-wrap-${i}`);
+    if (i < combat.enemies.length) {
+      const e = combat.enemies[i];
+      wrap.style.display = 'block';
+      document.getElementById(`enemy-img-${i}`).src = ASSETS[e.def.spriteIdle];
+    } else {
+      wrap.style.display = 'none';
+    }
+  }
+  document.getElementById('player-img').src = ASSETS.ronin_idle;
+  document.getElementById('sin-art-box').style.visibility = sinUnlocked ? 'visible' : 'hidden';
+  document.getElementById('stage-badge').textContent = run.quickDuel
+    ? 'HIZLI DÜELLO' : `BÖLÜM I: ÖFKE — ${run.stage}/20`;
+
+  const primary = combat.enemies[0];
+  showCallout(primary.def.name, primary.def.quote, '#ffd98d', 2.2);
+  showScreen('arena-screen');
+  updateHud();
+  combat.lastTime = performance.now();
+}
+
+function showCallout(title, sub, color = '#ffffff', dur = 0.95) {
+  const tEl = document.getElementById('callout-title');
+  const sEl = document.getElementById('callout-sub');
+  tEl.textContent = title; tEl.style.color = color;
+  sEl.textContent = sub || '';
+  combat.calloutTimer = dur;
+}
+
+function getTargetEnemy() {
+  if (!combat.enemies.length) return null;
+  // Auto-target whoever is currently winding up or lunging, else first alive
+  const attacking = combat.enemies.find(e => !e.dead && (e.state === 'windup' || e.state === 'lunge'));
+  if (attacking) return attacking;
+  return combat.enemies.find(e => !e.dead) || combat.enemies[0];
+}
+
+// ============================================================
+// 7. PLAYER ACTIONS (0ms Deflect, Block, Anti-Spam Attack, 4-Way Swipe, Flask, Sin Art)
+// ============================================================
+function onDeflectStart() {
+  if (!combat.active || combat.finished) return;
+  const p = combat.player;
+  if (p.state === 'dead' || p.state === 'guardBroken') return;
+  p.holdingBlock = true;
+  p.deflectStart = performance.now() / 1000;
+  p.state = 'deflect';
+  p.stateTimer = 0.22; // Crisp Sekiro 220ms perfect deflect window
+  document.getElementById('player-img').src = ASSETS.ronin_deflect;
+}
+
+function onBlockRelease() {
+  if (!combat.active) return;
+  const p = combat.player;
+  p.holdingBlock = false;
+  if (p.state === 'block' || p.state === 'deflect') {
+    p.state = 'idle';
+    document.getElementById('player-img').src = ASSETS.ronin_idle;
+  }
+}
+
+function onAttackTap() {
+  if (!combat.active || combat.finished) return;
+  const p = combat.player;
+  if (p.state === 'dead' || p.state === 'guardBroken' || p.state === 'attack' || p.state === 'hurt') return;
+  p.holdingBlock = false;
+
+  const target = getTargetEnemy();
+  if (!target || target.dead) return;
+
+  // DEATHBLOW (İNFAZ) on Staggered Enemy!
+  if (target.staggered) {
+    executeDeathblow(target);
+    return;
+  }
+
+  p.state = 'attack';
+  p.stateTimer = 0.34;
+  document.getElementById('player-img').src = ASSETS.ronin_slash;
+  SFX.slash(false);
+
+  // Check if player earned a clean punish window (anti-spam!)
+  const earnedPunish = p.postDeflectPunish > 0 || p.postDodgeBuff > 0 || target.punishTimer > 0;
+  let dmg = 18 * (1 + getMod('dmg'));
+  if (p.postDodgeBuff > 0) dmg *= (1.35 + getMod('counterDmg'));
+  if (p.postDeflectPunish > 0) dmg *= (1.25 + getMod('deflectCounter'));
+  p.postDeflectPunish = 0;
+  p.postDodgeBuff = 0;
+
+  const hitX = target.slotIdx === 0 ? 790 : 960;
+  const hitY = 415;
+
+  if (!earnedPunish) {
+    // ANTI-SPAM: Enemy blocks/parries reckless neutral mashing!
+    target.hp = Math.max(1, target.hp - dmg * 0.15);
+    target.posture = Math.min(target.maxPosture - 1, target.posture + 3);
+    target.spamBlocked++;
+    target.guardVisualTimer = 0.24;
+    SFX.block();
+    spawnSlashArc(hitX - 110, hitY, 1, '#fff4d2', '#ffae42', 0.85, -14);
+    spawnSparks(hitX - 60, hitY, '#ff9c33', '#fff4c8', 14, 340);
+    combat.shake = Math.max(combat.shake, 5);
+
+    if (target.spamBlocked >= 2 && target.state === 'idle') {
+      target.spamBlocked = 0;
+      startEnemyChain(target, true);
+      showCallout('DÜŞMAN KARŞI SALDIRIYA GEÇTİ!', 'SOL EKRANA BAS — DEFLECT YAP!', '#ff5244', 0.95);
+    } else {
+      showCallout('DÜŞMAN BLOKLADI!', 'Rastgele tıklama — önce SOL ile Deflect yap!', '#ffbd52', 0.85);
+    }
+    return;
+  }
+
+  // EARNED CLEAN PUNISH HIT!
+  target.spamBlocked = 0;
+  applyEnemyDamage(target, dmg, 14);
+  target.hurtTimer = 0.22;
+  target.flash = 'brightness(2.2) saturate(0.4)';
+  combat.hitstop = 0.045;
+  combat.shake = Math.max(combat.shake, 9);
+  spawnSlashArc(hitX - 95, hitY, 1, '#ffffff', '#7ce6ff', 1.15, -16);
+  spawnHitSlashX(hitX - 45, hitY, '#ff2c24', 0.95);
+  spawnSparks(hitX - 45, hitY, '#ff452e', '#ffe49e', 20, 440);
+}
+
+function executeDeathblow(target) {
+  const p = combat.player;
+  p.state = 'attack';
+  p.stateTimer = 0.48;
+  document.getElementById('player-img').src = ASSETS.ronin_slash;
+
+  const heal = getMod('deathblowHeal');
+  if (heal > 0) p.hp = Math.min(p.maxHp, p.hp + heal);
+
+  SFX.deathblow();
+  combat.hitstop = 0.12;
+  combat.shake = 22;
+  flashScreen('radial-gradient(circle, rgba(255,215,90,0.42), rgba(255,40,25,0.28))', 220);
+
+  const cx = target.slotIdx === 0 ? 790 : 960;
+  const cy = 400;
+  spawnHitSlashX(cx - 40, cy, '#ff261c', 1.65);
+  spawnShockRing(cx - 40, cy, '#ffd94a', 210, 10, true);
+  spawnSparks(cx - 40, cy, '#ffcb38', '#ffffff', 36, 620);
+  spawnSparks(cx - 40, cy, '#ff2e1f', '#ff9848', 22, 480);
+
+  target.staggered = false;
+  target.posture = 0;
+  target.spamBlocked = 0;
+  target.state = 'idle';
+  target.idleTimer = 1.25;
+  hidePerilousCue();
+  document.getElementById('perilous-banner').style.display = 'none';
+
+  // Sekiro Phase Orb rule: Deathblow ends current phase immediately regardless of remaining HP!
+  if (target.phaseIdx + 1 < target.totalPhases) {
+    target.phaseIdx++;
+    const nextP = target.def.phases[target.phaseIdx];
+    target.hp = nextP.hp; target.maxHp = nextP.hp;
+    target.maxPosture = nextP.posture;
+    target.posture = 0;
+    showCallout('FAZ II — ZİNCİRLER KIRILDI!', nextP.phaseQuote || 'Boss öfkelendi!', '#ff5538', 2.2);
+  } else {
+    target.hp = 0;
+    target.dead = true;
+    showCallout('MÜHÜR KIRILDI!', 'İNFAZ TAMAMLANDI', '#ffe058', 1.3);
+    checkVictory();
+  }
+}
+
+function onSwipeDodge(dir) {
+  if (!combat.active || combat.finished) return;
+  const p = combat.player;
+  if (p.state === 'dead' || p.state === 'guardBroken') return;
+  p.holdingBlock = false;
+  p.state = 'dodge';
+  p.dodgeDir = dir;
+  p.stateTimer = 0.36;
+  p.dodgeIframe = 0.30;
+  document.getElementById('player-img').src = ASSETS.ronin_idle;
+  SFX.dodge();
+  spawnShockRing(370, 460, '#5ef0a8', 75, 4, false);
+}
+
+function useFlask() {
+  if (!combat.active || combat.finished) return;
+  const p = combat.player;
+  if (p.flasks <= 0 || (p.state !== 'idle' && p.state !== 'block')) return;
+  p.holdingBlock = false;
+  p.flasks--;
+  p.state = 'flask';
+  p.stateTimer = 0.65;
+  showCallout('OCAK MATARASI...', 'İyileşiliyor (savunmasız!)', '#ffba66', 0.65);
+}
+
+function activateSinArt() {
+  if (!combat.active || combat.finished) return;
+  const p = combat.player;
+  if (!p.sinUnlocked || p.sinGauge < 1.0) return;
+  p.sinGauge = 0;
+  p.state = 'attack';
+  p.stateTimer = 0.52;
+  document.getElementById('player-img').src = ASSETS.ronin_slash;
+  SFX.deathblow();
+  combat.hitstop = 0.095;
+  combat.shake = 20;
+  flashScreen('radial-gradient(circle, rgba(255,95,25,0.45), transparent 72%)', 200);
+  showCallout('KIZIL PATLAMA!', 'Öfke Günah Yeteneği', '#ff6428', 1.2);
+
+  combat.enemies.forEach(e => {
+    if (e.dead) return;
+    const cx = e.slotIdx === 0 ? 790 : 960;
+    spawnSlashArc(cx - 80, 410, 1, '#fff3b8', '#ff4518', 1.55, -10);
+    spawnShockRing(cx - 40, 410, '#ff6822', 180, 9, true);
+    spawnSparks(cx - 40, 410, '#ff5e1a', '#fff0a8', 34, 580);
+    applyEnemyDamage(e, 75, 50);
+  });
+}
+
+function applyEnemyDamage(target, hpDmg, postureDmg) {
+  if (target.dead) return;
+  target.hp = Math.max(0, target.hp - hpDmg);
+  target.posture = Math.min(target.maxPosture, target.posture + postureDmg);
+
+  if (target.hp <= 0) {
+    if (target.phaseIdx + 1 < target.totalPhases) {
+      // Force immediate stagger/deathblow opportunity or phase shift
+      target.hp = 1;
+      triggerEnemyStagger(target);
+    } else {
+      target.dead = true;
+      target.state = 'idle';
+      hidePerilousCue();
+      document.getElementById('perilous-banner').style.display = 'none';
+      SFX.deathblow();
+      showCallout('DÜŞMAN DÜŞTÜ!', '', '#ffe078', 1.2);
+      checkVictory();
+    }
+    return;
+  }
+
+  if (target.posture >= target.maxPosture && !target.staggered) {
+    triggerEnemyStagger(target);
+  }
+}
+
+function triggerEnemyStagger(target) {
+  target.staggered = true;
+  target.staggerTimer = 3.2;
+  target.state = 'idle';
+  target.move = null;
+  hidePerilousCue();
+  document.getElementById('perilous-banner').style.display = 'none';
+  SFX.stagger();
+  spawnShockRing(target.slotIdx === 0 ? 770 : 940, 430, '#ffe052', 145, 7, true);
+  showCallout('⚡ DURUŞ KIRILDI — İNFAZ AÇIK! ⚡', 'SAĞ EKRANA DOKUN VE MÜHRÜ KIR!', '#ffe252', 1.6);
+}
+
+// ============================================================
+// 8. ENEMY 4-PHASE ATTACK AI & EXACT BLADE-CONTACT RESOLUTION
+// ============================================================
+function startEnemyChain(e, fastCounter = false) {
+  const phase = e.def.phases[e.phaseIdx];
+  const chain = phase.chains[Math.floor(Math.random() * phase.chains.length)];
+  e.chain = chain;
+  e.chainStep = 0;
+  beginEnemyStep(e, fastCounter ? 0.80 : 1.0);
+}
+
+function beginEnemyStep(e, windupMult = 1.0) {
+  const m = e.chain[e.chainStep];
+  e.move = { ...m, windup: m.windup * windupMult };
+  e.state = 'windup';
+  e.moveTimer = 0;
+  e.glintFired = false;
+  e.impactFired = false;
+  document.getElementById(`enemy-img-${e.slotIdx}`).src = ASSETS[e.def.spriteWindup];
+
+  if (m.cat !== 'Normal') {
+    SFX.perilous();
+    showPerilousCue(m.cat);
+    const pb = document.getElementById('perilous-banner');
+    pb.style.display = 'block';
+    if (m.cat === 'Sweep_Jump') pb.textContent = '⚠ YERDEN SÜPÜRME — ↑ YUKARI KAYDIR (ZIPLA)!';
+    else if (m.cat === 'Thrust_Sidestep') pb.textContent = '⚠ SAPLAMA — ← veya → YANA KAYDIR!';
+    else pb.textContent = '⚠ AĞIR EZİCİ DARBE — ↓ AŞAĞI KAYDIR (GERİ KAÇ)!';
+  }
+}
+
+function resolveEnemyImpact(e, move) {
+  const p = combat.player;
+  if (p.state === 'dead' || combat.finished) return;
+
+  const clashX = 480;
+  const clashY = 415;
+
+  // Always paint the enemy's physical slash arc right across the Ronin ON CONTACT!
+  const arcColor = move.cat === 'Normal' ? '#ff7d2a' : '#ff1e1e';
+  const arcCore = move.cat === 'Normal' ? '#fff0c8' : '#ffd2cc';
+  spawnSlashArc(clashX + 40, clashY, -1, arcCore, arcColor, e.def.scale * 1.15, move.cat === 'Sweep_Jump' ? 58 : -16);
+  SFX.slash(move.cat !== 'Normal');
+
+  const nowSec = performance.now() / 1000;
+  const isPerfectDeflect = (nowSec - p.deflectStart <= 0.22) && (p.state === 'deflect' || p.state === 'block');
+  const isBlock = !isPerfectDeflect && (p.state === 'block' || p.holdingBlock);
+  const isDodging = p.state === 'dodge' && p.dodgeIframe > 0;
+
+  // Check Perilous directional match
+  const perilousMatch =
+    (move.cat === 'Sweep_Jump' && p.dodgeDir === 'Up') ||
+    (move.cat === 'Heavy_Backstep' && p.dodgeDir === 'Down') ||
+    (move.cat === 'Thrust_Sidestep' && (p.dodgeDir === 'Left' || p.dodgeDir === 'Right'));
+
+  // 1. PERILOUS ATTACK RESOLUTION
+  if (move.cat !== 'Normal') {
+    if (isDodging && perilousMatch) {
+      p.postDodgeBuff = 1.65;
+      if (p.sinUnlocked) p.sinGauge = Math.min(1, p.sinGauge + 0.14);
+      e.punishTimer = 1.45;
+      SFX.dodge();
+      combat.hitstop = 0.055;
+      combat.shake = 7;
+      spawnShockRing(385, 430, '#46f5a0', 120, 6, true);
+      spawnSparks(385, 430, '#48f5a2', '#ffffff', 22, 420);
+      showCallout('KUSURSUZ KAÇINMA!', 'KARŞI VURUŞ AÇIK — SAĞA DOKUN!', '#5ef7ab', 1.0);
+      return;
+    }
+    // Wrong dodge or tried to block/deflect Perilous -> Full Hit!
+    applyPlayerHit(move.dmg, move.pDmg, p.state === 'attack', 'TEHLİKELİ DARBE! (Bloklanamaz — Swipe ile kaç!)');
+    return;
+  }
+
+  // 2. NORMAL ATTACK RESOLUTION
+  if (isPerfectDeflect) {
+    // SEKIRO PERFECT DEFLECT!
+    const ePostureDmg = move.pDmg * 1.15 * (1 + getMod('deflectPosture'));
+    p.posture = Math.min(p.maxPosture - 1, p.posture + move.pDmg * 0.28); // NEVER Guard Breaks on Perfect Deflect!
+    p.postDeflectPunish = 1.35;
+    if (p.sinUnlocked) p.sinGauge = Math.min(1, p.sinGauge + 0.12);
+    e.punishTimer = 1.35;
+    e.spamBlocked = 0;
+
+    SFX.deflect();
+    combat.hitstop = 0.075;
+    combat.shake = 14;
+    flashScreen('radial-gradient(circle at 42% 55%, rgba(115,228,255,0.34), rgba(255,212,92,0.16) 45%, transparent 72%)', 140);
+    spawnShockRing(clashX, clashY, '#ffd94f', 150, 8, true);
+    spawnShockRing(clashX, clashY, '#66e3ff', 95, 5, false);
+    spawnSparks(clashX, clashY, '#ffd84d', '#ffffff', 28, 560);
+    spawnSparks(clashX, clashY, '#52dcff', '#e8fcff', 14, 420);
+    showCallout('KUSURSUZ DEFLECT!', 'Karşı vuruş açık — SAĞA DOKUN!', '#6be6ff', 0.90);
+    applyEnemyDamage(e, 0, ePostureDmg);
+    return;
+  }
+
+  if (isBlock) {
+    p.posture += move.pDmg * 0.85;
+    SFX.block();
+    combat.shake = 7;
+    spawnSparks(clashX, clashY, '#ff9836', '#ffe7a8', 14, 340);
+    spawnShockRing(clashX, clashY, '#ff9d3b', 72, 4, false);
+    if (p.posture >= p.maxPosture) {
+      p.posture = p.maxPosture;
+      p.state = 'guardBroken';
+      p.stateTimer = 0.90;
+      p.holdingBlock = false;
+      combat.shake = 16;
+      showCallout('DENGE BOZULDU!', 'Çok erken blokladın — kısa sersemleme!', '#ff5648', 0.95);
+    } else {
+      showCallout('BLOK', 'Biraz daha geç bas → Kusursuz Deflect!', '#ffbe6b', 0.65);
+    }
+    return;
+  }
+
+  if (isDodging) {
+    // Flexible dodge on normal attack evades cleanly, 0 enemy posture & 0 gauge
+    SFX.dodge();
+    showCallout('KAÇINILDI', 'Duruş kırmak için Sol ile Deflect yap', '#b8d4e8', 0.65);
+    return;
+  }
+
+  // Clean Hit on Player
+  applyPlayerHit(move.dmg, move.pDmg, p.state === 'attack', 'Tam temas anında SOL ekrana bas!');
+}
+
+function applyPlayerHit(dmg, pDmg, caughtAttacking, tip) {
+  const p = combat.player;
+  const finalDmg = caughtAttacking ? dmg * 1.35 : dmg;
+  p.hp = Math.max(0, p.hp - finalDmg);
+  p.posture = Math.min(p.maxPosture, p.posture + pDmg * 0.65);
+  p.state = 'hurt';
+  p.stateTimer = 0.30;
+  p.holdingBlock = false;
+  p.flash = 'brightness(1.8) sepia(1) hue-rotate(-50deg) saturate(6)';
+
+  SFX.hit();
+  combat.hitstop = 0.07;
+  combat.shake = 18;
+  flashScreen('radial-gradient(circle, transparent 35%, rgba(220, 20, 20, 0.58) 100%)', 210);
+  spawnHitSlashX(380, 425, '#ff1f1a', 1.25);
+  spawnSparks(380, 425, '#ff261e', '#ffb86c', 22, 460);
+
+  showCallout(
+    caughtAttacking ? `KARŞI DARBE! -${Math.round(finalDmg)}` : `DARBE! -${Math.round(finalDmg)}`,
+    tip, '#ff4842', 0.90
+  );
+
+  if (p.hp <= 0) {
+    p.state = 'dead';
+    combat.finished = true;
+    hidePerilousCue();
+    document.getElementById('perilous-banner').style.display = 'none';
+    showCallout('ATEŞİN SÖNDÜ', run.quickDuel ? 'İlk Ocak\'a dönülüyor...' : '1. Aşamaya dönülüyor (Kalıcı Günah Mühürlerin korunur)', '#ff423c', 2.2);
+    setTimeout(() => goToHub(), 2100);
+  }
+}
+
+function checkVictory() {
+  if (combat.finished) return;
+  if (combat.enemies.some(e => !e.dead)) return;
+  combat.finished = true;
+  hidePerilousCue();
+  document.getElementById('perilous-banner').style.display = 'none';
+
+  setTimeout(() => {
+    if (run.quickDuel) {
+      if (run.activeNode.enemies[0] === 'boss_wrath' && !saveData.unlockedSins.includes('wrath')) {
+        saveData.unlockedSins.push('wrath');
+        saveData.equippedSinArt = 'wrath';
+        persistSave(saveData);
+        showCallout('ÖFKE MÜHÜRLENDİ!', 'Kalıcı Öfke Mührü & Kızıl Patlama açıldı!', '#ffe052', 2.2);
+        setTimeout(() => goToHub(), 2000);
+        return;
+      }
+      goToHub();
+      return;
+    }
+
+    run.hp = combat.player.hp;
+    run.flasks = combat.player.flasks;
+
+    if (run.stage === 20) {
+      if (!saveData.unlockedSins.includes('wrath')) {
+        saveData.unlockedSins.push('wrath');
+        saveData.equippedSinArt = 'wrath';
+        persistSave(saveData);
+      }
+      showCallout('ÖFKE MÜHÜRLENDİ!', 'Bölüm I tamamlandı! Kalıcı Öfke Mührü açıldı.', '#ffe052', 2.6);
+      setTimeout(() => goToHub(), 2400);
+      return;
+    }
+
+    if (run.stage === 10) {
+      run.maxFlasks++;
+      run.flasks = run.maxFlasks;
+    }
+    openRelicPicker();
+  }, 1100);
+}
+
+function openRelicPicker() {
+  const pool = [...RELICS].sort(() => Math.random() - 0.5).slice(0, 3);
+  const grid = document.getElementById('relic-grid');
+  grid.innerHTML = '';
+  pool.forEach(r => {
+    const curTier = run.relics[r.id] || 0;
+    const card = document.createElement('div');
+    card.className = 'relic-card';
+    card.innerHTML = `<h4>${r.name} ${curTier > 0 ? `(Seviye ${curTier + 1})` : ''}</h4><p>${r.desc}</p>`;
+    card.onclick = () => {
+      run.relics[r.id] = Math.min(3, curTier + 1);
+      if (r.stat === 'maxHp') { run.maxHp += r.val; run.hp = Math.min(run.maxHp, run.hp + r.val); }
+      if (r.stat === 'flask') { run.maxFlasks += 1; run.flasks = Math.min(run.maxFlasks, run.flasks + 1); }
+      document.getElementById('relic-modal').classList.remove('open');
+      run.stage = Math.min(20, run.stage + 1);
+      renderMap();
+      showScreen('map-screen');
+    };
+    grid.appendChild(card);
+  });
+  document.getElementById('relic-modal').classList.add('open');
+}
+
+// ============================================================
+// 9. MAIN 60 FPS GAME LOOP
+// ============================================================
+function tick(now) {
+  requestAnimationFrame(tick);
+  if (!combat.active) return;
+
+  const rawDt = Math.min(0.05, (now - combat.lastTime) / 1000);
+  combat.lastTime = now;
+
+  // Update VFX even slightly during hitstop, decay camera shake
+  if (combat.shake > 0) combat.shake = Math.max(0, combat.shake - rawDt * 48);
+  const sx = combat.shake > 0.2 ? (Math.random() - 0.5) * combat.shake : 0;
+  const sy = combat.shake > 0.2 ? (Math.random() - 0.5) * combat.shake : 0;
+  document.getElementById('camera-shake-wrap').style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
+
+  if (combat.calloutTimer > 0) {
+    combat.calloutTimer -= rawDt;
+    if (combat.calloutTimer <= 0) {
+      document.getElementById('callout-title').textContent = '';
+      document.getElementById('callout-sub').textContent = '';
+    }
+  }
+
+  for (let i = activeVfx.length - 1; i >= 0; i--) {
+    const v = activeVfx[i];
+    v.t += rawDt;
+    const p = Math.min(1, v.t / v.dur);
+    v.onUpdate(p, rawDt, v.t);
+    if (p >= 1) { v.node.remove(); activeVfx.splice(i, 1); }
+  }
+
+  // Hitstop freeze for crisp Sekiro impact weight!
+  if (combat.hitstop > 0) {
+    combat.hitstop -= rawDt;
+    return;
+  }
+
+  const dt = rawDt;
+  const p = combat.player;
+
+  // Player timers
+  if (p.sinUnlocked && p.state !== 'dead') p.sinGauge = Math.min(1, p.sinGauge + dt * 0.025);
+  if (p.dodgeIframe > 0) p.dodgeIframe -= dt;
+  if (p.postDeflectPunish > 0) p.postDeflectPunish -= dt;
+  if (p.postDodgeBuff > 0) p.postDodgeBuff -= dt;
+  if (p.stateTimer > 0) {
+    p.stateTimer -= dt;
+    if (p.stateTimer <= 0) {
+      if (p.state === 'flask') {
+        const healAmt = p.maxHp * (0.42 + getMod('flask') * 0.12);
+        p.hp = Math.min(p.maxHp, p.hp + healAmt);
+        SFX.flask();
+        spawnShockRing(365, 455, '#54f09d', 95, 5, false);
+        showCallout(`+${Math.round(healAmt)} CAN`, '', '#5cf5a2', 0.7);
+      }
+      if (p.state === 'guardBroken') p.posture = p.maxPosture * 0.25;
+      if (p.state === 'deflect' && p.holdingBlock) {
+        p.state = 'block';
+      } else if (p.state !== 'dead') {
+        p.state = p.holdingBlock ? 'block' : 'idle';
+        p.dodgeDir = null;
+        p.flash = '';
+        document.getElementById('player-img').src = p.state === 'block' ? ASSETS.ronin_deflect : ASSETS.ronin_idle;
+      }
+    }
+  }
+  if (p.state === 'idle') {
+    const hpRatio = Math.max(0.25, p.hp / p.maxHp);
+    p.posture = Math.max(0, p.posture - 12 * hpRatio * dt);
+  }
+
+  // Enemy AI & exact 4-phase physical sync
+  const anyOtherAttacking = (me) => combat.enemies.some(o => o !== me && !o.dead && (o.state === 'windup' || o.state === 'lunge'));
+
+  combat.enemies.forEach((e, idx) => {
+    if (e.dead) return;
+    if (e.punishTimer > 0) e.punishTimer -= dt;
+    if (e.guardVisualTimer > 0) e.guardVisualTimer -= dt;
+    if (e.hurtTimer > 0) {
+      e.hurtTimer -= dt;
+      if (e.hurtTimer <= 0) e.flash = '';
+    }
+
+    if (e.staggered) {
+      e.staggerTimer -= dt;
+      if (e.staggerTimer <= 0) {
+        e.staggered = false;
+        e.posture = e.maxPosture * 0.60;
+      }
+      return;
+    }
+
+    // Sekiro posture decay slows as HP drops
+    if (e.state === 'idle') {
+      const hpRatio = Math.max(0.2, e.hp / e.maxHp);
+      e.posture = Math.max(0, e.posture - e.def.phases[e.phaseIdx].decay * hpRatio * dt);
+      e.idleTimer -= dt;
+      if (e.idleTimer <= 0 && !combat.finished) {
+        if (!anyOtherAttacking(e)) {
+          startEnemyChain(e, false);
+        } else {
+          e.idleTimer = 0.50; // Fair multi-enemy stagger!
+        }
+      }
+    } else if (e.state === 'windup') {
+      e.moveTimer += dt;
+      const wNorm = Math.min(1, e.moveTimer / e.move.windup);
+      // Crisp Sekiro blade steel flash ~0.22s before swing (pure blade glint, NO circle!)
+      if (!e.glintFired && e.move.windup - e.moveTimer <= 0.22) {
+        e.glintFired = true;
+        SFX.glint();
+        spawnBladeGlint(idx === 0 ? 790 : 940, 315, e.move.cat !== 'Normal');
+      }
+      // Windup complete -> BEGIN PHYSICAL LUNGE SWING!
+      if (e.moveTimer >= e.move.windup) {
+        e.state = 'lunge';
+        e.moveTimer = 0;
+        e.impactFired = false;
+        hidePerilousCue();
+        document.getElementById('perilous-banner').style.display = 'none';
+        document.getElementById(`enemy-img-${e.slotIdx}`).src = ASSETS[e.def.spriteStrike];
+      }
+    } else if (e.state === 'lunge') {
+      e.moveTimer += dt;
+      const lNorm = Math.min(1, e.moveTimer / e.move.lunge);
+      // EXACT BLADE CONTACT: resolve impact ONLY when enemy has physically lunged into the Ronin (60% of swing)!
+      if (!e.impactFired && lNorm >= 0.60) {
+        e.impactFired = true;
+        resolveEnemyImpact(e, e.move);
+      }
+      if (e.moveTimer >= e.move.lunge) {
+        e.state = 'recovery';
+        e.moveTimer = 0;
+      }
+    } else if (e.state === 'recovery') {
+      e.moveTimer += dt;
+      if (e.moveTimer >= e.move.rec) {
+        e.chainStep++;
+        if (e.chain && e.chainStep < e.chain.length && !combat.finished) {
+          beginEnemyStep(e, 1.0);
+        } else {
+          e.state = 'idle';
+          e.move = null;
+          e.chain = null;
+          e.punishTimer = 0.80; // Fair earned punish window after combo ends!
+          e.idleTimer = e.phaseIdx === 1 ? 0.85 : 1.15;
+          document.getElementById(`enemy-img-${e.slotIdx}`).src = ASSETS[e.def.spriteIdle];
+        }
+      }
+    }
+  });
+
+  renderFighters(now / 1000);
+  updateHud();
+}
+
+function renderFighters(t) {
+  const p = combat.player;
+  const pw = document.getElementById('player-wrap');
+  let px = 0, py = 0, prot = 0, psx = 1, psy = 1;
+  const breath = Math.sin(t * 3.4) * 3;
+
+  if (p.state === 'attack') { px = 118; prot = 6; psx = 1.04; }
+  else if (p.state === 'deflect') { px = 14; prot = -4; psx = 1.02; }
+  else if (p.state === 'block') { px = 4; prot = -3; }
+  else if (p.state === 'dodge') {
+    if (p.dodgeDir === 'Up') { py = -125; px = 22; prot = 12; }
+    else if (p.dodgeDir === 'Down') { px = -105; prot = -10; }
+    else if (p.dodgeDir === 'Left') { px = -40; py = -22; psx = 0.92; }
+    else if (p.dodgeDir === 'Right') { px = 38; py = 18; psx = 1.06; }
+  }
+  else if (p.state === 'hurt' || p.state === 'guardBroken') { px = -52; prot = -12; }
+  else if (p.state === 'dead') { py = 55; prot = -78; }
+  else { py = breath; }
+
+  p.xOff += (px - p.xOff) * 0.28;
+  p.yOff += (py - p.yOff) * 0.28;
+  p.rot += (prot - p.rot) * 0.28;
+  pw.style.transform = `translate3d(${p.xOff.toFixed(1)}px, ${p.yOff.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg) scale(${psx}, ${psy})`;
+  document.getElementById('player-img').style.filter = p.flash
+    ? `${p.flash} drop-shadow(0 10px 18px rgba(0,0,0,0.75))`
+    : (p.state === 'deflect'
+        ? 'brightness(1.22) drop-shadow(0 0 18px rgba(95,225,255,0.65))'
+        : 'drop-shadow(0 10px 18px rgba(0,0,0,0.75))');
+
+  combat.enemies.forEach((e, i) => {
+    const ew = document.getElementById(`enemy-wrap-${i}`);
+    const eimg = document.getElementById(`enemy-img-${i}`);
+    const ring = document.getElementById(`enemy-ring-${i}`);
+    if (e.dead) {
+      ew.style.transform = `translate3d(40px, 65px, 0) rotate(72deg) scale(${e.def.scale})`;
+      ew.style.opacity = '0.28';
+      return;
+    }
+    ew.style.opacity = '1';
+    ring.classList.toggle('staggered', e.staggered);
+
+    let ex = 0, ey = Math.sin(t * 2.7 + i) * 3, erot = 0, esx = e.def.scale, esy = e.def.scale;
+    if (e.staggered) {
+      ey = 44; erot = -10; esy = e.def.scale * 0.88;
+    } else if (e.state === 'windup') {
+      const wn = Math.min(1, e.moveTimer / Math.max(0.1, e.move.windup));
+      if (e.move.cat === 'Sweep_Jump') { ex = 34 * wn; ey = 28 * wn; erot = 10 * wn; esy = e.def.scale * (1 - 0.08 * wn); }
+      else if (e.move.cat === 'Heavy_Backstep') { ex = 42 * wn; ey = -18 * wn; erot = 14 * wn; esx = e.def.scale * (1 + 0.06 * wn); }
+      else { ex = 44 * wn; erot = 11 * wn; }
+    } else if (e.state === 'lunge') {
+      // PHYSICAL CLOSE-RANGE LUNGE RIGHT INTO BLADE CONTACT!
+      const ln = Math.min(1, e.moveTimer / Math.max(0.05, e.move.lunge));
+      const lungeDist = i === 0 ? -245 : -355;
+      ex = lungeDist * Math.pow(ln, 0.65);
+      erot = -14 * ln;
+      esx = e.def.scale * 1.07;
+    } else if (e.state === 'recovery') {
+      const rn = Math.min(1, e.moveTimer / Math.max(0.1, e.move.rec));
+      const lungeDist = i === 0 ? -245 : -355;
+      ex = lungeDist * (1 - rn * 0.85);
+      erot = -10 * (1 - rn);
+    } else if (e.guardVisualTimer > 0) {
+      ex = 16; erot = 5;
+    } else if (e.hurtTimer > 0) {
+      ex = 32; erot = 8;
+    }
+
+    e.xOff += (ex - e.xOff) * (e.state === 'lunge' ? 0.52 : 0.24);
+    e.yOff += (ey - e.yOff) * 0.24;
+    e.rot += (erot - e.rot) * 0.26;
+
+    ew.style.transform = `translate3d(${e.xOff.toFixed(1)}px, ${e.yOff.toFixed(1)}px, 0) rotate(${e.rot.toFixed(1)}deg) scale(${esx.toFixed(2)}, ${esy.toFixed(2)})`;
+    let flt = 'drop-shadow(0 12px 22px rgba(0,0,0,0.82))';
+    if (e.flash) flt = `${e.flash} ${flt}`;
+    else if (e.phaseIdx === 1) flt = `drop-shadow(0 0 22px rgba(255,68,24,0.75)) ${flt}`;
+    else if (e.state === 'windup' && e.move && e.move.cat !== 'Normal') flt = `drop-shadow(0 0 20px rgba(255,34,26,0.85)) ${flt}`;
+    eimg.style.filter = flt;
+  });
+}
+
+function updateHud() {
+  const p = combat.player;
+  const target = getTargetEnemy();
+  document.getElementById('player-hp-text').textContent = `CAN: ${Math.ceil(p.hp)} / ${Math.ceil(p.maxHp)}`;
+  document.getElementById('player-hp-fill').style.width = `${Math.max(0, (p.hp / p.maxHp) * 100)}%`;
+  document.getElementById('player-posture-fill').style.width = `${Math.min(100, (p.posture / p.maxPosture) * 100)}%`;
+
+  const fBtn = document.getElementById('flask-btn');
+  fBtn.textContent = `🔥 Matara (${p.flasks})`;
+  fBtn.disabled = p.flasks <= 0;
+
+  if (p.sinUnlocked) {
+    document.getElementById('sin-art-fill').style.width = `${Math.floor(p.sinGauge * 100)}%`;
+    document.getElementById('sin-art-label').textContent = p.sinGauge >= 1
+      ? '⚡ SOL+SAĞ BASILI TUT (KIZIL PATLAMA!)'
+      : `Günah Yeteneği %${Math.floor(p.sinGauge * 100)}`;
+  }
+
+  if (target) {
+    const bn = document.getElementById('boss-name');
+    bn.textContent = target.staggered ? `⚡ ${target.def.name} — İNFAZ AÇIK! ⚡` : target.def.name;
+    bn.classList.toggle('stagger', target.staggered);
+    document.getElementById('boss-hp-fill').style.width = `${Math.max(0, (target.hp / target.maxHp) * 100)}%`;
+    document.getElementById('boss-posture-fill').style.width = `${Math.min(100, (target.posture / target.maxPosture) * 100)}%`;
+
+    const remOrbs = target.dead ? 0 : (target.totalPhases - target.phaseIdx);
+    let orbsHtml = '';
+    for (let i = 0; i < target.totalPhases; i++) {
+      orbsHtml += `<span class="orb ${i < remOrbs ? '' : 'spent'}"></span>`;
+    }
+    document.getElementById('phase-orbs').innerHTML = orbsHtml;
+  }
+}
+
+// ============================================================
+// 10. MULTI-TOUCH (0ms DEFLECT + 4-WAY SWIPE + DUAL-HOLD) & PC CONTROLS
+// ============================================================
+const touchSurface = document.getElementById('touch-surface');
+const activePointers = new Map();
+let dualHoldTimer = null;
+
+function checkDualHold() {
+  let hasL = false, hasR = false;
+  for (const pt of activePointers.values()) {
+    if (pt.side === 'L') hasL = true;
+    if (pt.side === 'R') hasR = true;
+  }
+  if (hasL && hasR && combat.player && combat.player.sinUnlocked && combat.player.sinGauge >= 1) {
+    if (!dualHoldTimer) dualHoldTimer = setTimeout(() => { dualHoldTimer = null; activateSinArt(); }, 240);
+  } else if (dualHoldTimer) {
+    clearTimeout(dualHoldTimer); dualHoldTimer = null;
+  }
+}
+
+touchSurface.addEventListener('pointerdown', (e) => {
+  if (!combat.active || combat.finished) return;
+  ensureAudio();
+  touchSurface.setPointerCapture(e.pointerId);
+  const w = window.innerWidth;
+  const side = e.clientX < w * 0.5 ? 'L' : 'R';
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, side, swiped: false });
+
+  if (side === 'L') onDeflectStart();
+  else onAttackTap();
+  checkDualHold();
+});
+
+touchSurface.addEventListener('pointermove', (e) => {
+  const pt = activePointers.get(e.pointerId);
+  if (!pt || pt.swiped) return;
+  const dx = e.clientX - pt.x;
+  const dy = e.clientY - pt.y;
+  const thresh = Math.max(28, Math.min(window.innerWidth, window.innerHeight) * 0.06);
+  if (Math.hypot(dx, dy) >= thresh) {
+    pt.swiped = true;
+    if (Math.abs(dx) > Math.abs(dy)) onSwipeDodge(dx > 0 ? 'Right' : 'Left');
+    else onSwipeDodge(dy < 0 ? 'Up' : 'Down');
+  }
+});
+
+function handlePointerEnd(e) {
+  const pt = activePointers.get(e.pointerId);
+  if (pt) {
+    activePointers.delete(e.pointerId);
+    if (pt.side === 'L') onBlockRelease();
+    checkDualHold();
+  }
+}
+touchSurface.addEventListener('pointerup', handlePointerEnd);
+touchSurface.addEventListener('pointercancel', handlePointerEnd);
+
+// PC Keyboard Controls
+window.addEventListener('keydown', (e) => {
+  if (!combat.active || combat.finished || e.repeat) return;
+  const k = e.code;
+  if (k === 'Space' || k === 'KeyJ') { e.preventDefault(); onDeflectStart(); }
+  else if (k === 'KeyK' || k === 'KeyF') onAttackTap();
+  else if (k === 'KeyW' || k === 'ArrowUp') onSwipeDodge('Up');
+  else if (k === 'KeyS' || k === 'ArrowDown') onSwipeDodge('Down');
+  else if (k === 'KeyA' || k === 'ArrowLeft') onSwipeDodge('Left');
+  else if (k === 'KeyD' || k === 'ArrowRight') onSwipeDodge('Right');
+  else if (k === 'KeyR' || k === 'KeyQ') useFlask();
+  else if (k === 'KeyE') activateSinArt();
+});
+window.addEventListener('keyup', (e) => {
+  if (e.code === 'Space' || e.code === 'KeyJ') onBlockRelease();
+});
+
+initVisualAssets();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
