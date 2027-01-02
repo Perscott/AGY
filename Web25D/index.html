@@ -16,9 +16,7 @@
     position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
     overflow: hidden; background: #07060b;
   }
-  .screen {
-    position: absolute; inset: 0; display: none; width: 100%; height: 100%;
-  }
+  .screen { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
   .screen.active { display: flex; }
 
   .btn {
@@ -36,53 +34,26 @@
     border-color: rgba(255, 155, 98, 0.78);
     box-shadow: 0 8px 24px rgba(190, 34, 24, 0.48), inset 0 1px 0 rgba(255,220,170,0.28);
   }
-  .btn-boss {
-    background: linear-gradient(180deg, #831724, #3d0911);
-    border-color: rgba(255, 98, 88, 0.68);
-  }
-  .btn-mini {
-    background: linear-gradient(180deg, #5e2322, #2b1014);
-    border-color: rgba(255, 148, 92, 0.54);
-  }
-  .btn-ghost {
-    background: rgba(12, 11, 18, 0.80);
-    border-color: rgba(255, 255, 255, 0.2);
-  }
+  .btn-boss { background: linear-gradient(180deg, #831724, #3d0911); border-color: rgba(255, 98, 88, 0.68); }
+  .btn-mini { background: linear-gradient(180deg, #5e2322, #2b1014); border-color: rgba(255, 148, 92, 0.54); }
+  .btn-ghost { background: rgba(12, 11, 18, 0.80); border-color: rgba(255, 255, 255, 0.2); }
 
   /* ---------- HUB: İLK OCAK ---------- */
-  #hub-screen {
-    flex-direction: column; justify-content: space-between;
-    padding: 10px 14px 12px;
-  }
-  #hub-canvas {
-    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-    pointer-events: none; z-index: 0;
-  }
+  #hub-screen { flex-direction: column; justify-content: space-between; padding: 10px 14px 12px; }
+  #hub-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 0; }
   .hub-top {
     position: relative; z-index: 2; text-align: center;
     background: rgba(9, 8, 15, 0.68); border: 1px solid rgba(255, 180, 105, 0.24);
     border-radius: 12px; padding: 7px 14px;
   }
-  .hub-title {
-    font-size: clamp(18px, 3vw, 28px); font-weight: 900; letter-spacing: 3px;
-    color: #ffd996; text-shadow: 0 2px 14px rgba(255, 105, 35, 0.6);
-  }
+  .hub-title { font-size: clamp(18px, 3vw, 28px); font-weight: 900; letter-spacing: 3px; color: #ffd996; text-shadow: 0 2px 14px rgba(255, 105, 35, 0.6); }
   .hub-sub { font-size: clamp(11px, 1.4vw, 13px); color: #d5c7b8; margin-top: 2px; }
-  .sin-gates {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 5px;
-    font-size: 10.5px; font-weight: 700;
-  }
-  .sin-pill {
-    padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,0.06);
-    color: #938a9c; border: 1px solid rgba(255,255,255,0.08);
-  }
+  .sin-gates { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 5px; font-size: 10.5px; font-weight: 700; }
+  .sin-pill { padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,0.06); color: #938a9c; border: 1px solid rgba(255,255,255,0.08); }
   .sin-pill.unlocked { background: rgba(196, 38, 28, 0.34); color: #ffcf96; border-color: rgba(255, 128, 66, 0.7); }
   .sin-pill.slain { background: rgba(215, 152, 32, 0.32); color: #ffe79a; border-color: rgba(255, 210, 95, 0.8); }
 
-  .hub-body {
-    position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: flex-end;
-    padding: 6px 4px;
-  }
+  .hub-body { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: flex-end; padding: 6px 4px; }
   .hub-panel {
     width: min(440px, 56vw); max-width: 100%;
     background: rgba(10, 8, 16, 0.84); border: 1px solid rgba(255, 175, 100, 0.3);
@@ -90,10 +61,7 @@
     display: flex; flex-direction: column; gap: 7px;
     box-shadow: 0 16px 40px rgba(0,0,0,0.78);
   }
-  .hub-section-label {
-    font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.5px;
-    color: #f3b878; text-align: center; margin-top: 2px; font-weight: 800;
-  }
+  .hub-section-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.5px; color: #f3b878; text-align: center; margin-top: 2px; font-weight: 800; }
   .duel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .duel-grid .btn { padding: 7px 6px; font-size: 11.5px; line-height: 1.2; text-align: center; }
   .duel-grid .span-2 { grid-column: span 2; }
@@ -138,7 +106,7 @@
   .node-card h3 { font-size: 16px; color: #ffe2ad; }
   .node-card p { font-size: 12px; color: #d5c7ba; line-height: 1.3; }
 
-  /* ---------- ARENA COMBAT (60 FPS GPU CANVAS) ---------- */
+  /* ---------- ARENA COMBAT ---------- */
   #arena-screen { position: absolute; inset: 0; overflow: hidden; background: #07060b; }
   #game-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
   #touch-surface { position: absolute; inset: 0; z-index: 15; }
@@ -159,10 +127,7 @@
     border: 1.5px solid #ffd4a3; box-shadow: 0 0 10px rgba(255, 56, 36, 0.85);
   }
   .orb.spent { background: #26232d; border-color: #554f62; box-shadow: none; }
-  #boss-name {
-    font-size: clamp(13px, 2.1vw, 18px); font-weight: 900; letter-spacing: 1px;
-    color: #ffe7bd; text-shadow: 0 2px 10px rgba(0,0,0,0.95);
-  }
+  #boss-name { font-size: clamp(13px, 2.1vw, 18px); font-weight: 900; letter-spacing: 1px; color: #ffe7bd; text-shadow: 0 2px 10px rgba(0,0,0,0.95); }
   #boss-name.stagger { color: #ffe052; text-shadow: 0 0 16px rgba(255, 200, 35, 0.95); }
   .bar-shell {
     width: min(460px, 56vw); height: 12px; border-radius: 99px;
@@ -178,24 +143,14 @@
   .fill-sin { background: linear-gradient(90deg, #c93212, #ff9d2e); }
   .stage-badge { text-align: right; font-size: 11px; font-weight: 800; color: #f7c782; text-shadow: 0 2px 6px #000; }
 
-  #callout-wrap {
-    position: absolute; top: 19%; left: 50%; transform: translateX(-50%);
-    text-align: center; pointer-events: none; width: min(92vw, 680px);
-  }
-  #callout-title {
-    font-size: clamp(18px, 3.4vw, 28px); font-weight: 900; letter-spacing: 1.5px;
-    text-shadow: 0 3px 14px rgba(0,0,0,0.98), 0 0 20px rgba(0,0,0,0.85);
-  }
-  #callout-sub {
-    font-size: clamp(11.5px, 1.8vw, 14.5px); font-weight: 700; color: #ffebc7; margin-top: 2px;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.95);
-  }
+  #callout-wrap { position: absolute; top: 19%; left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none; width: min(92vw, 680px); }
+  #callout-title { font-size: clamp(18px, 3.4vw, 28px); font-weight: 900; letter-spacing: 1.5px; text-shadow: 0 3px 14px rgba(0,0,0,0.98); }
+  #callout-sub { font-size: clamp(11.5px, 1.8vw, 14.5px); font-weight: 700; color: #ffebc7; margin-top: 2px; text-shadow: 0 2px 10px rgba(0,0,0,0.95); }
   #perilous-banner {
     display: none; margin: 5px auto 0; padding: 5px 18px; border-radius: 99px;
     background: rgba(175, 16, 18, 0.92); border: 2px solid #ff9482;
     color: #fff; font-size: clamp(13px, 2.3vw, 19px); font-weight: 900; letter-spacing: 1px;
-    box-shadow: 0 0 28px rgba(255, 38, 28, 0.9); width: fit-content;
-    animation: perilPulse 0.2s ease-in-out infinite alternate;
+    width: fit-content; animation: perilPulse 0.2s ease-in-out infinite alternate;
   }
   @keyframes perilPulse { from { transform: scale(0.97); } to { transform: scale(1.06); } }
 
@@ -204,14 +159,12 @@
   .player-bars .bar-shell { width: 100%; height: 11px; }
   .player-bars .bar-shell.thin { width: 100%; height: 7px; }
   .mini-label { font-size: 11px; font-weight: 800; color: #e8e0d5; text-shadow: 0 1px 6px #000; }
-
   #flask-btn {
     pointer-events: auto; padding: 8px 16px; border-radius: 12px; font-size: 13px;
     background: linear-gradient(180deg, rgba(145, 62, 18, 0.92), rgba(74, 28, 8, 0.96));
     border: 1.5px solid rgba(255, 180, 90, 0.65);
   }
   #flask-btn:disabled { opacity: 0.45; filter: grayscale(0.7); }
-
   .sin-art-box { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
   .sin-art-box .bar-shell { width: min(210px, 28vw); height: 11px; }
   .touch-hints {
@@ -221,10 +174,8 @@
   }
 
   .modal-backdrop {
-    position: absolute; inset: 0; z-index: 40;
-    background: rgba(6, 5, 11, 0.92);
-    display: none; flex-direction: column; align-items: center; justify-content: center;
-    padding: 16px; text-align: center;
+    position: absolute; inset: 0; z-index: 40; background: rgba(6, 5, 11, 0.92);
+    display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center;
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
@@ -349,7 +300,7 @@
     <div class="modal-card">
       <h2>SEVEN EMBERS — SAVAŞ DİSİPLİNİ &amp; KONTROLLER</h2>
       <div class="guide-list">
-        <div>• <b>SOL EKRAN (PC: Space / J):</b> Düşmanın kılıcı parlayıp sana <b>tam inerken</b> bas → <b>KUSURSUZ DEFLECT!</b> Hasar almazsın, düşmanın sarı duruşu ağır kırılır ve <b>Karşı Vuruş Açığı</b> açılır. Basılı tutmak normal blok yapar.</div>
+        <div>• <b>SOL EKRAN (PC: Space / J):</b> Düşmanın kılıcı parlayıp sana <b>tam inerken</b> bas → <b>KUSURSUZ DEFLECT!</b> Hasar almazsın, düşmanın sarı duruşu ağır kırılır ve <b>Karşı Vuruş Açığı</b> açılır. Basılı tutmak normal blok yapar (ağır darbe seni geri kaydırır).</div>
         <div>• <b>SAĞ EKRAN (PC: K / F):</b> Saldırı ve <b>İnfaz</b>. <b>DİKKAT:</b> Düşman savunmadayken rastgele spam yaparsan saldırını <b>bloklar</b> ve 2. blokta <b>anında karşı saldırıya geçer!</b></div>
         <div>• <b>4 YÖNLÜ SWIPE (Ekranın her yerinden kaydır · PC: WASD / Oklar):</b> Kırmızı tehlikeli saldırılar bloklanamaz!
           <br/>&nbsp;&nbsp;↑ <b>Yukarı Kaydır:</b> Yerden Süpürme saldırısının üstünden <b>ZIPLA</b>
@@ -385,10 +336,28 @@
 
 <script>
 // ============================================================
-// 1. PAINTED BACKGROUNDS LOADER (Safe fallback if loading)
+// 1. PRELOAD ALL HAND-PAINTED SPINE-2D MODULAR SPRITES & BACKGROUNDS
 // ============================================================
-const bgSanctuary = new Image(); bgSanctuary.src = 'assets/bg_sanctuary.webp';
-const bgArena = new Image(); bgArena.src = 'assets/bg_arena.webp';
+const IMG = {};
+const ASSET_LIST = [
+  'bg_sanctuary', 'bg_arena',
+  // True Modular 3-Piece Painted Rigs (Legs + Torso + Independent 180-deg Swinging Weapon Arm!)
+  'ronin_legs', 'ronin_torso', 'ronin_arm',
+  'axeman_legs', 'axeman_torso', 'axeman_arm',
+  // Waist-Articulated Painted Rigs (Legs + Pivoting Torso + Multi-Pose Boss)
+  'swordsman_legs', 'swordsman_torso',
+  'spearman_legs', 'spearman_torso',
+  'reaper_legs', 'reaper_torso',
+  'iron_jailer_legs', 'iron_jailer_torso',
+  'boss_idle_legs', 'boss_idle_torso',
+  'boss_windup_legs', 'boss_windup_torso',
+  'boss_strike_legs', 'boss_strike_torso'
+];
+for (const key of ASSET_LIST) {
+  const im = new Image();
+  im.src = `assets/${key}.webp`;
+  IMG[key] = im;
+}
 
 // ============================================================
 // 2. WEB AUDIO DARK-FANTASY SFX ENGINE
@@ -439,7 +408,7 @@ const SFX = {
     playTone(3600, 2750, 0.18, 'sine', 0.16);
     playNoise(0.12, 4400, 0.30);
   },
-  block() { playTone(430, 175, 0.15, 'sawtooth', 0.24); playNoise(0.09, 1400, 0.24); },
+  block() { playTone(420, 170, 0.15, 'sawtooth', 0.24); playNoise(0.10, 1350, 0.25); },
   slash(heavy = false) {
     playNoise(heavy ? 0.20 : 0.12, heavy ? 1150 : 2500, heavy ? 0.32 : 0.22);
     playTone(heavy ? 310 : 640, heavy ? 85 : 190, heavy ? 0.18 : 0.10, 'sawtooth', 0.15);
@@ -453,7 +422,7 @@ const SFX = {
 };
 
 // ============================================================
-// 3. PERSISTENCE, RELICS & CHAPTER 1 (WRATH) DATA
+// 3. PERSISTENCE, RELICS & CHAPTER 1 (WRATH) ROSTER
 // ============================================================
 const SAVE_KEY = 'seven_embers_25d_save_v1';
 function loadSave() {
@@ -474,11 +443,16 @@ const RELICS = [
   { id: 'r_echo', name: 'Öfke Yankısı', desc: 'Deflect sonrası karşı vuruş +%25 güçlenir.', stat: 'deflectCounter', val: 0.25 }
 ];
 
+// Modular rig specs:
+// - Ronin & Axeman have TRUE independent rotating painted weapon arms (`armKey`)!
+// - Boss has 3 full multi-pose painted torso+legs pairs (`boss_idle`, `boss_windup`, `boss_strike`)!
+// - Swordsman, Spearman, Reaper, Iron Jailer have waist-pivoting painted torso+legs + blade tip trackers!
 const ENEMY_DB = {
   swordsman: {
     id: 'swordsman', name: 'Kızıl Kılıççı', quote: 'Çeliğin ısınmadan düşersen, küle dönersin.',
-    style: 'swordsman', scale: 1.0,
-    armor: '#251a22', trim: '#9c2824', accent: '#ff7033', eye: '#ff9638', weapon: 'katana',
+    scale: 1.0, rigMode: 'waist', baseKey: 'swordsman', facingNative: -1,
+    bodyW: 260, bodyH: 420, wy: 235, ly0: 217,
+    tipLocal: { x: -108, y: -355 }, baseLocal: { x: -18, y: -235 },
     phases: [{
       hp: 110, posture: 70, decay: 4.5,
       chains: [
@@ -496,8 +470,9 @@ const ENEMY_DB = {
   },
   spearman: {
     id: 'spearman', name: 'Kor Mızrakçı', quote: 'Mesafeyi koruyan kazanır — mızrağımdan yana kaç!',
-    style: 'spearman', scale: 1.02,
-    armor: '#2d201c', trim: '#8a3420', accent: '#ff8a2e', eye: '#ffaa44', weapon: 'spear',
+    scale: 0.96, rigMode: 'waist', baseKey: 'spearman', facingNative: -1,
+    bodyW: 623, bodyH: 420, wy: 244, ly0: 226,
+    tipLocal: { x: -285, y: -245 }, baseLocal: { x: -115, y: -225 },
     phases: [{
       hp: 105, posture: 70, decay: 4.5,
       chains: [
@@ -515,8 +490,9 @@ const ENEMY_DB = {
   },
   reaper: {
     id: 'reaper', name: 'Kül Orakçısı', quote: 'Ayakların yerden kesilmezse orağım seni biçer!',
-    style: 'reaper', scale: 1.04,
-    armor: '#19171e', trim: '#4b3b42', accent: '#ff3438', eye: '#ff2f36', weapon: 'scythe',
+    scale: 1.04, rigMode: 'waist', baseKey: 'reaper', facingNative: -1,
+    bodyW: 339, bodyH: 420, wy: 235, ly0: 217,
+    tipLocal: { x: -145, y: -78 }, baseLocal: { x: -55, y: -155 },
     phases: [{
       hp: 115, posture: 75, decay: 4.5,
       chains: [
@@ -533,8 +509,11 @@ const ENEMY_DB = {
   },
   axeman: {
     id: 'axeman', name: 'Kül Baltacı', quote: 'Ağır balta indiği yeri yarar — geri kaç!',
-    style: 'axeman', scale: 1.15,
-    armor: '#28252b', trim: '#604538', accent: '#ff8a24', eye: '#ff8628', weapon: 'axe',
+    scale: 1.12, rigMode: 'modular', baseKey: 'axeman', facingNative: 1,
+    bodyW: 331, bodyH: 420, wy: 244, ly0: 226,
+    shoulderX: 22, shoulderY: -128, // Relative to waist pivot (center-x, wy) in native +X facing
+    armPivotX: 98, armPivotY: 54, armW: 409, armH: 266,
+    armTipX: 375, armTipY: 165, armBaseX: 210, armBaseY: 165,
     phases: [{
       hp: 145, posture: 85, decay: 4.0,
       chains: [
@@ -551,8 +530,10 @@ const ENEMY_DB = {
   },
   iron_jailer: {
     id: 'iron_jailer', name: 'Demir Gardiyan', quote: 'Zincirleri geçemeyen, Öfke\'nin karşısına çıkamaz!',
-    style: 'iron_jailer', scale: 1.24, isMiniBoss: true,
-    armor: '#242129', trim: '#7a331d', accent: '#ff6620', eye: '#ff9022', weapon: 'cleaver',
+    scale: 1.16, rigMode: 'waist', baseKey: 'iron_jailer', facingNative: -1,
+    bodyW: 338, bodyH: 420, wy: 244, ly0: 226,
+    tipLocal: { x: -158, y: -195 }, baseLocal: { x: -62, y: -175 },
+    isMiniBoss: true,
     phases: [{
       hp: 260, posture: 115, decay: 5.5,
       chains: [
@@ -573,8 +554,10 @@ const ENEMY_DB = {
   },
   boss_wrath: {
     id: 'boss_wrath', name: 'ÖFKE — Zincir Kıran Kızıl Oni', quote: 'Yedi Ocak\'ın ilk mührü kanla kırılır!',
-    style: 'boss_wrath', scale: 1.34, isMainBoss: true,
-    armor: '#361318', trim: '#b8251e', accent: '#ff521c', eye: '#ffbc38', weapon: 'odachi',
+    scale: 1.24, rigMode: 'multipose', baseKey: 'boss_idle', facingNative: -1,
+    bodyW: 355, bodyH: 420, wy: 235, ly0: 217,
+    tipLocal: { x: -165, y: -120 }, baseLocal: { x: -42, y: -175 },
+    isMainBoss: true,
     phases: [
       {
         hp: 300, posture: 125, decay: 5.5,
@@ -608,581 +591,168 @@ const ENEMY_DB = {
   }
 };
 
+const RONIN_SPEC = {
+  rigMode: 'modular', baseKey: 'ronin', facingNative: 1,
+  bodyW: 312, bodyH: 420, wy: 244, ly0: 226,
+  shoulderX: -8, shoulderY: -116, // Right into Ronin's empty shoulder sleeve socket!
+  armPivotX: 38, armPivotY: 28, armW: 329, armH: 177,
+  armTipX: 322, armTipY: 124, armBaseX: 124, armBaseY: 162
+};
+
 // ============================================================
-// 4. 14-BONE ARTICULATED SKELETAL FIGHTER & WEAPON TRAIL ENGINE
+// 4. SPINE-2D PAINTED CUTOUT RENDERER (Zero shadowBlur — 60 FPS!)
 // ============================================================
 function lerp(a, b, t) { return a + (b - a) * t; }
 function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 function easeOutCubic(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
 
-function createRigState() {
+function createSpineState() {
   return {
-    hipY: 0, torsoLean: 0.08, headTilt: 0,
-    lThigh: -0.35, lKnee: 0.48, rThigh: 0.38, rKnee: 0.25,
-    lUpper: 0.45, lFore: -0.75,
-    rUpper: -0.35, rFore: -0.85, weaponAng: -0.55,
-    trail: [], // [{bx, by, tx, ty, age, color, glow}]
-    scarf: Array.from({ length: 6 }, () => ({ x: 0, y: 0, init: false })),
+    crouch: 0,      // Vertical leg compression (px in 420-space)
+    legsLean: 0,    // Footwork lean angle
+    torsoRot: 0,    // Waist rotation angle (rad)
+    armRot: -0.45,  // Modular painted weapon-arm angle (rad)
+    armOffX: 0, armOffY: 0,
+    scaleX: 1, scaleY: 1,
+    poseKey: null,
+    trail: [],
     weaponTip: { x: 0, y: 0 }, weaponBase: { x: 0, y: 0 }
   };
 }
 
-function getTargetPose(kind, sub, p, swingSide) {
-  // All angles are in local space facing RIGHT (+X); flipped by ctx.scale(-1, 1) for enemies!
-  // 0 rad = straight down (+Y), negative = forward/up (+X,-Y), positive = back (-X,+Y)
-  switch (kind) {
-    case 'idle': {
-      const b = Math.sin(p * 3.4);
-      return {
-        hipY: b * 2.5, torsoLean: 0.10 + b * 0.03, headTilt: -0.05,
-        lThigh: -0.36, lKnee: 0.48, rThigh: 0.38, rKnee: 0.26,
-        lUpper: 0.42 + b * 0.04, lFore: -0.88,
-        rUpper: -0.25 + b * 0.05, rFore: -0.95, weaponAng: -1.15 + b * 0.05
-      };
-    }
-    case 'deflect':
-      return {
-        hipY: 8, torsoLean: 0.16, headTilt: -0.08,
-        lThigh: -0.48, lKnee: 0.65, rThigh: 0.46, rKnee: 0.32,
-        lUpper: -0.68, lFore: -1.15,
-        rUpper: -0.95, rFore: -0.72, weaponAng: -1.48 // Crisp vertical-diagonal steel wall across chest!
-      };
-    case 'block':
-      return {
-        hipY: 11, torsoLean: 0.08, headTilt: -0.04,
-        lThigh: -0.45, lKnee: 0.62, rThigh: 0.42, rKnee: 0.35,
-        lUpper: -0.58, lFore: -1.05,
-        rUpper: -0.82, rFore: -0.78, weaponAng: -1.35
-      };
-    case 'player_slash': {
-      const s = easeOutCubic(p);
-      if (swingSide > 0) {
-        return {
-          hipY: 10, torsoLean: 0.38 * s, headTilt: -0.15,
-          lThigh: -0.62, lKnee: 0.72, rThigh: 0.56, rKnee: 0.24,
-          lUpper: 0.55, lFore: -0.40,
-          rUpper: lerp(-2.35, -0.35, s), rFore: lerp(-0.55, -0.18, s), weaponAng: lerp(-1.35, 0.45, s)
-        };
-      }
-      return {
-        hipY: 12, torsoLean: 0.32 * s, headTilt: -0.12,
-        lThigh: -0.56, lKnee: 0.66, rThigh: 0.52, rKnee: 0.28,
-        lUpper: 0.45, lFore: -0.50,
-        rUpper: lerp(0.55, -1.75, s), rFore: lerp(-0.30, -0.45, s), weaponAng: lerp(0.65, -1.15, s)
-      };
-    }
-    case 'windup': {
-      const w = easeOutCubic(p);
-      if (sub === 'Sweep_Jump') {
-        // Deep low crouch, weapon pulled way back at ankle height!
-        return {
-          hipY: 28 * w, torsoLean: 0.42 * w, headTilt: -0.25 * w,
-          lThigh: -0.78 * w, lKnee: 1.05 * w, rThigh: 0.72 * w, rKnee: 0.55 * w,
-          lUpper: -0.45 * w, lFore: -0.55 * w,
-          rUpper: 1.05 * w, rFore: 0.25 * w, weaponAng: 0.85 * w
-        };
-      }
-      if (sub === 'Thrust_Sidestep') {
-        // Coiled horizontal spear/blade aimed straight at chest!
-        return {
-          hipY: 14 * w, torsoLean: 0.22 * w, headTilt: -0.10 * w,
-          lThigh: -0.58 * w, lKnee: 0.75 * w, rThigh: 0.62 * w, rKnee: 0.35 * w,
-          lUpper: -0.85 * w, lFore: -0.45 * w,
-          rUpper: 0.78 * w, rFore: -1.45 * w, weaponAng: -0.92 * w
-        };
-      }
-      if (sub === 'Heavy_Backstep') {
-        // Towering two-handed overhead lift!
-        return {
-          hipY: -8 * w, torsoLean: -0.24 * w, headTilt: 0.14 * w,
-          lThigh: -0.32, lKnee: 0.42, rThigh: 0.48, rKnee: 0.25,
-          lUpper: -2.45 * w, lFore: -0.42 * w,
-          rUpper: -2.65 * w, rFore: -0.45 * w, weaponAng: -0.85 * w
-        };
-      }
-      // Normal deflectable high katana coil behind shoulder!
-      return {
-        hipY: 6 * w, torsoLean: -0.14 * w, headTilt: 0.08 * w,
-        lThigh: -0.44, lKnee: 0.56, rThigh: 0.46, rKnee: 0.30,
-        lUpper: -1.65 * w, lFore: -0.85 * w,
-        rUpper: -2.35 * w, rFore: -0.75 * w, weaponAng: -0.95 * w
-      };
-    }
-    case 'strike': {
-      const s = easeOutCubic(p);
-      if (sub === 'Sweep_Jump') {
-        return {
-          hipY: 24, torsoLean: 0.48, headTilt: -0.22,
-          lThigh: -0.72, lKnee: 0.90, rThigh: 0.68, rKnee: 0.40,
-          lUpper: 0.65, lFore: -0.40,
-          rUpper: lerp(0.95, -0.85, s), rFore: lerp(0.20, -0.12, s), weaponAng: lerp(0.75, 0.35, s)
-        };
-      }
-      if (sub === 'Thrust_Sidestep') {
-        return {
-          hipY: 16, torsoLean: 0.44, headTilt: -0.18,
-          lThigh: -0.76, lKnee: 0.85, rThigh: 0.78, rKnee: 0.22,
-          lUpper: 0.52, lFore: -0.45,
-          rUpper: lerp(0.55, -1.42, s), rFore: lerp(-1.2, -0.08, s), weaponAng: -0.08
-        };
-      }
-      if (sub === 'Heavy_Backstep') {
-        return {
-          hipY: 22 * s, torsoLean: 0.52 * s, headTilt: -0.20,
-          lThigh: -0.68, lKnee: 0.85, rThigh: 0.65, rKnee: 0.35,
-          lUpper: lerp(-2.3, -0.45, s), lFore: lerp(-0.4, -0.15, s),
-          rUpper: lerp(-2.5, -0.35, s), rFore: lerp(-0.45, -0.10, s), weaponAng: lerp(-0.85, 0.52, s)
-        };
-      }
-      // Crisp 175° overhead-to-low katana cleave!
-      return {
-        hipY: 14, torsoLean: 0.40 * s, headTilt: -0.16,
-        lThigh: -0.64, lKnee: 0.76, rThigh: 0.62, rKnee: 0.25,
-        lUpper: 0.45, lFore: -0.65,
-        rUpper: lerp(-2.35, -0.25, s), rFore: lerp(-0.75, -0.12, s), weaponAng: lerp(-0.95, 0.55, s)
-      };
-    }
-    case 'dodge_Up':
-      return {
-        hipY: -10, torsoLean: 0.35, headTilt: -0.15,
-        lThigh: -1.15, lKnee: 1.55, rThigh: -0.55, rKnee: 1.35,
-        lUpper: -1.25, lFore: -0.65, rUpper: 0.65, rFore: -0.45, weaponAng: 0.35
-      };
-    case 'dodge_Down':
-      return {
-        hipY: 18, torsoLean: -0.28, headTilt: 0.16,
-        lThigh: -0.75, lKnee: 0.92, rThigh: 0.58, rKnee: 0.42,
-        lUpper: -0.65, lFore: -0.85, rUpper: 0.55, rFore: -0.65, weaponAng: -0.45
-      };
-    case 'dodge_Side':
-      return {
-        hipY: 16, torsoLean: 0.38, headTilt: -0.20,
-        lThigh: -0.65, lKnee: 0.85, rThigh: 0.68, rKnee: 0.40,
-        lUpper: 0.72, lFore: -0.55, rUpper: -0.55, rFore: -0.95, weaponAng: -0.85
-      };
-    case 'staggered':
-      return {
-        hipY: 42, torsoLean: 0.58, headTilt: 0.42,
-        lThigh: -1.05, lKnee: 1.65, rThigh: 0.85, rKnee: 1.25,
-        lUpper: 0.35, lFore: -0.35, rUpper: 0.55, rFore: -0.25, weaponAng: 0.75
-      };
-    case 'hurt':
-      return {
-        hipY: 6, torsoLean: -0.34, headTilt: -0.28,
-        lThigh: -0.32, lKnee: 0.45, rThigh: 0.42, rKnee: 0.32,
-        lUpper: 0.75, lFore: -0.55, rUpper: -1.05, rFore: -0.45, weaponAng: -0.95
-      };
-    case 'flask':
-      return {
-        hipY: 6, torsoLean: -0.10, headTilt: -0.22,
-        lThigh: -0.34, lKnee: 0.46, rThigh: 0.36, rKnee: 0.28,
-        lUpper: -1.55, lFore: -1.35, rUpper: 0.28, rFore: -0.55, weaponAng: 0.35
-      };
-    case 'dead':
-      return {
-        hipY: 74, torsoLean: -1.35, headTilt: -0.35,
-        lThigh: -0.25, lKnee: 0.35, rThigh: 0.22, rKnee: 0.25,
-        lUpper: -1.2, lFore: -0.4, rUpper: -0.8, rFore: -0.3, weaponAng: 0.4
-      };
-    default:
-      return getTargetPose('idle', '', p, 1);
-  }
-}
+function drawPaintedSpineFighter(ctx, opts) {
+  const { spec, spine, x, y, facing, scale, hitFlash, isDeflecting, isStaggered, isPhase2, isPerilous, time, recordTrail, trailColor, trailGlow, alpha = 1 } = opts;
 
-function blendRig(rig, target, rate) {
-  const k = clamp(rate, 0, 1);
-  for (const key of ['hipY','torsoLean','headTilt','lThigh','lKnee','rThigh','rKnee','lUpper','lFore','rUpper','rFore','weaponAng']) {
-    rig[key] = lerp(rig[key], target[key], k);
-  }
-}
+  const s = scale * 0.56; // 420px art normalized smoothly to ~235px base hero height on screen
+  const flip = facing * spec.facingNative; // +1 if art already faces target direction, -1 to mirror cleanly
 
-function drawLimb(ctx, x1, y1, x2, y2, w1, w2, fill, stroke, rim = null) {
-  const ang = Math.atan2(y2 - y1, x2 - x1);
-  const perp = ang + Math.PI * 0.5;
-  ctx.beginPath();
-  ctx.moveTo(x1 + Math.cos(perp) * w1, y1 + Math.sin(perp) * w1);
-  ctx.lineTo(x2 + Math.cos(perp) * w2, y2 + Math.sin(perp) * w2);
-  ctx.lineTo(x2 - Math.cos(perp) * w2, y2 - Math.sin(perp) * w2);
-  ctx.lineTo(x1 - Math.cos(perp) * w1, y1 - Math.sin(perp) * w1);
-  ctx.closePath();
-  ctx.fillStyle = fill; ctx.fill();
-  ctx.strokeStyle = stroke; ctx.lineWidth = 2.2; ctx.stroke();
-  if (rim) {
+  // Ground shadow + stance ring (ZERO shadowBlur!)
+  if (alpha > 0.7) {
+    ctx.save();
     ctx.beginPath();
-    ctx.moveTo(x1 + Math.cos(perp) * (w1 * 0.72), y1 + Math.sin(perp) * (w1 * 0.72));
-    ctx.lineTo(x2 + Math.cos(perp) * (w2 * 0.72), y2 + Math.sin(perp) * (w2 * 0.72));
-    ctx.strokeStyle = rim; ctx.lineWidth = 1.6; ctx.stroke();
-  }
-}
+    ctx.ellipse(x, y + 4, 72 * s, 18 * s, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,0,0,0.62)'; ctx.fill();
 
-function drawWeapon(ctx, type, bx, by, ang, scale, accent, isGlowing, glowColor) {
-  const cos = Math.cos(ang), sin = Math.sin(ang);
-  let length = 115 * scale;
-  ctx.save();
-  ctx.translate(bx, by);
-  ctx.rotate(ang);
-
-  if (isGlowing) {
-    ctx.shadowColor = glowColor;
-    ctx.shadowBlur = 18;
-  }
-
-  if (type === 'katana') {
-    // Hilt
-    ctx.fillStyle = '#3a1418'; ctx.fillRect(-24 * scale, -3.5 * scale, 24 * scale, 7 * scale);
-    // Tsuba guard
-    ctx.fillStyle = '#d4a34a'; ctx.fillRect(-2 * scale, -11 * scale, 5 * scale, 22 * scale);
-    // Curved steel blade
-    ctx.beginPath();
-    ctx.moveTo(3 * scale, -4 * scale);
-    ctx.quadraticCurveTo(64 * scale, -9 * scale, 118 * scale, -3 * scale);
-    ctx.lineTo(108 * scale, 4 * scale);
-    ctx.quadraticCurveTo(60 * scale, 0, 3 * scale, 3.5 * scale);
-    ctx.closePath();
-    const grad = ctx.createLinearGradient(0, 0, 118 * scale, 0);
-    grad.addColorStop(0, '#c6d4e4'); grad.addColorStop(0.65, '#f4f8ff'); grad.addColorStop(1, isGlowing ? glowColor : '#ffffff');
-    ctx.fillStyle = grad; ctx.fill();
-    ctx.strokeStyle = '#12131a'; ctx.lineWidth = 1.8; ctx.stroke();
-    // Bright edge highlight
-    ctx.beginPath();
-    ctx.moveTo(6 * scale, -3.2 * scale);
-    ctx.quadraticCurveTo(64 * scale, -8.2 * scale, 116 * scale, -2.5 * scale);
-    ctx.strokeStyle = isGlowing ? glowColor : '#ffffff'; ctx.lineWidth = 2.2; ctx.stroke();
-    length = 118 * scale;
-  } else if (type === 'spear') {
-    // Long yari shaft
-    ctx.fillStyle = '#3d281f'; ctx.fillRect(-52 * scale, -3.5 * scale, 152 * scale, 7 * scale);
-    ctx.strokeStyle = '#0e0b10'; ctx.lineWidth = 1.8; ctx.strokeRect(-52 * scale, -3.5 * scale, 152 * scale, 7 * scale);
-    // Crimson tassel
-    ctx.fillStyle = '#c8241e'; ctx.fillRect(88 * scale, -9 * scale, 12 * scale, 18 * scale);
-    // Blazing ember spearhead
-    ctx.beginPath();
-    ctx.moveTo(98 * scale, -10 * scale);
-    ctx.lineTo(154 * scale, 0);
-    ctx.lineTo(98 * scale, 10 * scale);
-    ctx.lineTo(108 * scale, 0);
-    ctx.closePath();
-    ctx.fillStyle = isGlowing ? glowColor : '#ff8c38'; ctx.fill();
-    ctx.strokeStyle = '#fff0c8'; ctx.lineWidth = 2; ctx.stroke();
-    length = 154 * scale;
-  } else if (type === 'scythe') {
-    ctx.fillStyle = '#2d2326'; ctx.fillRect(-42 * scale, -4 * scale, 154 * scale, 8 * scale);
-    // Huge curved crescent blade
-    ctx.beginPath();
-    ctx.moveTo(104 * scale, -4 * scale);
-    ctx.quadraticCurveTo(132 * scale, 34 * scale, 92 * scale, 82 * scale);
-    ctx.quadraticCurveTo(108 * scale, 34 * scale, 84 * scale, 6 * scale);
-    ctx.closePath();
-    ctx.fillStyle = isGlowing ? glowColor : '#d93232'; ctx.fill();
-    ctx.strokeStyle = '#ffd2b8'; ctx.lineWidth = 2.2; ctx.stroke();
-    length = 128 * scale;
-  } else if (type === 'axe') {
-    ctx.fillStyle = '#332520'; ctx.fillRect(-35 * scale, -5 * scale, 145 * scale, 10 * scale);
-    // Double molten greataxe head
-    ctx.beginPath();
-    ctx.moveTo(74 * scale, -14 * scale);
-    ctx.quadraticCurveTo(114 * scale, -48 * scale, 128 * scale, -22 * scale);
-    ctx.quadraticCurveTo(136 * scale, 0, 128 * scale, 22 * scale);
-    ctx.quadraticCurveTo(114 * scale, 48 * scale, 74 * scale, 14 * scale);
-    ctx.closePath();
-    ctx.fillStyle = '#3c3238'; ctx.fill();
-    ctx.strokeStyle = isGlowing ? glowColor : '#ff7b24'; ctx.lineWidth = 3.5; ctx.stroke();
-    length = 132 * scale;
-  } else if (type === 'cleaver') {
-    ctx.fillStyle = '#2c2224'; ctx.fillRect(-30 * scale, -5 * scale, 45 * scale, 10 * scale);
-    ctx.beginPath();
-    ctx.moveTo(12 * scale, -14 * scale);
-    ctx.lineTo(132 * scale, -24 * scale);
-    ctx.lineTo(142 * scale, 14 * scale);
-    ctx.lineTo(12 * scale, 12 * scale);
-    ctx.closePath();
-    ctx.fillStyle = '#3a343b'; ctx.fill();
-    ctx.strokeStyle = isGlowing ? glowColor : '#ff6822'; ctx.lineWidth = 3.2; ctx.stroke();
-    length = 140 * scale;
-  } else if (type === 'odachi') {
-    // Colossal Boss Flaming Cracked Odachi!
-    ctx.fillStyle = '#381518'; ctx.fillRect(-34 * scale, -5 * scale, 34 * scale, 10 * scale);
-    ctx.fillStyle = '#e2a83c'; ctx.fillRect(-2 * scale, -16 * scale, 7 * scale, 32 * scale);
-    ctx.beginPath();
-    ctx.moveTo(5 * scale, -8 * scale);
-    ctx.quadraticCurveTo(88 * scale, -18 * scale, 166 * scale, -4 * scale);
-    ctx.lineTo(148 * scale, 11 * scale);
-    ctx.quadraticCurveTo(82 * scale, 4 * scale, 5 * scale, 7 * scale);
-    ctx.closePath();
-    const g = ctx.createLinearGradient(0, 0, 166 * scale, 0);
-    g.addColorStop(0, '#3a1a1d'); g.addColorStop(0.55, '#c92e1b'); g.addColorStop(1, '#ffcf48');
-    ctx.fillStyle = g; ctx.fill();
-    ctx.strokeStyle = '#ffae38'; ctx.lineWidth = 2.8; ctx.stroke();
-    length = 166 * scale;
-  }
-
-  ctx.restore();
-  return {
-    tipX: bx + cos * length,
-    tipY: by + sin * length,
-    baseX: bx + cos * (length * 0.22),
-    baseY: by + sin * (length * 0.22)
-  };
-}
-
-function drawFighterSkeleton(ctx, cfg) {
-  const { x, y, facing, scale, rig, style, armor, trim, accent, eye, weapon, hitFlash, isPhase2, isPerilousWindup, isDeflecting, isStaggered, time, recordTrail, trailColor, trailGlow } = cfg;
-
-  const s = scale;
-  const hipX = 0;
-  const hipY = -88 * s + rig.hipY * s;
-
-  // Spine & shoulders
-  const torsoLen = 62 * s;
-  const shX = hipX + Math.sin(rig.torsoLean) * torsoLen;
-  const shY = hipY - Math.cos(rig.torsoLean) * torsoLen;
-
-  // Head
-  const headX = shX + Math.sin(rig.torsoLean + rig.headTilt) * (20 * s);
-  const headY = shY - Math.cos(rig.torsoLean + rig.headTilt) * (20 * s);
-
-  // Legs (back leg = R, front leg = L)
-  const thighLen = 46 * s, shinLen = 46 * s;
-  const lKneeX = hipX - Math.sin(rig.lThigh) * thighLen;
-  const lKneeY = hipY + Math.cos(rig.lThigh) * thighLen;
-  const lFootX = lKneeX - Math.sin(rig.lThigh + rig.lKnee) * shinLen;
-  const lFootY = lKneeY + Math.cos(rig.lThigh + rig.lKnee) * shinLen;
-
-  const rKneeX = hipX - Math.sin(rig.rThigh) * thighLen;
-  const rKneeY = hipY + Math.cos(rig.rThigh) * thighLen;
-  const rFootX = rKneeX - Math.sin(rig.rThigh + rig.rKnee) * shinLen;
-  const rFootY = rKneeY + Math.cos(rig.rThigh + rig.rKnee) * shinLen;
-
-  // Arms
-  const uArm = 36 * s, fArm = 36 * s;
-  const lElbX = shX - Math.sin(rig.lUpper) * uArm;
-  const lElbY = shY + Math.cos(rig.lUpper) * uArm;
-  const lHndX = lElbX - Math.sin(rig.lUpper + rig.lFore) * fArm;
-  const lHndY = lElbY + Math.cos(rig.lUpper + rig.lFore) * fArm;
-
-  const rElbX = shX - Math.sin(rig.rUpper) * uArm;
-  const rElbY = shY + Math.cos(rig.rUpper) * uArm;
-  const rHndX = rElbX - Math.sin(rig.rUpper + rig.rFore) * fArm;
-  const rHndY = rElbY + Math.cos(rig.rUpper + rig.rFore) * fArm;
-
-  // Update flowing Verlet physics scarf / cloak / chains in WORLD space
-  const neckWorldX = x + shX * facing;
-  const neckWorldY = y + shY;
-  for (let i = 0; i < rig.scarf.length; i++) {
-    const pt = rig.scarf[i];
-    if (!pt.init) {
-      pt.x = neckWorldX - facing * i * 16 * s;
-      pt.y = neckWorldY + i * 4 * s;
-      pt.init = true;
-    }
-    if (i === 0) {
-      pt.x = neckWorldX - facing * 8 * s;
-      pt.y = neckWorldY + 4 * s;
+    if (isStaggered) {
+      ctx.beginPath();
+      ctx.ellipse(x, y + 4, (86 + Math.sin(time * 12) * 8) * s, 21 * s, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = '#ffe04a'; ctx.lineWidth = 3.5; ctx.stroke();
+    } else if (isPhase2) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.beginPath();
+      ctx.ellipse(x, y + 4, (96 + Math.sin(time * 11) * 7) * s, 23 * s, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 65, 24, 0.85)'; ctx.lineWidth = 5; ctx.stroke();
     } else {
-      const prev = rig.scarf[i - 1];
-      const windX = -facing * (1.8 + Math.sin(time * 5.2 + i * 0.9) * 0.9);
-      const windY = 0.55 + Math.cos(time * 4.1 + i) * 0.45;
-      pt.x += windX; pt.y += windY;
-      const dx = pt.x - prev.x, dy = pt.y - prev.y;
-      const d = Math.hypot(dx, dy) || 1;
-      const seg = 16 * s;
-      pt.x = prev.x + (dx / d) * seg;
-      pt.y = prev.y + (dy / d) * seg;
+      ctx.beginPath();
+      ctx.ellipse(x, y + 4, 76 * s, 18 * s, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = spec === RONIN_SPEC ? 'rgba(85, 215, 255, 0.45)' : 'rgba(255, 72, 48, 0.42)';
+      ctx.lineWidth = 2; ctx.stroke();
     }
+    ctx.restore();
   }
 
-  // Ground shadow + stance aura ring
+  const activeKey = spine.poseKey || spec.baseKey;
+  const legsImg = IMG[activeKey + '_legs'];
+  const torsoImg = IMG[activeKey + '_torso'];
+  const armImg = spec.rigMode === 'modular' ? IMG[spec.baseKey + '_arm'] : null;
+
   ctx.save();
-  ctx.beginPath();
-  ctx.ellipse(x, y + 4, 58 * s, 14 * s, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(0,0,0,0.68)'; ctx.fill();
-
-  if (isStaggered) {
-    ctx.beginPath();
-    ctx.ellipse(x, y + 4, (74 + Math.sin(time * 12) * 8) * s, 18 * s, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = '#ffe04a'; ctx.lineWidth = 3.5; ctx.stroke();
-  } else if (isPhase2) {
-    ctx.beginPath();
-    ctx.ellipse(x, y + 4, (82 + Math.sin(time * 10) * 6) * s, 20 * s, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = '#ff3818'; ctx.lineWidth = 4; ctx.stroke();
-  } else {
-    ctx.beginPath();
-    ctx.ellipse(x, y + 4, 66 * s, 15 * s, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = style === 'ronin' ? 'rgba(90, 215, 255, 0.55)' : 'rgba(255, 72, 48, 0.50)';
-    ctx.lineWidth = 2; ctx.stroke();
-  }
-
-  // Draw flowing scarf / cloak behind body in world coords
-  if (style === 'ronin' || style === 'swordsman' || style === 'reaper' || style === 'boss_wrath') {
-    ctx.beginPath();
-    ctx.moveTo(rig.scarf[0].x, rig.scarf[0].y);
-    for (let i = 1; i < rig.scarf.length; i++) ctx.lineTo(rig.scarf[i].x, rig.scarf[i].y);
-    ctx.strokeStyle = style === 'ronin' ? '#c8201e' : (style === 'boss_wrath' ? '#8c8a96' : '#1b1721');
-    ctx.lineWidth = (style === 'boss_wrath' ? 7 : 15) * s;
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    if (style === 'boss_wrath') ctx.setLineDash([8 * s, 5 * s]); // Broken chains!
-    ctx.stroke();
-    ctx.setLineDash([]);
-    if (style === 'ronin') {
-      ctx.strokeStyle = '#ff6b35'; ctx.lineWidth = 3 * s; ctx.stroke();
-    }
-  }
-  ctx.restore();
-
-  // Draw articulated body in local facing space
-  ctx.save();
+  ctx.globalAlpha = alpha;
   ctx.translate(x, y);
-  ctx.scale(facing, 1);
+  ctx.scale(flip * s * spine.scaleX, s * spine.scaleY);
 
-  const ink = '#09080d';
-  const rimCol = hitFlash ? '#ffffff' : (isDeflecting ? '#7eeeff' : (isPerilousWindup ? '#ff4232' : 'rgba(255, 168, 92, 0.52)'));
-  const bodyFill = hitFlash ? '#ffffff' : armor;
-  const trimFill = hitFlash ? '#ffe0d4' : trim;
+  const halfW = spec.bodyW * 0.5;
+  const legH = spec.bodyH - spec.ly0;
+  const waistFromBottom = spec.bodyH - spec.wy;
 
-  if (isPhase2) {
-    ctx.shadowColor = '#ff3814';
-    ctx.shadowBlur = 24;
-  } else if (isDeflecting) {
-    ctx.shadowColor = '#5ce6ff';
-    ctx.shadowBlur = 18;
-  } else if (isPerilousWindup) {
-    ctx.shadowColor = '#ff2018';
-    ctx.shadowBlur = 22;
-  }
-
-  // 1. Back leg (Right)
-  drawLimb(ctx, hipX + 4 * s, hipY, rKneeX, rKneeY, 13 * s, 10 * s, '#121018', ink);
-  drawLimb(ctx, rKneeX, rKneeY, rFootX, rFootY, 9.5 * s, 7 * s, trimFill, ink);
-
-  // 2. Back arm (Left offhand)
-  drawLimb(ctx, shX, shY, lElbX, lElbY, 10 * s, 8 * s, '#15131d', ink);
-  drawLimb(ctx, lElbX, lElbY, lHndX, lHndY, 8 * s, 6.5 * s, trimFill, ink);
-
-  // 3. Front leg (Left)
-  drawLimb(ctx, hipX - 4 * s, hipY, lKneeX, lKneeY, 14 * s, 10.5 * s, bodyFill, ink, rimCol);
-  drawLimb(ctx, lKneeX, lKneeY, lFootX, lFootY, 10 * s, 7.5 * s, trimFill, ink, rimCol);
-
-  // 4. Torso Cuirass + Tattered Waist Hakama
-  drawLimb(ctx, hipX, hipY + 8 * s, shX, shY - 4 * s, 19 * s, 23 * s, bodyFill, ink, rimCol);
-  // Waist sash / belt
-  ctx.fillStyle = style === 'ronin' ? '#b8201c' : trimFill;
-  ctx.beginPath();
-  ctx.ellipse(hipX, hipY, 21 * s, 8 * s, rig.torsoLean, 0, Math.PI * 2);
-  ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
-
-  // Glowing Lava Chest Cracks / Chains on Boss & Mini-Boss
-  if (style === 'boss_wrath' || style === 'iron_jailer') {
-    ctx.strokeStyle = accent; ctx.lineWidth = 3 * s;
-    ctx.beginPath();
-    ctx.moveTo(shX - 4 * s, shY + 12 * s); ctx.lineTo(hipX + 8 * s, hipY - 12 * s);
-    ctx.moveTo(shX + 10 * s, shY + 16 * s); ctx.lineTo(hipX - 6 * s, hipY - 18 * s);
-    ctx.stroke();
-  }
-
-  // Shoulder Pauldron
-  ctx.fillStyle = trimFill;
-  ctx.beginPath();
-  ctx.ellipse(shX - 2 * s, shY + 2 * s, 17 * s, 12 * s, -0.3, 0, Math.PI * 2);
-  ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.stroke();
-
-  // 5. Head & Signature Silhouette (Kasa Hat / Kabuto / Jingasa / Hood / Iron Cage / Oni Horns)
+  // 1. LOWER BODY (LEGS) — anchored firmly to ground floor, squashes/tilts on crouch & footwork
+  const legScaleY = clamp(1 - spine.crouch / 180, 0.72, 1.12);
   ctx.save();
-  ctx.translate(headX, headY);
-  ctx.rotate(rig.torsoLean + rig.headTilt);
-
-  // Base head
-  ctx.fillStyle = style === 'boss_wrath' ? '#8f1b1c' : '#16141d';
-  ctx.beginPath(); ctx.arc(0, -6 * s, 14 * s, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.stroke();
-
-  // Glowing eyes
-  ctx.fillStyle = eye;
-  ctx.fillRect(4 * s, -9 * s, 8 * s, 3.5 * s);
-
-  if (style === 'ronin') {
-    // Iconic wide conical Ronin Kasa Hat!
-    ctx.beginPath();
-    ctx.moveTo(-36 * s, -12 * s);
-    ctx.lineTo(0, -34 * s);
-    ctx.lineTo(38 * s, -10 * s);
-    ctx.quadraticCurveTo(0, -16 * s, -36 * s, -12 * s);
-    ctx.closePath();
-    ctx.fillStyle = '#382c24'; ctx.fill();
-    ctx.strokeStyle = ink; ctx.lineWidth = 2.4; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-32 * s, -12 * s); ctx.lineTo(0, -33 * s); ctx.lineTo(34 * s, -10.5 * s);
-    ctx.strokeStyle = 'rgba(255,180,100,0.55)'; ctx.lineWidth = 1.6; ctx.stroke();
-  } else if (style === 'swordsman') {
-    // Horned Samurai Kabuto Crest
-    ctx.beginPath(); ctx.arc(0, -11 * s, 16 * s, Math.PI, 0); ctx.fillStyle = trimFill; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(4 * s, -22 * s); ctx.lineTo(18 * s, -42 * s); ctx.lineTo(10 * s, -20 * s);
-    ctx.moveTo(-4 * s, -22 * s); ctx.lineTo(-14 * s, -38 * s); ctx.lineTo(0, -21 * s);
-    ctx.fillStyle = '#d9a446'; ctx.fill(); ctx.stroke();
-  } else if (style === 'spearman') {
-    // Pointed Ashigaru Jingasa Hat
-    ctx.beginPath(); ctx.moveTo(-28 * s, -14 * s); ctx.lineTo(0, -34 * s); ctx.lineTo(28 * s, -14 * s); ctx.closePath();
-    ctx.fillStyle = '#4c2b22'; ctx.fill(); ctx.stroke();
-  } else if (style === 'reaper') {
-    // Sinister Hood + Cracked Skull Half-Mask
-    ctx.beginPath(); ctx.moveTo(-18 * s, 6 * s); ctx.lineTo(-14 * s, -26 * s); ctx.lineTo(16 * s, -20 * s); ctx.lineTo(10 * s, 6 * s); ctx.closePath();
-    ctx.fillStyle = '#1b1822'; ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#8b8590'; ctx.fillRect(1 * s, -12 * s, 11 * s, 12 * s);
-    ctx.fillStyle = '#ff2828'; ctx.fillRect(5 * s, -9 * s, 6 * s, 3 * s);
-  } else if (style === 'axeman') {
-    // Horned Iron Brute Helm
-    ctx.fillStyle = '#36333c'; ctx.fillRect(-14 * s, -22 * s, 28 * s, 24 * s); ctx.strokeRect(-14 * s, -22 * s, 28 * s, 24 * s);
-    ctx.beginPath(); ctx.moveTo(-12 * s, -20 * s); ctx.quadraticCurveTo(-28 * s, -38 * s, -16 * s, -44 * s);
-    ctx.moveTo(12 * s, -20 * s); ctx.quadraticCurveTo(28 * s, -38 * s, 16 * s, -44 * s);
-    ctx.strokeStyle = '#ff8828'; ctx.lineWidth = 4.5 * s; ctx.stroke();
-  } else if (style === 'iron_jailer') {
-    // Burning Iron Cage Helmet!
-    ctx.fillStyle = 'rgba(255, 110, 24, 0.72)'; ctx.fillRect(-15 * s, -32 * s, 30 * s, 32 * s);
-    ctx.strokeStyle = '#2c2933'; ctx.lineWidth = 3.5 * s;
-    ctx.strokeRect(-16 * s, -33 * s, 32 * s, 34 * s);
-    for (let bx = -10; bx <= 10; bx += 7) {
-      ctx.beginPath(); ctx.moveTo(bx * s, -33 * s); ctx.lineTo(bx * s, 1 * s); ctx.stroke();
-    }
-  } else if (style === 'boss_wrath') {
-    // Towering Curved Crimson Oni Horns + Flaming Mane!
-    ctx.beginPath();
-    ctx.moveTo(-6 * s, -16 * s); ctx.quadraticCurveTo(-26 * s, -34 * s, -38 * s, -18 * s);
-    ctx.lineTo(-14 * s, -4 * s); ctx.closePath();
-    ctx.fillStyle = '#f2dfd0'; ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(6 * s, -18 * s); ctx.quadraticCurveTo(24 * s, -48 * s, 8 * s, -58 * s);
-    ctx.moveTo(-4 * s, -18 * s); ctx.quadraticCurveTo(-18 * s, -46 * s, -4 * s, -54 * s);
-    ctx.strokeStyle = '#ff441e'; ctx.lineWidth = 6 * s; ctx.lineCap = 'round'; ctx.stroke();
-    ctx.strokeStyle = '#ffd258'; ctx.lineWidth = 2 * s; ctx.stroke();
+  ctx.rotate(spine.legsLean);
+  ctx.scale(1, legScaleY);
+  if (legsImg && legsImg.complete && legsImg.naturalWidth > 0) {
+    ctx.drawImage(legsImg, -halfW, -legH, spec.bodyW, legH);
   }
   ctx.restore();
 
-  // 6. Weapon Arm (Right) + Actual Physical Weapon locked to forearm angle!
-  const foreAng = Math.atan2(rHndY - rElbY, rHndX - rElbX);
-  const wWorldAngle = foreAng + rig.weaponAng;
-  const wCoords = drawWeapon(ctx, weapon, rHndX, rHndY, wWorldAngle, s, accent, isPerilousWindup || isPhase2 || isDeflecting, isDeflecting ? '#62ebff' : (isPerilousWindup ? '#ff241c' : '#ff8c28'));
-  drawLimb(ctx, shX, shY, rElbX, rElbY, 11 * s, 9 * s, bodyFill, ink, rimCol);
-  drawLimb(ctx, rElbX, rElbY, rHndX, rHndY, 9 * s, 7 * s, trimFill, ink, rimCol);
+  // Waist pivot position in local sprite space
+  const waistY = -waistFromBottom * legScaleY;
 
-  ctx.restore();
+  // 2. UPPER BODY (TORSO + HEAD + ARMOR) — rotates cleanly around waist pivot!
+  ctx.save();
+  ctx.translate(0, waistY);
+  ctx.rotate(spine.torsoRot);
 
-  // Record exact world blade tip & base for REAL ribbon slash trails!
-  const tipWorldX = x + wCoords.tipX * facing;
-  const tipWorldY = y + wCoords.tipY;
-  const baseWorldX = x + wCoords.baseX * facing;
-  const baseWorldY = y + wCoords.baseY;
-  rig.weaponTip.x = tipWorldX; rig.weaponTip.y = tipWorldY;
-  rig.weaponBase.x = baseWorldX; rig.weaponBase.y = baseWorldY;
+  if (torsoImg && torsoImg.complete && torsoImg.naturalWidth > 0) {
+    ctx.drawImage(torsoImg, -halfW, -spec.wy, spec.bodyW, torsoImg.naturalHeight);
+  }
 
-  if (recordTrail) {
-    rig.trail.push({ bx: baseWorldX, by: baseWorldY, tx: tipWorldX, ty: tipWorldY, age: 0, maxAge: 0.24, color: trailColor, glow: trailGlow });
-    if (rig.trail.length > 22) rig.trail.shift();
+  // Subtle GPU additive rim aura for Deflect / Perilous / HitFlash (ZERO shadowBlur!)
+  if (hitFlash || isDeflecting || isPerilous) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = hitFlash ? 0.55 : 0.22;
+    const auraCol = hitFlash ? '#ffffff' : (isDeflecting ? '#58e2ff' : '#ff2e22');
+    const g = ctx.createRadialGradient(0, -110, 12, 0, -110, 155);
+    g.addColorStop(0, auraCol); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, -110, 155, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  // 3. INDEPENDENT ROTATING PAINTED WEAPON ARM (for Modular Spine-2D Rigs: Ronin & Axeman!)
+  let localTipX = spec.tipLocal ? spec.tipLocal.x : 180;
+  let localTipY = spec.tipLocal ? spec.tipLocal.y : -120;
+  let localBaseX = spec.baseLocal ? spec.baseLocal.x : 80;
+  let localBaseY = spec.baseLocal ? spec.baseLocal.y : -120;
+
+  if (spec.rigMode === 'modular' && armImg && armImg.complete && armImg.naturalWidth > 0) {
+    const shX = spec.shoulderX + spine.armOffX;
+    const shY = spec.shoulderY + spine.armOffY;
+    ctx.save();
+    ctx.translate(shX, shY);
+    ctx.rotate(spine.armRot);
+    ctx.drawImage(armImg, -spec.armPivotX, -spec.armPivotY, spec.armW, spec.armH);
+    ctx.restore();
+
+    // Compute exact painted blade tip & base in torso-local coords!
+    const cosA = Math.cos(spine.armRot), sinA = Math.sin(spine.armRot);
+    const dxT = spec.armTipX - spec.armPivotX, dyT = spec.armTipY - spec.armPivotY;
+    const dxB = spec.armBaseX - spec.armPivotX, dyB = spec.armBaseY - spec.armPivotY;
+    localTipX = shX + dxT * cosA - dyT * sinA;
+    localTipY = shY + dxT * sinA + dyT * cosA;
+    localBaseX = shX + dxB * cosA - dyB * sinA;
+    localBaseY = shY + dxB * sinA + dyB * cosA;
+  }
+
+  ctx.restore(); // end torso
+  ctx.restore(); // end fighter
+
+  // Convert local blade tip/base -> WORLD coordinates for exact ribbon slash trails & blade glints!
+  const cosT = Math.cos(spine.torsoRot), sinT = Math.sin(spine.torsoRot);
+  const wxT = (localTipX * cosT - localTipY * sinT) * (flip * s * spine.scaleX);
+  const wyT = (waistY + localTipX * sinT + localTipY * cosT) * (s * spine.scaleY);
+  const wxB = (localBaseX * cosT - localBaseY * sinT) * (flip * s * spine.scaleX);
+  const wyB = (waistY + localBaseX * sinT + localBaseY * cosT) * (s * spine.scaleY);
+
+  spine.weaponTip.x = x + wxT; spine.weaponTip.y = y + wyT;
+  spine.weaponBase.x = x + wxB; spine.weaponBase.y = y + wyB;
+
+  if (recordTrail && alpha > 0.7) {
+    spine.trail.push({
+      bx: spine.weaponBase.x, by: spine.weaponBase.y,
+      tx: spine.weaponTip.x, ty: spine.weaponTip.y,
+      age: 0, maxAge: 0.22, color: trailColor, glow: trailGlow
+    });
+    if (spine.trail.length > 18) spine.trail.shift();
   }
 }
 
-// Render smooth glowing multi-segment weapon ribbon trail!
-function drawWeaponTrail(ctx, rig) {
-  const tr = rig.trail;
+function drawWeaponTrail(ctx, spine) {
+  const tr = spine.trail;
   if (tr.length < 2) return;
   ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
   for (let i = 1; i < tr.length; i++) {
     const a = tr[i - 1], b = tr[i];
     const alpha = clamp(1 - b.age / b.maxAge, 0, 1);
@@ -1192,15 +762,14 @@ function drawWeaponTrail(ctx, rig) {
     ctx.lineTo(b.bx, b.by); ctx.lineTo(a.bx, a.by);
     ctx.closePath();
     ctx.fillStyle = b.glow;
-    ctx.globalAlpha = alpha * 0.52;
+    ctx.globalAlpha = alpha * 0.42;
     ctx.fill();
 
-    // Hot white-bright outer edge arc!
     ctx.beginPath();
     ctx.moveTo(a.tx, a.ty); ctx.lineTo(b.tx, b.ty);
     ctx.strokeStyle = b.color;
-    ctx.lineWidth = 4 + alpha * 5;
-    ctx.globalAlpha = alpha * 0.96;
+    ctx.lineWidth = 3 + alpha * 6;
+    ctx.globalAlpha = alpha * 0.95;
     ctx.lineCap = 'round';
     ctx.stroke();
   }
@@ -1208,10 +777,11 @@ function drawWeaponTrail(ctx, rig) {
 }
 
 // ============================================================
-// 5. 60 FPS GPU CANVAS VFX SYSTEM (Sparks, Slash Waves, Rings, Afterimages, Dust, Embers)
+// 5. ZERO-DROP 60 FPS GPU ADDITIVE VFX SYSTEM (NO shadowBlur!)
 // ============================================================
 const vfx = {
   sparks: [],
+  dust: [],
   rings: [],
   slashes: [],
   glints: [],
@@ -1223,67 +793,96 @@ const vfx = {
 
 function initAmbientEmbers(w, h) {
   vfx.embers = [];
-  for (let i = 0; i < 38; i++) {
+  for (let i = 0; i < 34; i++) {
     vfx.embers.push({
       x: Math.random() * w, y: Math.random() * h,
-      vx: 14 + Math.random() * 28, vy: -(22 + Math.random() * 48),
-      r: 1.5 + Math.random() * 3.2, life: Math.random()
+      vx: 14 + Math.random() * 26, vy: -(22 + Math.random() * 44),
+      r: 1.4 + Math.random() * 2.8
     });
   }
 }
 
-function spawnSparks(x, y, color, hotColor, count = 32, speed = 460) {
+function spawnSparks(x, y, color, hotColor, count = 30, speed = 460) {
   for (let i = 0; i < count; i++) {
     const ang = (Math.PI * 2 * i / count) + (Math.random() - 0.5) * 0.5;
     const spd = speed * (0.35 + Math.random() * 0.95);
     vfx.sparks.push({
-      x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 90,
-      age: 0, maxAge: 0.28 + Math.random() * 0.28,
+      x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 95,
+      age: 0, maxAge: 0.26 + Math.random() * 0.26,
       color: i % 3 === 0 ? hotColor : color,
-      width: 2 + Math.random() * 3
+      width: 2 + Math.random() * 2.8
     });
   }
 }
 
-function spawnShockRing(x, y, color, maxR = 140, width = 8, withStar = false) {
-  vfx.rings.push({ x, y, r: 14, maxR, width, color, withStar, age: 0, maxAge: 0.32 });
+function spawnDust(x, y, dirX = -1, count = 8) {
+  for (let i = 0; i < count; i++) {
+    vfx.dust.push({
+      x: x + (Math.random() - 0.5) * 28,
+      y: y - Math.random() * 12,
+      vx: dirX * (45 + Math.random() * 110) + (Math.random() - 0.5) * 35,
+      vy: -(18 + Math.random() * 55),
+      r: 6 + Math.random() * 12,
+      age: 0, maxAge: 0.35 + Math.random() * 0.22
+    });
+  }
+}
+
+function spawnShockRing(x, y, color, maxR = 145, width = 8, withStar = false) {
+  vfx.rings.push({ x, y, maxR, width, color, withStar, age: 0, maxAge: 0.30 });
 }
 
 function spawnSlashWave(x, y, facing, coreColor, glowColor, scale = 1.0, angle = -0.25) {
-  vfx.slashes.push({ x, y, facing, coreColor, glowColor, scale, angle, age: 0, maxAge: 0.26 });
+  vfx.slashes.push({ x, y, facing, coreColor, glowColor, scale, angle, age: 0, maxAge: 0.25 });
 }
 
 function spawnHitX(x, y, color = '#ff241c', scale = 1.1) {
-  vfx.slashes.push({ x, y, facing: 1, coreColor: '#fff6da', glowColor: color, scale, angle: 0, isX: true, age: 0, maxAge: 0.26 });
+  vfx.slashes.push({ x, y, facing: 1, coreColor: '#fff6da', glowColor: color, scale, angle: 0, isX: true, age: 0, maxAge: 0.25 });
 }
 
 function spawnBladeGlint(x, y, isPerilous = false) {
-  vfx.glints.push({ x, y, color: isPerilous ? '#ff2a20' : '#fff0aa', age: 0, maxAge: 0.24 });
+  vfx.glints.push({ x, y, color: isPerilous ? '#ff2a20' : '#ffea98', age: 0, maxAge: 0.24 });
+}
+
+function spawnDodgeGhost(x, y, scale, spine) {
+  vfx.ghosts.push({
+    x, y, scale,
+    crouch: spine.crouch, legsLean: spine.legsLean, torsoRot: spine.torsoRot,
+    armRot: spine.armRot, armOffX: spine.armOffX, armOffY: spine.armOffY,
+    scaleX: 1, scaleY: 1, weaponTip: { x: 0, y: 0 }, weaponBase: { x: 0, y: 0 }, trail: [],
+    age: 0, maxAge: 0.24
+  });
 }
 
 function spawnPopup(x, y, text, color) {
   vfx.popups.push({ x, y, text, color, age: 0, maxAge: 0.72 });
 }
 
-function spawnScreenFlash(color, alpha = 0.42) {
+function spawnScreenFlash(color, alpha = 0.38) {
   vfx.screenFlash.color = color;
   vfx.screenFlash.alpha = alpha;
 }
 
-function updateAndDrawVfx(ctx, w, h, groundY, dt) {
-  // Ambient rising embers
-  for (const em of vfx.embers) {
-    em.x += em.vx * dt; em.y += em.vy * dt;
-    if (em.y < -10) { em.y = h + 10; em.x = Math.random() * w; }
-    if (em.x > w + 10) em.x = -10;
-    ctx.beginPath();
-    ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 138, 42, 0.72)';
-    ctx.fill();
-  }
-
-  // Slash Crescent Waves & Crimson X-Gashes
+function updateAndDrawWorldVfx(ctx, groundY, dt) {
+  // Ground knockback / footwork dust puffs
   ctx.save();
+  for (let i = vfx.dust.length - 1; i >= 0; i--) {
+    const d = vfx.dust[i];
+    d.age += dt;
+    const p = clamp(d.age / d.maxAge, 0, 1);
+    d.x += d.vx * dt; d.y += d.vy * dt; d.vx *= 0.94;
+    ctx.globalAlpha = (1 - p) * 0.42;
+    ctx.fillStyle = '#a89f94';
+    ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (0.7 + p * 1.4), 0, Math.PI * 2); ctx.fill();
+    if (p >= 1) vfx.dust.splice(i, 1);
+  }
+  ctx.restore();
+
+  // ALL Glowing Effects drawn in ONE GPU-accelerated 'lighter' pass (ZERO CPU shadowBlur!)
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+
+  // 1. Slash Crescent Waves & Crimson X-Gashes
   for (let i = vfx.slashes.length - 1; i >= 0; i--) {
     const s = vfx.slashes[i];
     s.age += dt;
@@ -1291,48 +890,52 @@ function updateAndDrawVfx(ctx, w, h, groundY, dt) {
     const alpha = 1 - p * p;
     ctx.save();
     ctx.translate(s.x, s.y);
-    ctx.globalAlpha = alpha;
     if (s.isX) {
       const sc = s.scale * (0.8 + p * 0.5);
       ctx.scale(sc, sc);
-      ctx.shadowColor = s.glowColor; ctx.shadowBlur = 22;
+      ctx.globalAlpha = alpha * 0.45;
       ctx.fillStyle = s.glowColor;
-      ctx.beginPath(); ctx.moveTo(-78, -66); ctx.lineTo(78, 66); ctx.lineTo(66, 78); ctx.lineTo(-88, -54); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(70, -68); ctx.lineTo(-70, 68); ctx.lineTo(-58, 78); ctx.lineTo(82, -56); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-90, -76); ctx.lineTo(90, 76); ctx.lineTo(74, 92); ctx.lineTo(-104, -60); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(82, -78); ctx.lineTo(-82, 78); ctx.lineTo(-66, 92); ctx.lineTo(96, -64); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = alpha;
       ctx.fillStyle = s.coreColor;
       ctx.beginPath(); ctx.moveTo(-66, -56); ctx.lineTo(66, 56); ctx.lineTo(60, 62); ctx.lineTo(-72, -50); ctx.closePath(); ctx.fill();
     } else {
-      const sc = s.scale * (0.82 + p * 0.45);
+      const sc = s.scale * (0.84 + p * 0.46);
       ctx.scale(s.facing * sc, sc);
-      ctx.rotate(s.angle + p * 0.42);
-      ctx.shadowColor = s.glowColor; ctx.shadowBlur = 26;
+      ctx.rotate(s.angle + p * 0.44);
+      // Wide additive outer glow halo
+      ctx.globalAlpha = alpha * 0.45;
       ctx.fillStyle = s.glowColor;
-      ctx.beginPath(); ctx.moveTo(-82, -108); ctx.quadraticCurveTo(108, -18, 78, 118); ctx.quadraticCurveTo(36, 16, -82, -108); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-92, -118); ctx.quadraticCurveTo(124, -18, 90, 128); ctx.quadraticCurveTo(36, 18, -92, -118); ctx.closePath(); ctx.fill();
+      // Razor bright core
+      ctx.globalAlpha = alpha * 0.96;
       ctx.fillStyle = s.coreColor;
-      ctx.beginPath(); ctx.moveTo(-72, -96); ctx.quadraticCurveTo(84, -14, 62, 102); ctx.quadraticCurveTo(28, 12, -72, -96); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-74, -98); ctx.quadraticCurveTo(88, -14, 66, 104); ctx.quadraticCurveTo(30, 12, -74, -98); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
     if (p >= 1) vfx.slashes.splice(i, 1);
   }
-  ctx.restore();
 
-  // Expanding Deflect / Dodge / Deathblow Shockwave Rings + Steel Star Flare
-  ctx.save();
+  // 2. Expanding Shockwave Rings + Steel Star Flare
   for (let i = vfx.rings.length - 1; i >= 0; i--) {
     const r = vfx.rings[i];
     r.age += dt;
     const p = clamp(r.age / r.maxAge, 0, 1);
     const rad = lerp(14, r.maxR, Math.pow(p, 0.55));
-    ctx.save();
-    ctx.globalAlpha = 1 - p;
-    ctx.shadowColor = r.color; ctx.shadowBlur = 22;
-    ctx.strokeStyle = r.color;
-    ctx.lineWidth = Math.max(1.5, r.width * (1 - p));
+    // Soft outer additive glow ring
+    ctx.globalAlpha = (1 - p) * 0.38;
+    ctx.strokeStyle = r.color; ctx.lineWidth = Math.max(3, r.width * 2.4 * (1 - p));
+    ctx.beginPath(); ctx.arc(r.x, r.y, rad, 0, Math.PI * 2); ctx.stroke();
+    // Crisp hot inner ring
+    ctx.globalAlpha = (1 - p) * 0.95;
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.5, r.width * 0.7 * (1 - p));
     ctx.beginPath(); ctx.arc(r.x, r.y, rad, 0, Math.PI * 2); ctx.stroke();
 
     if (r.withStar && p < 0.55) {
       const sp = 1 - p / 0.55;
-      const L = 95 * sp, T = 11 * sp;
+      const L = 98 * sp, T = 11 * sp;
+      ctx.globalAlpha = sp * 0.95;
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.moveTo(r.x, r.y - L); ctx.lineTo(r.x + T, r.y - T);
@@ -1341,47 +944,39 @@ function updateAndDrawVfx(ctx, w, h, groundY, dt) {
       ctx.lineTo(r.x - L, r.y); ctx.lineTo(r.x - T, r.y - T);
       ctx.closePath(); ctx.fill();
     }
-    ctx.restore();
     if (p >= 1) vfx.rings.splice(i, 1);
   }
-  ctx.restore();
 
-  // Flying Motion-Blurred Sparks (with real floor bounce!)
-  ctx.save();
+  // 3. Flying Motion-Blurred Sparks with Floor Bounce
   ctx.lineCap = 'round';
   for (let i = vfx.sparks.length - 1; i >= 0; i--) {
     const sp = vfx.sparks[i];
     sp.age += dt;
     const p = clamp(sp.age / sp.maxAge, 0, 1);
     const ox = sp.x, oy = sp.y;
-    sp.vy += 980 * dt;
-    sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+    sp.vy += 980 * dt; sp.x += sp.vx * dt; sp.y += sp.vy * dt;
     if (sp.y > groundY) { sp.y = groundY; sp.vy *= -0.45; sp.vx *= 0.72; }
-    ctx.globalAlpha = 1 - p;
+    ctx.globalAlpha = (1 - p);
     ctx.strokeStyle = sp.color;
     ctx.lineWidth = sp.width * (1 - p * 0.4);
-    ctx.beginPath();
-    ctx.moveTo(sp.x, sp.y);
-    ctx.lineTo(ox - sp.vx * 0.028, oy - sp.vy * 0.028);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sp.x, sp.y); ctx.lineTo(ox - sp.vx * 0.028, oy - sp.vy * 0.028); ctx.stroke();
     if (p >= 1) vfx.sparks.splice(i, 1);
   }
-  ctx.restore();
 
-  // Blade Steel Glints (Pure Sekiro flash right on enemy blade tip!)
-  ctx.save();
+  // 4. Pure Sekiro Steel Blade Glints (Right on enemy blade tip!)
   for (let i = vfx.glints.length - 1; i >= 0; i--) {
     const g = vfx.glints[i];
     g.age += dt;
     const p = clamp(g.age / g.maxAge, 0, 1);
     const s = Math.sin(p * Math.PI);
     ctx.save();
-    ctx.translate(g.x, g.y);
-    ctx.rotate(p * 0.9);
+    ctx.translate(g.x, g.y); ctx.rotate(p * 0.9);
+    ctx.globalAlpha = s * 0.55;
+    ctx.fillStyle = g.color;
+    ctx.beginPath(); ctx.arc(0, 0, 26 * s, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = s;
-    ctx.shadowColor = g.color; ctx.shadowBlur = 24;
     ctx.fillStyle = '#ffffff';
-    const L = 46 * s, T = 6 * s;
+    const L = 48 * s, T = 6 * s;
     ctx.beginPath();
     ctx.moveTo(0, -L); ctx.lineTo(T, -T); ctx.lineTo(L, 0); ctx.lineTo(T, T);
     ctx.lineTo(0, L); ctx.lineTo(-T, T); ctx.lineTo(-L, 0); ctx.lineTo(-T, -T);
@@ -1391,7 +986,7 @@ function updateAndDrawVfx(ctx, w, h, groundY, dt) {
   }
   ctx.restore();
 
-  // Floating Combat Popups (DEFLECT! / -18 / BLOK!)
+  // 5. Floating Combat Popups
   ctx.save();
   ctx.textAlign = 'center';
   for (let i = vfx.popups.length - 1; i >= 0; i--) {
@@ -1400,21 +995,30 @@ function updateAndDrawVfx(ctx, w, h, groundY, dt) {
     const p = clamp(pp.age / pp.maxAge, 0, 1);
     ctx.globalAlpha = 1 - p * p;
     ctx.font = '900 20px sans-serif';
-    ctx.fillStyle = '#000'; ctx.fillText(pp.text, pp.x + 2, pp.y - p * 46 + 2);
-    ctx.fillStyle = pp.color; ctx.fillText(pp.text, pp.x, pp.y - p * 46);
+    ctx.fillStyle = '#000'; ctx.fillText(pp.text, pp.x + 2, pp.y - p * 44 + 2);
+    ctx.fillStyle = pp.color; ctx.fillText(pp.text, pp.x, pp.y - p * 44);
     if (p >= 1) vfx.popups.splice(i, 1);
   }
   ctx.restore();
+}
 
-  // Screen impact flash overlay
+function drawScreenSpaceEmbersAndFlash(ctx, w, h, dt) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const em of vfx.embers) {
+    em.x += em.vx * dt; em.y += em.vy * dt;
+    if (em.y < -10) { em.y = h + 10; em.x = Math.random() * w; }
+    if (em.x > w + 10) em.x = -10;
+    ctx.fillStyle = 'rgba(255, 138, 42, 0.72)';
+    ctx.beginPath(); ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2); ctx.fill();
+  }
   if (vfx.screenFlash.alpha > 0.01) {
-    ctx.save();
     ctx.fillStyle = vfx.screenFlash.color;
     ctx.globalAlpha = vfx.screenFlash.alpha;
     ctx.fillRect(0, 0, w, h);
-    ctx.restore();
-    vfx.screenFlash.alpha = Math.max(0, vfx.screenFlash.alpha - dt * 2.6);
+    vfx.screenFlash.alpha = Math.max(0, vfx.screenFlash.alpha - dt * 2.8);
   }
+  ctx.restore();
 }
 
 // ============================================================
@@ -1422,11 +1026,11 @@ function updateAndDrawVfx(ctx, w, h, groundY, dt) {
 // ============================================================
 let run = null;
 let currentScreen = 'hub-screen';
-const hubRoninRig = createRigState();
-let hubCanvas = document.getElementById('hub-canvas');
-let hubCtx = hubCanvas.getContext('2d');
-let gameCanvas = document.getElementById('game-canvas');
-let gameCtx = gameCanvas.getContext('2d');
+const hubSpine = createSpineState();
+const hubCanvas = document.getElementById('hub-canvas');
+const hubCtx = hubCanvas.getContext('2d');
+const gameCanvas = document.getElementById('game-canvas');
+const gameCtx = gameCanvas.getContext('2d');
 let canvasW = window.innerWidth, canvasH = window.innerHeight;
 
 function resizeCanvases() {
@@ -1480,8 +1084,7 @@ function goToHub() {
   combat.active = false;
   document.getElementById('relic-modal').classList.remove('open');
   document.getElementById('rest-modal').classList.remove('open');
-  renderHubStatus();
-  showScreen('hub-screen');
+  renderHubStatus(); showScreen('hub-screen');
 }
 
 function generateMapRows() {
@@ -1564,11 +1167,12 @@ function chooseRest(upgradeRelic) {
 }
 
 // ============================================================
-// 7. REAL-TIME 60 FPS COMBAT ENGINE
+// 7. SHADOW FIGHT 2 DYNAMIC CAMERA & FOOTWORK COMBAT ENGINE
 // ============================================================
 const combat = {
   active: false, finished: false, hitstop: 0, shake: 0, calloutTimer: 0,
-  player: null, enemies: [], lastTime: 0, activePerilous: null
+  player: null, enemies: [], activePerilous: null,
+  cam: { x: 0, y: 0, zoom: 1.0, zoomPunch: 0 }
 };
 
 function makeEnemyRuntime(id, slotIdx) {
@@ -1582,28 +1186,30 @@ function makeEnemyRuntime(id, slotIdx) {
     chain: null, chainStep: 0, move: null, moveTimer: 0,
     glintFired: false, impactFired: false,
     punishTimer: 0, spamBlocked: 0, guardTimer: 0, hurtTimer: 0, hitFlashTimer: 0,
-    xOff: 0, yOff: 0, rig: createRigState()
+    xOff: 0, knockbackX: 0, spine: createSpineState()
   };
 }
 
 function startCombat(node) {
-  vfx.sparks = []; vfx.rings = []; vfx.slashes = []; vfx.glints = []; vfx.ghosts = []; vfx.popups = [];
+  vfx.sparks = []; vfx.dust = []; vfx.rings = []; vfx.slashes = []; vfx.glints = []; vfx.ghosts = []; vfx.popups = [];
   combat.activePerilous = null;
   document.getElementById('perilous-banner').style.display = 'none';
 
   const sinUnlocked = saveData.unlockedSins.includes('wrath');
   const maxPosture = Math.round(100 * (1 + getMod('maxPosture')));
   combat.active = true; combat.finished = false; combat.hitstop = 0; combat.shake = 0;
+  combat.cam = { x: canvasW * 0.5, y: canvasH * 0.56, zoom: 1.02, zoomPunch: 0 };
+
   combat.player = {
     hp: run.hp, maxHp: run.maxHp, posture: 0, maxPosture,
     flasks: run.flasks, maxFlasks: run.maxFlasks,
     sinUnlocked, sinGauge: 0,
     state: 'idle', stateTimer: 0, stateDur: 0.3,
     holdingBlock: false, deflectStart: -99,
-    dodgeDir: null, dodgeIframe: 0,
+    dodgeDir: null, dodgeIframe: 0, ghostCooldown: 0,
     postDeflectPunish: 0, postDodgeBuff: 0,
     hitFlashTimer: 0, swingSide: 1,
-    xOff: 0, yOff: 0, rig: createRigState()
+    xOff: 0, yOff: 0, knockbackX: 0, spine: createSpineState()
   };
 
   const ids = node.enemies && node.enemies.length ? node.enemies : ['swordsman'];
@@ -1629,11 +1235,11 @@ function getTargetEnemy() {
 }
 
 function getFighterAnchors() {
-  const groundY = canvasH * 0.81;
-  const unitScale = clamp(Math.min(canvasH / 410, canvasW / 760), 0.68, 1.32);
+  const groundY = canvasH * 0.83;
+  const unitScale = clamp(Math.min(canvasH / 385, canvasW / 740), 0.72, 1.38);
   const playerBaseX = canvasW * 0.31;
   const enemyBaseX0 = canvasW * 0.67;
-  const enemyBaseX1 = canvasW * 0.81;
+  const enemyBaseX1 = canvasW * 0.82;
   return { groundY, unitScale, playerBaseX, enemyBaseX0, enemyBaseX1 };
 }
 
@@ -1667,9 +1273,10 @@ function onAttackTap() {
   p.swingSide = -p.swingSide;
   SFX.slash(false);
 
-  const { groundY, unitScale, enemyBaseX0, enemyBaseX1 } = getFighterAnchors();
-  const ex = (target.slotIdx === 0 ? enemyBaseX0 : enemyBaseX1) + target.xOff;
-  const ey = groundY - 95 * unitScale;
+  const { groundY, unitScale, playerBaseX, enemyBaseX0, enemyBaseX1 } = getFighterAnchors();
+  spawnDust(playerBaseX + p.xOff, groundY, -1, 5);
+  const ex = (target.slotIdx === 0 ? enemyBaseX0 : enemyBaseX1) + target.xOff + target.knockbackX;
+  const ey = groundY - 110 * unitScale;
 
   const earnedPunish = p.postDeflectPunish > 0 || p.postDodgeBuff > 0 || target.punishTimer > 0;
   let dmg = 18 * (1 + getMod('dmg'));
@@ -1682,10 +1289,13 @@ function onAttackTap() {
     target.posture = Math.min(target.maxPosture - 1, target.posture + 3);
     target.spamBlocked++;
     target.guardTimer = 0.25;
+    target.knockbackX += 18 * unitScale;
+    p.knockbackX -= 22 * unitScale;
     SFX.block();
     spawnSlashWave(ex - 65 * unitScale, ey, 1, '#fff5d4', '#ff9d36', unitScale * 0.85, -0.2);
     spawnSparks(ex - 42 * unitScale, ey, '#ff9c33', '#fff4c8', 18, 360);
-    spawnPopup(ex, ey - 55 * unitScale, 'BLOKLADI!', '#ffbe55');
+    spawnDust(ex, groundY, 1, 5);
+    spawnPopup(ex, ey - 60 * unitScale, 'BLOKLADI!', '#ffbe55');
     combat.shake = Math.max(combat.shake, 7);
 
     if (target.spamBlocked >= 2 && target.state === 'idle') {
@@ -1702,12 +1312,15 @@ function onAttackTap() {
   applyEnemyDamage(target, dmg, 15);
   target.hurtTimer = 0.24;
   target.hitFlashTimer = 0.11;
+  target.knockbackX += 36 * unitScale;
   combat.hitstop = 0.05;
   combat.shake = Math.max(combat.shake, 11);
+  combat.cam.zoomPunch = Math.max(combat.cam.zoomPunch, 0.06);
   spawnSlashWave(ex - 55 * unitScale, ey, 1, '#ffffff', '#6be6ff', unitScale * 1.15, p.swingSide > 0 ? -0.25 : 0.35);
   spawnHitX(ex - 20 * unitScale, ey, '#ff261e', unitScale * 1.0);
   spawnSparks(ex - 20 * unitScale, ey, '#ff3c28', '#ffe49e', 26, 480);
-  spawnPopup(ex, ey - 58 * unitScale, `-${Math.round(dmg)}`, '#ffdf78');
+  spawnDust(ex, groundY, 1, 6);
+  spawnPopup(ex, ey - 62 * unitScale, `-${Math.round(dmg)}`, '#ffdf78');
 }
 
 function executeDeathblow(target) {
@@ -1718,20 +1331,23 @@ function executeDeathblow(target) {
 
   const { groundY, unitScale, enemyBaseX0, enemyBaseX1 } = getFighterAnchors();
   const ex = (target.slotIdx === 0 ? enemyBaseX0 : enemyBaseX1) + target.xOff;
-  const ey = groundY - 95 * unitScale;
+  const ey = groundY - 110 * unitScale;
 
   SFX.deathblow();
-  combat.hitstop = 0.13;
-  combat.shake = 26;
-  spawnScreenFlash('#ffcc44', 0.45);
+  combat.hitstop = 0.12;
+  combat.shake = 24;
+  combat.cam.zoomPunch = 0.18; // Dramatic Shadow Fight close-up zoom punch!
+  spawnScreenFlash('#ffcc44', 0.42);
   spawnHitX(ex - 15 * unitScale, ey, '#ff2218', unitScale * 1.65);
   spawnShockRing(ex - 15 * unitScale, ey, '#ffe052', 195 * unitScale, 11, true);
   spawnSparks(ex - 15 * unitScale, ey, '#ffcf38', '#ffffff', 46, 660);
   spawnSparks(ex - 15 * unitScale, ey, '#ff2a1c', '#ff9848', 28, 520);
-  spawnPopup(ex, ey - 75 * unitScale, 'İNFAZ!', '#ffe252');
+  spawnDust(ex, groundY, 1, 12);
+  spawnPopup(ex, ey - 80 * unitScale, 'İNFAZ!', '#ffe252');
 
   target.staggered = false; target.posture = 0; target.spamBlocked = 0;
   target.state = 'idle'; target.idleTimer = 1.25;
+  target.knockbackX = 65 * unitScale;
   combat.activePerilous = null;
   document.getElementById('perilous-banner').style.display = 'none';
 
@@ -1752,11 +1368,11 @@ function onSwipeDodge(dir) {
   const p = combat.player;
   if (p.state === 'dead' || p.state === 'guardBroken') return;
   p.holdingBlock = false;
-  p.state = 'dodge'; p.dodgeDir = dir; p.stateTimer = 0.36; p.stateDur = 0.36; p.dodgeIframe = 0.30;
+  p.state = 'dodge'; p.dodgeDir = dir; p.stateTimer = 0.36; p.stateDur = 0.36; p.dodgeIframe = 0.30; p.ghostCooldown = 0;
   SFX.dodge();
   const { groundY, unitScale, playerBaseX } = getFighterAnchors();
-  spawnShockRing(playerBaseX + p.xOff, groundY - 70 * unitScale, '#5ef0a8', 78 * unitScale, 5, false);
-  spawnSparks(playerBaseX + p.xOff, groundY - 12, '#a8b8c8', '#ffffff', 10, 220);
+  spawnShockRing(playerBaseX + p.xOff, groundY - 82 * unitScale, '#5ef0a8', 78 * unitScale, 5, false);
+  spawnDust(playerBaseX + p.xOff, groundY, dir === 'Down' ? 1 : -1, 8);
 }
 
 function useFlask() {
@@ -1773,14 +1389,15 @@ function activateSinArt() {
   const p = combat.player;
   if (!p.sinUnlocked || p.sinGauge < 1.0) return;
   p.sinGauge = 0; p.state = 'attack'; p.stateTimer = 0.52; p.stateDur = 0.52;
-  SFX.deathblow(); combat.hitstop = 0.10; combat.shake = 22;
-  spawnScreenFlash('#ff5518', 0.42);
+  SFX.deathblow(); combat.hitstop = 0.10; combat.shake = 22; combat.cam.zoomPunch = 0.14;
+  spawnScreenFlash('#ff5518', 0.40);
   showCallout('KIZIL PATLAMA!', 'Öfke Günah Yeteneği', '#ff6428', 1.2);
   const { groundY, unitScale, enemyBaseX0, enemyBaseX1 } = getFighterAnchors();
   combat.enemies.forEach(e => {
     if (e.dead) return;
     const ex = (e.slotIdx === 0 ? enemyBaseX0 : enemyBaseX1) + e.xOff;
-    const ey = groundY - 95 * unitScale;
+    const ey = groundY - 110 * unitScale;
+    e.knockbackX += 70 * unitScale;
     spawnSlashWave(ex - 45 * unitScale, ey, 1, '#fff3b8', '#ff4518', unitScale * 1.55, -0.15);
     spawnShockRing(ex, ey, '#ff6822', 170 * unitScale, 9, true);
     spawnSparks(ex, ey, '#ff5e1a', '#fff0a8', 38, 600);
@@ -1811,7 +1428,7 @@ function triggerEnemyStagger(target) {
   SFX.stagger();
   const { groundY, unitScale, enemyBaseX0, enemyBaseX1 } = getFighterAnchors();
   const ex = (target.slotIdx === 0 ? enemyBaseX0 : enemyBaseX1) + target.xOff;
-  spawnShockRing(ex, groundY - 85 * unitScale, '#ffe052', 145 * unitScale, 8, true);
+  spawnShockRing(ex, groundY - 95 * unitScale, '#ffe052', 145 * unitScale, 8, true);
   showCallout('⚡ DURUŞ KIRILDI — İNFAZ AÇIK! ⚡', 'SAĞ EKRANA DOKUN VE MÜHRÜ KIR!', '#ffe252', 1.6);
 }
 
@@ -1826,7 +1443,6 @@ function beginEnemyStep(e, windupMult = 1.0) {
   const m = e.chain[e.chainStep];
   e.move = { ...m, windup: m.windup * windupMult };
   e.state = 'windup'; e.moveTimer = 0; e.glintFired = false; e.impactFired = false;
-
   if (m.cat !== 'Normal') {
     SFX.perilous();
     combat.activePerilous = m.cat;
@@ -1843,9 +1459,9 @@ function resolveEnemyImpact(e, move) {
   if (p.state === 'dead' || combat.finished) return;
 
   const { groundY, unitScale, playerBaseX } = getFighterAnchors();
-  const px = playerBaseX + p.xOff;
-  const clashX = px + 46 * unitScale;
-  const clashY = groundY - 96 * unitScale;
+  const px = playerBaseX + p.xOff + p.knockbackX;
+  const clashX = px + 54 * unitScale;
+  const clashY = groundY - 108 * unitScale;
 
   const arcCol = move.cat === 'Normal' ? '#ff7d2a' : '#ff1e1e';
   const arcCore = move.cat === 'Normal' ? '#fff0c8' : '#ffd2cc';
@@ -1866,10 +1482,10 @@ function resolveEnemyImpact(e, move) {
       p.postDodgeBuff = 1.65;
       if (p.sinUnlocked) p.sinGauge = Math.min(1, p.sinGauge + 0.14);
       e.punishTimer = 1.45;
-      SFX.dodge(); combat.hitstop = 0.06; combat.shake = 8;
-      spawnShockRing(px, groundY - 88 * unitScale, '#46f5a0', 115 * unitScale, 7, true);
-      spawnSparks(px, groundY - 88 * unitScale, '#48f5a2', '#ffffff', 26, 440);
-      spawnPopup(px, groundY - 165 * unitScale, 'KUSURSUZ KAÇINMA!', '#5ef7ab');
+      SFX.dodge(); combat.hitstop = 0.055; combat.shake = 8; combat.cam.zoomPunch = 0.07;
+      spawnShockRing(px, groundY - 96 * unitScale, '#46f5a0', 115 * unitScale, 7, true);
+      spawnSparks(px, groundY - 96 * unitScale, '#48f5a2', '#ffffff', 26, 440);
+      spawnPopup(px, groundY - 178 * unitScale, 'KUSURSUZ KAÇINMA!', '#5ef7ab');
       showCallout('KUSURSUZ KAÇINMA!', 'KARŞI VURUŞ AÇIK — SAĞA DOKUN!', '#5ef7ab', 1.0);
       return;
     }
@@ -1883,14 +1499,18 @@ function resolveEnemyImpact(e, move) {
     p.postDeflectPunish = 1.35;
     if (p.sinUnlocked) p.sinGauge = Math.min(1, p.sinGauge + 0.12);
     e.punishTimer = 1.35; e.spamBlocked = 0;
+    // Shadow Fight physical recoil pushback on steel clash!
+    e.knockbackX += 42 * unitScale;
+    p.knockbackX -= 16 * unitScale;
 
-    SFX.deflect(); combat.hitstop = 0.085; combat.shake = 16;
-    spawnScreenFlash('#88ebff', 0.34);
+    SFX.deflect(); combat.hitstop = 0.08; combat.shake = 15; combat.cam.zoomPunch = 0.11;
+    spawnScreenFlash('#88ebff', 0.30);
     spawnShockRing(clashX, clashY, '#ffd94f', 155 * unitScale, 9, true);
     spawnShockRing(clashX, clashY, '#66e3ff', 98 * unitScale, 6, false);
     spawnSparks(clashX, clashY, '#ffd84d', '#ffffff', 36, 580);
     spawnSparks(clashX, clashY, '#52dcff', '#e8fcff', 18, 440);
-    spawnPopup(clashX, clashY - 58 * unitScale, 'DEFLECT!', '#6be6ff');
+    spawnDust(px, groundY, -1, 7);
+    spawnPopup(clashX, clashY - 62 * unitScale, 'DEFLECT!', '#6be6ff');
     showCallout('KUSURSUZ DEFLECT!', 'Karşı vuruş açık — SAĞA DOKUN!', '#6be6ff', 0.90);
     applyEnemyDamage(e, 0, ePostureDmg);
     return;
@@ -1898,10 +1518,13 @@ function resolveEnemyImpact(e, move) {
 
   if (isBlock) {
     p.posture += move.pDmg * 0.85;
-    SFX.block(); combat.shake = 8;
+    // Heavy Shadow Fight 2 ground-slide knockback when blocking!
+    p.knockbackX -= 58 * unitScale;
+    SFX.block(); combat.shake = 9;
     spawnSparks(clashX, clashY, '#ff9836', '#ffe7a8', 18, 360);
     spawnShockRing(clashX, clashY, '#ff9d3b', 74 * unitScale, 5, false);
-    spawnPopup(clashX, clashY - 52 * unitScale, 'BLOK', '#ffbe6b');
+    spawnDust(px, groundY, -1, 10);
+    spawnPopup(clashX, clashY - 56 * unitScale, 'BLOK', '#ffbe6b');
     if (p.posture >= p.maxPosture) {
       p.posture = p.maxPosture; p.state = 'guardBroken'; p.stateTimer = 0.90; p.holdingBlock = false;
       combat.shake = 18;
@@ -1928,12 +1551,14 @@ function applyPlayerHit(dmg, pDmg, caughtAttacking, tip) {
   p.hitFlashTimer = 0.14;
 
   const { groundY, unitScale, playerBaseX } = getFighterAnchors();
-  const px = playerBaseX + p.xOff, py = groundY - 92 * unitScale;
-  SFX.hit(); combat.hitstop = 0.075; combat.shake = 20;
-  spawnScreenFlash('#d81818', 0.42);
+  p.knockbackX -= 62 * unitScale;
+  const px = playerBaseX + p.xOff + p.knockbackX, py = groundY - 104 * unitScale;
+  SFX.hit(); combat.hitstop = 0.07; combat.shake = 19; combat.cam.zoomPunch = 0.08;
+  spawnScreenFlash('#d81818', 0.38);
   spawnHitX(px, py, '#ff1f1a', unitScale * 1.25);
   spawnSparks(px, py, '#ff261e', '#ffb86c', 28, 480);
-  spawnPopup(px, py - 62 * unitScale, `-${Math.round(finalDmg)}`, '#ff4842');
+  spawnDust(px, groundY, -1, 10);
+  spawnPopup(px, py - 66 * unitScale, `-${Math.round(finalDmg)}`, '#ff4842');
   showCallout(caughtAttacking ? `KARŞI DARBE! -${Math.round(finalDmg)}` : `DARBE! -${Math.round(finalDmg)}`, tip, '#ff4842', 0.90);
 
   if (p.hp <= 0) {
@@ -1989,7 +1614,7 @@ function openRelicPicker() {
 }
 
 // ============================================================
-// 8. DRAW COVER BACKGROUND & LIVE ARENA ATMOSPHERE
+// 8. BACKGROUND & PERILOUS GROUND CUES
 // ============================================================
 function drawCoverImage(ctx, img, w, h, fallbackTop, fallbackBot) {
   if (img && img.complete && img.naturalWidth > 0) {
@@ -2009,21 +1634,22 @@ function drawPerilousGroundCue(ctx, cat, groundY, playerX, enemyX, time) {
   if (!cat) return;
   const pulse = 0.65 + Math.sin(time * 24) * 0.35;
   ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
   ctx.globalAlpha = pulse;
   if (cat === 'Sweep_Jump') {
-    ctx.fillStyle = 'rgba(255, 36, 24, 0.32)';
+    ctx.fillStyle = 'rgba(255, 36, 24, 0.36)';
     ctx.strokeStyle = '#ff3b2f'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.ellipse((playerX + enemyX) * 0.5, groundY - 4, Math.abs(enemyX - playerX) * 0.62, 22, 0, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.ellipse((playerX + enemyX) * 0.5, groundY - 2, Math.abs(enemyX - playerX) * 0.62, 22, 0, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
   } else if (cat === 'Thrust_Sidestep') {
-    const y = groundY - 96;
-    ctx.strokeStyle = 'rgba(255, 32, 24, 0.55)'; ctx.lineWidth = 18; ctx.lineCap = 'round';
+    const y = groundY - 106;
+    ctx.strokeStyle = 'rgba(255, 32, 24, 0.58)'; ctx.lineWidth = 18; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(enemyX, y); ctx.lineTo(playerX - 45, y); ctx.stroke();
     ctx.strokeStyle = '#ffd6c8'; ctx.lineWidth = 3; ctx.setLineDash([16, 10]);
     ctx.beginPath(); ctx.moveTo(enemyX, y); ctx.lineTo(playerX - 45, y); ctx.stroke();
     ctx.setLineDash([]);
   } else if (cat === 'Heavy_Backstep') {
-    ctx.fillStyle = 'rgba(255, 76, 20, 0.36)';
+    ctx.fillStyle = 'rgba(255, 76, 20, 0.38)';
     ctx.strokeStyle = '#ff6a24'; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.ellipse(playerX + 40, groundY - 2, 130, 32, 0, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
@@ -2032,7 +1658,7 @@ function drawPerilousGroundCue(ctx, cat, groundY, playerX, enemyX, time) {
 }
 
 // ============================================================
-// 9. MAIN 60 FPS RENDER & SIMULATION LOOP (HUB + ARENA)
+// 9. MAIN 60 FPS SIMULATION & RENDER LOOP (SPINE-2D + SHADOW FIGHT CAMERA!)
 // ============================================================
 let prevFrameTime = performance.now();
 function mainLoop(now) {
@@ -2041,36 +1667,43 @@ function mainLoop(now) {
   prevFrameTime = now;
   const t = now / 1000;
 
-  // --- HUB LIVE CAMPFIRE CANVAS ---
+  // --- HUB LIVE CAMPFIRE WITH REAL PAINTED SPINE-2D RONIN ---
   if (currentScreen === 'hub-screen') {
     const ctx = hubCtx, w = canvasW, h = canvasH;
-    drawCoverImage(ctx, bgSanctuary, w, h, '#140c1a', '#07050b');
-    // Flickering warm campfire glow + dark menu readability gradient on right
-    const flk = 0.22 + Math.sin(t * 9.5) * 0.05 + Math.sin(t * 16.2) * 0.03;
-    const fg = ctx.createRadialGradient(w * 0.32, h * 0.68, 10, w * 0.32, h * 0.68, w * 0.36);
+    drawCoverImage(ctx, IMG.bg_sanctuary, w, h, '#140c1a', '#07050b');
+
+    const flk = 0.20 + Math.sin(t * 9.5) * 0.045 + Math.sin(t * 16.2) * 0.025;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const fg = ctx.createRadialGradient(w * 0.32, h * 0.68, 10, w * 0.32, h * 0.68, w * 0.34);
     fg.addColorStop(0, `rgba(255, 135, 42, ${flk})`); fg.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = fg; ctx.fillRect(0, 0, w, h);
+    ctx.restore();
 
     const sideGrad = ctx.createLinearGradient(0, 0, w, 0);
-    sideGrad.addColorStop(0, 'rgba(7,6,11,0.12)'); sideGrad.addColorStop(0.45, 'rgba(7,6,11,0.34)');
-    sideGrad.addColorStop(0.75, 'rgba(7,6,11,0.85)'); sideGrad.addColorStop(1, 'rgba(7,6,11,0.95)');
+    sideGrad.addColorStop(0, 'rgba(7,6,11,0.08)'); sideGrad.addColorStop(0.45, 'rgba(7,6,11,0.34)');
+    sideGrad.addColorStop(0.74, 'rgba(7,6,11,0.84)'); sideGrad.addColorStop(1, 'rgba(7,6,11,0.94)');
     ctx.fillStyle = sideGrad; ctx.fillRect(0, 0, w, h);
 
-    // Live breathing articulated Ronin standing by the First Campfire!
-    blendRig(hubRoninRig, getTargetPose('idle', '', t, 1), 0.16);
-    drawFighterSkeleton(ctx, {
-      x: w * 0.18, y: h * 0.84, facing: 1, scale: clamp(h / 400, 0.72, 1.25),
-      rig: hubRoninRig, style: 'ronin', armor: '#1c1b26', trim: '#383645', accent: '#ff6628', eye: '#ffb84a',
-      weapon: 'katana', time: t, recordTrail: false
+    // Living breathing Spine-2D painted Kül Ronin standing beside the campfire!
+    const b = Math.sin(t * 2.8);
+    hubSpine.crouch = 4 + b * 4;
+    hubSpine.torsoRot = 0.03 + b * 0.025;
+    hubSpine.armRot = -0.34 + b * 0.06;
+    drawPaintedSpineFighter(ctx, {
+      spec: RONIN_SPEC, spine: hubSpine,
+      x: w * 0.17, y: h * 0.87, facing: 1, scale: clamp(h / 345, 0.78, 1.38),
+      time: t, recordTrail: false
     });
-    updateAndDrawVfx(ctx, w, h, h * 0.88, rawDt);
+    drawScreenSpaceEmbersAndFlash(ctx, w, h, rawDt);
     return;
   }
 
   if (!combat.active) return;
 
   // --- COMBAT ARENA SIMULATION ---
-  if (combat.shake > 0) combat.shake = Math.max(0, combat.shake - rawDt * 58);
+  if (combat.shake > 0) combat.shake = Math.max(0, combat.shake - rawDt * 60);
+  if (combat.cam.zoomPunch > 0) combat.cam.zoomPunch = Math.max(0, combat.cam.zoomPunch - rawDt * 0.52);
   if (combat.calloutTimer > 0) {
     combat.calloutTimer -= rawDt;
     if (combat.calloutTimer <= 0) {
@@ -2091,6 +1724,7 @@ function mainLoop(now) {
     if (p.postDeflectPunish > 0) p.postDeflectPunish -= dt;
     if (p.postDodgeBuff > 0) p.postDodgeBuff -= dt;
     if (p.hitFlashTimer > 0) p.hitFlashTimer -= dt;
+    p.knockbackX = lerp(p.knockbackX, 0, clamp(dt * 7.5, 0, 1));
 
     if (p.stateTimer > 0) {
       p.stateTimer -= dt;
@@ -2099,8 +1733,8 @@ function mainLoop(now) {
           const healAmt = p.maxHp * (0.42 + getMod('flask') * 0.12);
           p.hp = Math.min(p.maxHp, p.hp + healAmt);
           SFX.flask();
-          spawnShockRing(playerBaseX + p.xOff, groundY - 82 * unitScale, '#54f09d', 95 * unitScale, 6, false);
-          spawnPopup(playerBaseX + p.xOff, groundY - 150 * unitScale, `+${Math.round(healAmt)} CAN`, '#5cf5a2');
+          spawnShockRing(playerBaseX + p.xOff, groundY - 90 * unitScale, '#54f09d', 95 * unitScale, 6, false);
+          spawnPopup(playerBaseX + p.xOff, groundY - 165 * unitScale, `+${Math.round(healAmt)} CAN`, '#5cf5a2');
         }
         if (p.state === 'guardBroken') p.posture = p.maxPosture * 0.25;
         if (p.state === 'deflect' && p.holdingBlock) p.state = 'block';
@@ -2109,46 +1743,77 @@ function mainLoop(now) {
     }
     if (p.state === 'idle') p.posture = Math.max(0, p.posture - 12 * Math.max(0.25, p.hp / p.maxHp) * dt);
 
-    // Player root lunge / dodge physics
+    // Player root step-in / dodge motion
     let tx = 0, ty = 0;
-    if (p.state === 'attack') tx = 115 * unitScale;
-    else if (p.state === 'deflect') tx = 16 * unitScale;
+    if (p.state === 'attack') tx = 110 * unitScale;
+    else if (p.state === 'deflect') tx = 18 * unitScale;
     else if (p.state === 'dodge') {
-      if (p.dodgeDir === 'Up') { ty = -105 * unitScale * Math.sin(clamp(1 - p.stateTimer / p.stateDur, 0, 1) * Math.PI); tx = 20 * unitScale; }
-      else if (p.dodgeDir === 'Down') tx = -105 * unitScale;
-      else if (p.dodgeDir === 'Left') { tx = -42 * unitScale; ty = -16 * unitScale; }
-      else if (p.dodgeDir === 'Right') { tx = 42 * unitScale; ty = 14 * unitScale; }
-    } else if (p.state === 'hurt' || p.state === 'guardBroken') tx = -54 * unitScale;
+      const dp = 1 - clamp(p.stateTimer / p.stateDur, 0, 1);
+      if (p.dodgeDir === 'Up') { ty = -118 * unitScale * Math.sin(dp * Math.PI); tx = 22 * unitScale; }
+      else if (p.dodgeDir === 'Down') tx = -115 * unitScale;
+      else if (p.dodgeDir === 'Left') { tx = -48 * unitScale; ty = -16 * unitScale; }
+      else if (p.dodgeDir === 'Right') { tx = 48 * unitScale; ty = 14 * unitScale; }
+      p.ghostCooldown -= dt;
+      if (p.ghostCooldown <= 0) {
+        p.ghostCooldown = 0.065;
+        spawnDodgeGhost(playerBaseX + p.xOff + p.knockbackX, groundY + p.yOff, unitScale, p.spine);
+      }
+    } else if (p.state === 'hurt' || p.state === 'guardBroken') tx = -40 * unitScale;
 
     p.xOff = lerp(p.xOff, tx, clamp(dt * 16, 0, 1));
     p.yOff = lerp(p.yOff, ty, clamp(dt * 16, 0, 1));
 
-    // Blend player skeleton pose
-    let pPoseKind = 'idle', pProg = t;
-    if (p.state === 'attack') { pPoseKind = 'player_slash'; pProg = 1 - clamp(p.stateTimer / p.stateDur, 0, 1); }
-    else if (p.state === 'deflect') pPoseKind = 'deflect';
-    else if (p.state === 'block') pPoseKind = 'block';
-    else if (p.state === 'dodge') pPoseKind = p.dodgeDir === 'Up' ? 'dodge_Up' : (p.dodgeDir === 'Down' ? 'dodge_Down' : 'dodge_Side');
-    else if (p.state === 'hurt') pPoseKind = 'hurt';
-    else if (p.state === 'guardBroken') pPoseKind = 'staggered';
-    else if (p.state === 'flask') pPoseKind = 'flask';
-    else if (p.state === 'dead') pPoseKind = 'dead';
-    blendRig(p.rig, getTargetPose(pPoseKind, '', pProg, p.swingSide), p.state === 'attack' || p.state === 'deflect' ? 0.55 : 0.24);
+    // Animate Ronin's 3-Bone Spine-2D Painted Cutout Rig (Legs + Waist Torso + 180° Painted Katana Arm!)
+    const b = Math.sin(t * 3.4);
+    let tc = 4 + b * 4, tl = 0, tr = 0.02 + b * 0.02, tar = -0.42 + b * 0.05, taX = 0, taY = 0;
+    let tRate = 0.25;
+    if (p.state === 'attack') {
+      const sp = easeOutCubic(1 - clamp(p.stateTimer / p.stateDur, 0, 1));
+      tc = 18; tl = 0.08; tr = 0.28 * sp;
+      tar = p.swingSide > 0 ? lerp(-2.15, 0.42, sp) : lerp(0.55, -1.55, sp);
+      taX = 14 * sp; tRate = 0.65;
+    } else if (p.state === 'deflect') {
+      tc = 14; tl = -0.04; tr = -0.08; tar = -1.25; taX = 24; taY = -12; tRate = 0.72;
+    } else if (p.state === 'block') {
+      tc = 18; tl = -0.06; tr = -0.10; tar = -1.12; taX = 18; taY = -8; tRate = 0.45;
+    } else if (p.state === 'dodge') {
+      tc = p.dodgeDir === 'Up' ? 34 : 22;
+      tr = p.dodgeDir === 'Down' ? -0.22 : 0.24;
+      tar = p.dodgeDir === 'Up' ? -1.45 : -0.10; tRate = 0.45;
+    } else if (p.state === 'hurt') {
+      tc = 10; tr = -0.28; tar = -0.95; tRate = 0.55;
+    } else if (p.state === 'guardBroken') {
+      tc = 38; tr = 0.36; tar = 0.45; tRate = 0.35;
+    } else if (p.state === 'flask') {
+      tc = 8; tr = -0.12; tar = 0.25; tRate = 0.28;
+    } else if (p.state === 'dead') {
+      tc = 45; tr = -1.15; tar = 0.65; tRate = 0.14;
+    }
+    p.spine.crouch = lerp(p.spine.crouch, tc, tRate);
+    p.spine.legsLean = lerp(p.spine.legsLean, tl, tRate);
+    p.spine.torsoRot = lerp(p.spine.torsoRot, tr, tRate);
+    p.spine.armRot = lerp(p.spine.armRot, tar, tRate);
+    p.spine.armOffX = lerp(p.spine.armOffX, taX, tRate);
+    p.spine.armOffY = lerp(p.spine.armOffY, taY, tRate);
 
-    // Decay player weapon trail
-    for (let i = p.rig.trail.length - 1; i >= 0; i--) {
-      p.rig.trail[i].age += dt;
-      if (p.rig.trail[i].age >= p.rig.trail[i].maxAge) p.rig.trail.splice(i, 1);
+    for (let i = p.spine.trail.length - 1; i >= 0; i--) {
+      p.spine.trail[i].age += dt;
+      if (p.spine.trail[i].age >= p.spine.trail[i].maxAge) p.spine.trail.splice(i, 1);
     }
 
-    // Enemies update
+    // Enemies update + Spine-2D animation
     const anyOtherAtt = (me) => combat.enemies.some(o => o !== me && !o.dead && (o.state === 'windup' || o.state === 'lunge'));
     combat.enemies.forEach((e, idx) => {
-      for (let i = e.rig.trail.length - 1; i >= 0; i--) {
-        e.rig.trail[i].age += dt;
-        if (e.rig.trail[i].age >= e.rig.trail[i].maxAge) e.rig.trail.splice(i, 1);
+      for (let i = e.spine.trail.length - 1; i >= 0; i--) {
+        e.spine.trail[i].age += dt;
+        if (e.spine.trail[i].age >= e.spine.trail[i].maxAge) e.spine.trail.splice(i, 1);
       }
-      if (e.dead) { blendRig(e.rig, getTargetPose('dead', '', 1, 1), 0.16); return; }
+      e.knockbackX = lerp(e.knockbackX, 0, clamp(dt * 7, 0, 1));
+      if (e.dead) {
+        e.spine.crouch = lerp(e.spine.crouch, 45, 0.15);
+        e.spine.torsoRot = lerp(e.spine.torsoRot, 1.15 * e.def.facingNative, 0.14);
+        return;
+      }
       if (e.punishTimer > 0) e.punishTimer -= dt;
       if (e.guardTimer > 0) e.guardTimer -= dt;
       if (e.hurtTimer > 0) e.hurtTimer -= dt;
@@ -2158,12 +1823,18 @@ function mainLoop(now) {
         e.staggerTimer -= dt;
         if (e.staggerTimer <= 0) { e.staggered = false; e.posture = e.maxPosture * 0.60; }
         e.xOff = lerp(e.xOff, 0, clamp(dt * 8, 0, 1));
-        blendRig(e.rig, getTargetPose('staggered', '', 1, 1), 0.22);
+        e.spine.crouch = lerp(e.spine.crouch, 44, 0.22);
+        e.spine.torsoRot = lerp(e.spine.torsoRot, 0.34 * e.def.facingNative, 0.22);
+        e.spine.armRot = lerp(e.spine.armRot, 0.45, 0.22);
+        if (e.def.rigMode === 'multipose') e.spine.poseKey = 'boss_idle';
         return;
       }
 
+      const eb = Math.sin(t * 2.8 + idx);
       let targetEx = 0;
-      let ePose = 'idle', eSub = '', eProg = t + idx;
+      let ec = 4 + eb * 4, el = 0, er = 0.02 * e.def.facingNative, ear = -0.35 + eb * 0.05;
+      let erate = 0.24;
+      if (e.def.rigMode === 'multipose') e.spine.poseKey = 'boss_idle';
 
       if (e.state === 'idle') {
         e.posture = Math.max(0, e.posture - e.def.phases[e.phaseIdx].decay * Math.max(0.2, e.hp / e.maxHp) * dt);
@@ -2172,31 +1843,44 @@ function mainLoop(now) {
           if (!anyOtherAtt(e)) startEnemyChain(e, false);
           else e.idleTimer = 0.50;
         }
-        if (e.guardTimer > 0) { ePose = 'block'; targetEx = 16 * unitScale; }
-        else if (e.hurtTimer > 0) { ePose = 'hurt'; targetEx = 30 * unitScale; }
+        if (e.guardTimer > 0) { ec = 14; er = -0.10 * e.def.facingNative; ear = -1.15; }
+        else if (e.hurtTimer > 0) { ec = 8; er = -0.24 * e.def.facingNative; ear = -0.85; }
       } else if (e.state === 'windup') {
         e.moveTimer += dt;
-        const wn = clamp(e.moveTimer / Math.max(0.1, e.move.windup), 0, 1);
-        ePose = 'windup'; eSub = e.move.cat; eProg = wn;
-        targetEx = 32 * unitScale * wn;
+        const wn = easeOutCubic(clamp(e.moveTimer / Math.max(0.1, e.move.windup), 0, 1));
+        if (e.def.rigMode === 'multipose') e.spine.poseKey = 'boss_windup';
+        targetEx = 34 * unitScale * wn;
+        if (e.move.cat === 'Sweep_Jump') {
+          ec = 36 * wn; er = 0.22 * wn * e.def.facingNative; ear = 0.65 * wn;
+        } else if (e.move.cat === 'Heavy_Backstep') {
+          ec = -10 * wn; er = -0.28 * wn * e.def.facingNative; ear = -2.25 * wn;
+        } else if (e.move.cat === 'Thrust_Sidestep') {
+          ec = 20 * wn; er = 0.14 * wn * e.def.facingNative; ear = -0.05;
+        } else {
+          ec = 12 * wn; er = -0.22 * wn * e.def.facingNative; ear = -1.95 * wn;
+        }
         if (!e.glintFired && e.move.windup - e.moveTimer <= 0.22) {
           e.glintFired = true; SFX.glint();
-          spawnBladeGlint(e.rig.weaponTip.x, e.rig.weaponTip.y, e.move.cat !== 'Normal');
+          spawnBladeGlint(e.spine.weaponTip.x, e.spine.weaponTip.y, e.move.cat !== 'Normal');
         }
         if (e.moveTimer >= e.move.windup) {
           e.state = 'lunge'; e.moveTimer = 0; e.impactFired = false;
           combat.activePerilous = null;
           document.getElementById('perilous-banner').style.display = 'none';
+          const baseX = idx === 0 ? enemyBaseX0 : enemyBaseX1;
+          spawnDust(baseX + e.xOff, groundY, 1, 7);
         }
       } else if (e.state === 'lunge') {
         e.moveTimer += dt;
         const ln = clamp(e.moveTimer / Math.max(0.06, e.move.lunge), 0, 1);
-        ePose = 'strike'; eSub = e.move.cat; eProg = ln;
-        // Close the exact physical gap right into blade-clash distance!
+        const s = easeOutCubic(ln);
+        if (e.def.rigMode === 'multipose') e.spine.poseKey = 'boss_strike';
         const baseX = idx === 0 ? enemyBaseX0 : enemyBaseX1;
-        const desiredClashX = playerBaseX + 122 * unitScale;
-        targetEx = (desiredClashX - baseX) * easeOutCubic(ln);
-        // EXACT BLADE-CONTACT RESOLUTION at 55% of physical lunge swing!
+        const desiredClashX = playerBaseX + 135 * unitScale;
+        targetEx = (desiredClashX - baseX) * s;
+        ec = 20; el = -0.08 * e.def.facingNative; er = 0.30 * s * e.def.facingNative;
+        ear = e.move.cat === 'Sweep_Jump' ? lerp(0.65, -0.55, s) : lerp(-2.05, 0.45, s);
+        erate = 0.65;
         if (!e.impactFired && ln >= 0.55) {
           e.impactFired = true;
           resolveEnemyImpact(e, e.move);
@@ -2204,11 +1888,12 @@ function mainLoop(now) {
         if (e.moveTimer >= e.move.lunge) { e.state = 'recovery'; e.moveTimer = 0; }
       } else if (e.state === 'recovery') {
         e.moveTimer += dt;
-        const rn = clamp(e.moveTimer / Math.max(0.1, e.move.rec), 0, 1);
-        ePose = 'strike'; eSub = e.move.cat; eProg = 1;
+        const rn = easeOutCubic(clamp(e.moveTimer / Math.max(0.1, e.move.rec), 0, 1));
+        if (e.def.rigMode === 'multipose') e.spine.poseKey = rn < 0.45 ? 'boss_strike' : 'boss_idle';
         const baseX = idx === 0 ? enemyBaseX0 : enemyBaseX1;
-        const desiredClashX = playerBaseX + 122 * unitScale;
-        targetEx = (desiredClashX - baseX) * (1 - easeOutCubic(rn));
+        const desiredClashX = playerBaseX + 135 * unitScale;
+        targetEx = (desiredClashX - baseX) * (1 - rn);
+        ec = lerp(18, 4, rn); er = lerp(0.26, 0, rn) * e.def.facingNative; ear = lerp(0.45, -0.35, rn);
         if (e.moveTimer >= e.move.rec) {
           e.chainStep++;
           if (e.chain && e.chainStep < e.chain.length && !combat.finished) beginEnemyStep(e, 1.0);
@@ -2219,67 +1904,99 @@ function mainLoop(now) {
         }
       }
 
-      e.xOff = lerp(e.xOff, targetEx, e.state === 'lunge' ? 0.60 : clamp(dt * 12, 0, 1));
-      blendRig(e.rig, getTargetPose(ePose, eSub, eProg, 1), e.state === 'lunge' ? 0.62 : 0.24);
+      e.xOff = lerp(e.xOff, targetEx, e.state === 'lunge' ? 0.58 : clamp(dt * 12, 0, 1));
+      e.spine.crouch = lerp(e.spine.crouch, ec, erate);
+      e.spine.legsLean = lerp(e.spine.legsLean, el, erate);
+      e.spine.torsoRot = lerp(e.spine.torsoRot, er, erate);
+      e.spine.armRot = lerp(e.spine.armRot, ear, erate);
     });
   }
+
+  // --- SHADOW FIGHT 2 DYNAMIC ZOOMING CAMERA ---
+  const targetEnemy = getTargetEnemy();
+  const pWorldX = playerBaseX + p.xOff + p.knockbackX;
+  const eWorldX = targetEnemy ? ((targetEnemy.slotIdx === 0 ? enemyBaseX0 : enemyBaseX1) + targetEnemy.xOff + targetEnemy.knockbackX) : enemyBaseX0;
+  const sep = Math.abs(eWorldX - pWorldX);
+  const desiredZoom = clamp(1.24 - (sep / canvasW) * 0.45, 0.98, 1.18) + combat.cam.zoomPunch;
+  const desiredCamX = clamp((pWorldX + eWorldX) * 0.5, canvasW * 0.40, canvasW * 0.60);
+  const desiredCamY = canvasH * 0.55 + p.yOff * 0.22;
+
+  combat.cam.zoom = lerp(combat.cam.zoom, desiredZoom, clamp(rawDt * 6.5, 0, 1));
+  combat.cam.x = lerp(combat.cam.x, desiredCamX, clamp(rawDt * 6.0, 0, 1));
+  combat.cam.y = lerp(combat.cam.y, desiredCamY, clamp(rawDt * 6.0, 0, 1));
 
   // --- DRAW FULL 60 FPS ARENA FRAME ---
   const ctx = gameCtx, w = canvasW, h = canvasH;
   ctx.save();
-  if (combat.shake > 0.2) {
-    ctx.translate((Math.random() - 0.5) * combat.shake, (Math.random() - 0.5) * combat.shake);
-  }
+  // Apply Dynamic Shadow Fight Camera Transform + Impact Shake!
+  const shakeX = combat.shake > 0.2 ? (Math.random() - 0.5) * combat.shake : 0;
+  const shakeY = combat.shake > 0.2 ? (Math.random() - 0.5) * combat.shake : 0;
+  ctx.translate(w * 0.5 + shakeX, h * 0.5 + shakeY);
+  ctx.scale(combat.cam.zoom, combat.cam.zoom);
+  ctx.translate(-combat.cam.x, -combat.cam.y);
 
   // 1. Painted Obsidian Ritual Arena Background
-  drawCoverImage(ctx, bgArena, w, h, '#140e1f', '#07060b');
+  drawCoverImage(ctx, IMG.bg_arena, w, h, '#140e1f', '#07060b');
 
-  // Subtle dark atmospheric top/bottom vignette for HUD contrast
-  const vig = ctx.createLinearGradient(0, 0, 0, h);
-  vig.addColorStop(0, 'rgba(6,5,12,0.58)'); vig.addColorStop(0.24, 'rgba(0,0,0,0)');
-  vig.addColorStop(0.76, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(6,5,12,0.68)');
-  ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
-
-  // 2. Perilous Ground/Lane Danger Zone (ONLY during perilous windup!)
-  const primaryEnemy = combat.enemies[0];
-  if (combat.activePerilous && primaryEnemy) {
-    drawPerilousGroundCue(ctx, combat.activePerilous, groundY, playerBaseX + p.xOff, enemyBaseX0 + primaryEnemy.xOff, t);
+  // 2. Perilous Ground/Lane Danger Zone
+  if (combat.activePerilous && combat.enemies[0]) {
+    drawPerilousGroundCue(ctx, combat.activePerilous, groundY, pWorldX, enemyBaseX0 + combat.enemies[0].xOff, t);
   }
 
-  // 3. Draw Enemies (back to front) + their Weapon Trails
+  // 3. Dodge Afterimage Ghosts
+  for (let i = vfx.ghosts.length - 1; i >= 0; i--) {
+    const g = vfx.ghosts[i];
+    g.age += rawDt;
+    const gp = clamp(g.age / g.maxAge, 0, 1);
+    drawPaintedSpineFighter(ctx, {
+      spec: RONIN_SPEC, spine: g, x: g.x, y: g.y, facing: 1, scale: g.scale,
+      time: t, recordTrail: false, alpha: (1 - gp) * 0.34, isDeflecting: true
+    });
+    if (gp >= 1) vfx.ghosts.splice(i, 1);
+  }
+
+  // 4. Enemies (Back to Front) + Weapon Ribbon Trails
   for (let i = combat.enemies.length - 1; i >= 0; i--) {
     const e = combat.enemies[i];
-    const ex = (i === 0 ? enemyBaseX0 : enemyBaseX1) + e.xOff;
+    const ex = (i === 0 ? enemyBaseX0 : enemyBaseX1) + e.xOff + e.knockbackX;
     const ey = groundY - (i === 1 ? 26 * unitScale : 0);
     const sc = unitScale * e.def.scale * (i === 1 ? 0.88 : 1.0);
     const isPeril = e.state === 'windup' && e.move && e.move.cat !== 'Normal';
-    drawFighterSkeleton(ctx, {
-      x: ex, y: ey, facing: -1, scale: sc, rig: e.rig,
-      style: e.def.style, armor: e.def.armor, trim: e.def.trim, accent: e.def.accent, eye: e.def.eye,
-      weapon: e.def.weapon, hitFlash: e.hitFlashTimer > 0, isPhase2: e.phaseIdx === 1,
-      isPerilousWindup: isPeril, isDeflecting: e.guardTimer > 0, isStaggered: e.staggered, time: t,
+    drawPaintedSpineFighter(ctx, {
+      spec: e.def, spine: e.spine, x: ex, y: ey, facing: -1, scale: sc,
+      hitFlash: e.hitFlashTimer > 0, isPhase2: e.phaseIdx === 1,
+      isPerilous: isPeril, isDeflecting: e.guardTimer > 0, isStaggered: e.staggered, time: t,
       recordTrail: e.state === 'lunge',
       trailColor: e.move && e.move.cat !== 'Normal' ? '#ffd0c8' : '#fff0c8',
-      trailGlow: e.move && e.move.cat !== 'Normal' ? '#ff1c18' : '#ff6c1e'
+      trailGlow: e.move && e.move.cat !== 'Normal' ? '#ff1c18' : '#ff6c1e',
+      alpha: e.dead ? 0.35 : 1.0
     });
-    drawWeaponTrail(ctx, e.rig);
+    drawWeaponTrail(ctx, e.spine);
   }
 
-  // 4. Draw Player (Kül Ronin) + Weapon Trail
-  drawFighterSkeleton(ctx, {
-    x: playerBaseX + p.xOff, y: groundY + p.yOff, facing: 1, scale: unitScale, rig: p.rig,
-    style: 'ronin', armor: '#1c1b26', trim: '#383645', accent: '#ff6628', eye: '#ffb84a',
-    weapon: 'katana', hitFlash: p.hitFlashTimer > 0, isPhase2: false,
-    isPerilousWindup: false, isDeflecting: p.state === 'deflect', isStaggered: p.state === 'guardBroken', time: t,
+  // 5. Player (Kül Ronin) + Weapon Ribbon Trail
+  drawPaintedSpineFighter(ctx, {
+    spec: RONIN_SPEC, spine: p.spine, x: pWorldX, y: groundY + p.yOff, facing: 1, scale: unitScale,
+    hitFlash: p.hitFlashTimer > 0, isPhase2: false, isPerilous: false,
+    isDeflecting: p.state === 'deflect', isStaggered: p.state === 'guardBroken', time: t,
     recordTrail: p.state === 'attack',
-    trailColor: '#ffffff', trailGlow: '#62e5ff'
+    trailColor: '#ffffff', trailGlow: '#62e5ff',
+    alpha: p.state === 'dead' ? 0.45 : 1.0
   });
-  drawWeaponTrail(ctx, p.rig);
+  drawWeaponTrail(ctx, p.spine);
 
-  // 5. All GPU VFX (Sparks, Slash Waves, Deflect Shockwave Rings, Blade Glints, Embers, Popups)
-  updateAndDrawVfx(ctx, w, h, groundY, rawDt);
+  // 6. World-Space GPU Additive VFX (Sparks, Dust, Slash Waves, Shock Rings, Glints, Popups)
+  updateAndDrawWorldVfx(ctx, groundY, rawDt);
 
   ctx.restore();
+
+  // 7. Screen-Space Vignette, Ambient Embers & Impact Flash
+  const vig = ctx.createLinearGradient(0, 0, 0, h);
+  vig.addColorStop(0, 'rgba(6,5,12,0.52)'); vig.addColorStop(0.22, 'rgba(0,0,0,0)');
+  vig.addColorStop(0.78, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(6,5,12,0.62)');
+  ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
+  drawScreenSpaceEmbersAndFlash(ctx, w, h, rawDt);
+
   updateHud();
 }
 
